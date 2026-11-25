@@ -67,6 +67,7 @@ import org.fossify.commons.extensions.getFilenameFromPath
 import org.fossify.commons.extensions.getFilenameFromUri
 import org.fossify.commons.extensions.getMyContactsCursor
 import org.fossify.commons.extensions.getMyFileUri
+import org.fossify.commons.extensions.adjustAlpha
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
@@ -307,7 +308,8 @@ class ThreadActivity : SimpleActivity() {
             markThreadMessagesRead(threadId)
         }
 
-        val bottomBarColor = getBottomBarColor()
+        // the bar takes the screen's own colour; a hairline above it (in the layout) separates it from the messages
+        val bottomBarColor = getProperBackgroundColor()
         binding.messageHolder.root.setBackgroundColor(bottomBarColor)
         binding.shortCodeHolder.root.setBackgroundColor(bottomBarColor)
     }
@@ -864,7 +866,8 @@ class ThreadActivity : SimpleActivity() {
             threadSendMessage.applyColorFilter(sendColor.getContrastColor())
 
             confirmManageContacts.applyColorFilter(textColor)
-            threadAddAttachment.applyColorFilter(textColor)
+            threadAddAttachment.applyColorFilter(sendColor)
+            threadAddAttachment.background?.mutate()?.setTint(sendColor.adjustAlpha(ATTACH_BACKGROUND_ALPHA))
 
             val properPrimaryColor = getProperPrimaryColor()
             threadMessagesFastscroller.updateColors(properPrimaryColor)
@@ -1096,7 +1099,7 @@ class ThreadActivity : SimpleActivity() {
             }
 
             currentSIMCardIndex = getProperSimIndex(availableSIMs, numbers)
-            binding.messageHolder.threadSelectSimIcon.applyColorFilter(getProperTextColor())
+            binding.messageHolder.threadSelectSimIcon.applyColorFilter(getProperPrimaryColor())
             binding.messageHolder.threadSelectSimIcon.beVisible()
             binding.messageHolder.threadSelectSimNumber.beVisible()
 
@@ -1114,9 +1117,7 @@ class ThreadActivity : SimpleActivity() {
                 }
             }
 
-            binding.messageHolder.threadSelectSimNumber.setTextColor(
-                getProperTextColor().getContrastColor()
-            )
+            binding.messageHolder.threadSelectSimNumber.setTextColor(getProperPrimaryColor())
             try {
                 @SuppressLint("SetTextI18n")
                 binding.messageHolder.threadSelectSimNumber.text =
@@ -1570,11 +1571,11 @@ class ThreadActivity : SimpleActivity() {
             if (threadTypeMessage.text!!.isNotEmpty() || (getAttachmentSelections().isNotEmpty() && !getAttachmentSelections().any { it.isPending })) {
                 threadSendMessage.isEnabled = true
                 threadSendMessage.isClickable = true
-                threadSendMessage.alpha = 0.9f
+                threadSendMessage.alpha = 1f
             } else {
                 threadSendMessage.isEnabled = false
                 threadSendMessage.isClickable = false
-                threadSendMessage.alpha = 0.4f
+                threadSendMessage.alpha = DISABLED_SEND_ALPHA
             }
         }
 
@@ -2189,6 +2190,8 @@ class ThreadActivity : SimpleActivity() {
     }
 
     companion object {
+        private const val ATTACH_BACKGROUND_ALPHA = 0.14f
+        private const val DISABLED_SEND_ALPHA = 0.35f
         private const val TYPE_EDIT = 14
         private const val TYPE_SEND = 15
         private const val TYPE_DELETE = 16
