@@ -4,8 +4,17 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <!-- Same mark as the colour icon, for themed (monochrome) launchers. -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:fillType="evenOdd"
-        android:pathData="M38,32H70A8,8 0 0 1 78,40V62A8,8 0 0 1 70,70H52L40,81V70H38A8,8 0 0 1 30,62V40A8,8 0 0 1 38,32Z M35,40.2L37.4,37.6L54,50.4L70.6,37.6L73,40.2L54,55.4Z" />
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.78"
+        android:scaleY="0.78">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M32,26H62A9,9 0 0 1 71,35V52A9,9 0 0 1 62,61H46L33,72V61H32A9,9 0 0 1 23,52V35A9,9 0 0 1 32,26Z" />
+        <path
+            android:fillAlpha="0.6"
+            android:fillColor="#FFFFFF"
+            android:pathData="M52,46H78A9,9 0 0 1 87,55V68A9,9 0 0 1 78,77H76V86L64,77H52A9,9 0 0 1 43,68V55A9,9 0 0 1 52,46Z" />
+    </group>
 </vector>
