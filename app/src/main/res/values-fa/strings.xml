@@ -134,6 +134,16 @@
     <string name="transaction_card">کارت</string>
     <string name="transaction_show_original">متن اصلی</string>
     <string name="transaction_hide_original">پنهان کردن متن اصلی</string>
+    <string name="link_warnings">هشدار درباره‌ی لینک‌های مشکوک</string>
+    <string name="link_warning_title">لینک مشکوک</string>
+    <string name="link_warning_confirm">این لینک به %1$s می‌رود. %2$s با این حال باز شود؟</string>
+    <string name="link_risk_shortener">لینک کوتاه‌شده، آدرس واقعی را پنهان می‌کند.</string>
+    <string name="link_risk_ip">آدرس به‌جای نام سایت، یک عدد (IP) است.</string>
+    <string name="link_risk_lookalike_characters">آدرس از نویسه‌های شبیه‌ساز استفاده می‌کند.</string>
+    <string name="link_risk_hidden_host">آدرس پس از @ سایت دیگری را پنهان کرده است.</string>
+    <string name="link_risk_long_address">آدرس غیرعادی و طولانی است.</string>
+    <string name="link_risk_odd_extension">پسوند آدرس اغلب در کلاهبرداری دیده می‌شود.</string>
+    <string name="link_risk_brand_lookalike">آدرس نام یک بانک یا سرویس را تقلید می‌کند.</string>
     <string name="unit_rial">ریال</string>
     <string name="unit_toman">تومان</string>
     <string name="promotion_filter">فیلتر تبلیغات</string>

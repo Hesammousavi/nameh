@@ -107,6 +107,7 @@ class SettingsActivity : SimpleActivity() {
         setupFontSize()
         setupSortIntoTabs()
         setupQuietPromotions()
+        setupLinkWarnings()
         setupShowCharacterCounter()
         setupUseSimpleCharacters()
         setupSendOnEnter()
@@ -264,6 +265,14 @@ class SettingsActivity : SimpleActivity() {
         settingsQuietPromotionsHolder.setOnClickListener {
             settingsQuietPromotions.toggle()
             config.quietPromotionNotifications = settingsQuietPromotions.isChecked
+        }
+    }
+
+    private fun setupLinkWarnings() = binding.apply {
+        settingsLinkWarnings.isChecked = config.linkWarningsEnabled
+        settingsLinkWarningsHolder.setOnClickListener {
+            settingsLinkWarnings.toggle()
+            config.linkWarningsEnabled = settingsLinkWarnings.isChecked
         }
     }
 

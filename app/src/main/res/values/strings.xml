@@ -200,6 +200,16 @@
     <string name="transaction_card">Card</string>
     <string name="transaction_show_original">Original text</string>
     <string name="transaction_hide_original">Hide original text</string>
+    <string name="link_warnings">Warn about suspicious links</string>
+    <string name="link_warning_title">Suspicious link</string>
+    <string name="link_warning_confirm">This link leads to %1$s. %2$s Open it anyway?</string>
+    <string name="link_risk_shortener">A shortened link hides the real address.</string>
+    <string name="link_risk_ip">The address is a raw number instead of a site name.</string>
+    <string name="link_risk_lookalike_characters">The address uses look-alike characters.</string>
+    <string name="link_risk_hidden_host">The address hides another site after an @ sign.</string>
+    <string name="link_risk_long_address">The address is unusually long.</string>
+    <string name="link_risk_odd_extension">The address ends with an extension often used in scams.</string>
+    <string name="link_risk_brand_lookalike">The address imitates a bank or service name.</string>
     <string name="unit_rial">rial</string>
     <string name="unit_toman">toman</string>
     <string name="promotion_filter">Promotion filter</string>

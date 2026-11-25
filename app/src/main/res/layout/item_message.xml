@@ -67,7 +67,6 @@
             android:layout_below="@+id/thread_message_card_holder"
             android:layout_marginVertical="@dimen/tiny_margin"
             android:layout_toEndOf="@id/thread_message_sender_photo"
-            android:autoLink="email|web"
             android:background="@drawable/item_received_background"
             android:drawablePadding="8dp"
             android:paddingHorizontal="14dp"
@@ -75,5 +74,18 @@
             android:textSize="@dimen/normal_text_size"
             tools:drawableEndCompat="@drawable/scheduled_message_icon"
             tools:text="Message content" />
+
+        <TextView
+            android:id="@+id/thread_message_link_warning"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/thread_message_body"
+            android:layout_marginBottom="@dimen/tiny_margin"
+            android:layout_toEndOf="@id/thread_message_sender_photo"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:textSize="12sp"
+            android:visibility="gone"
+            tools:text="Suspicious link" />
     </RelativeLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -5,6 +5,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
+import android.text.method.LinkMovementMethod
 import android.util.TypedValue
 import android.view.Menu
 import android.view.View
@@ -74,6 +75,7 @@ import org.fossify.messages.extensions.startContactDetailsIntent
 import org.fossify.messages.extensions.subscriptionManagerCompat
 import org.fossify.messages.helpers.EXTRA_VCARD_URI
 import org.fossify.messages.helpers.NamehFont
+import org.fossify.messages.helpers.LinkWarning
 import org.fossify.messages.helpers.THREAD_DATE_TIME
 import org.fossify.messages.helpers.TransactionCard
 import org.fossify.messages.helpers.THREAD_RECEIVED_MESSAGE
@@ -373,8 +375,10 @@ class ThreadAdapter(
     private fun setupView(holder: ViewHolder, view: View, message: Message) {
         ItemMessageBinding.bind(view).apply {
             threadMessageHolder.isSelected = selectedKeys.contains(message.getSelectionKey())
+            val warnAboutLinks = LinkWarning.shouldWarn(activity, message)
             threadMessageBody.apply {
-                text = message.body
+                text = LinkWarning.linkify(activity, message.body, warnAboutLinks)
+                movementMethod = LinkMovementMethod.getInstance()
                 setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
                 beVisibleIf(message.body.isNotEmpty())
                 setOnLongClickListener {
@@ -405,6 +409,12 @@ class ThreadAdapter(
                 body = message.body,
                 textColor = textColor,
                 bubbleColor = bubbleColor
+            )
+            LinkWarning.bindBanner(
+                view = threadMessageLinkWarning,
+                body = message.body,
+                warn = warnAboutLinks,
+                accent = activity.getColor(R.color.nameh_debit)
             )
             if (showsCard) {
                 threadMessageCardHolder.setOnClickListener { holder.viewClicked(message) }

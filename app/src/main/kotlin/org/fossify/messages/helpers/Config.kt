@@ -16,6 +16,11 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getBoolean("nameh_theme_applied", false)
         set(value) = prefs.edit().putBoolean("nameh_theme_applied", value).apply()
 
+    /** Warn about links with the shape of a scam (shortened, raw IP, imitated bank name, ...). */
+    var linkWarningsEnabled: Boolean
+        get() = prefs.getBoolean("nameh_link_warnings", true)
+        set(value) = prefs.edit().putBoolean("nameh_link_warnings", value).apply()
+
     /** Version of senders.json the stored conversation titles were last refreshed against. */
     var senderDirectoryVersion: Int
         get() = prefs.getInt("nameh_sender_directory_version", 0)
