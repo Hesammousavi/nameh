@@ -375,6 +375,9 @@ class ThreadAdapter(
 
     private fun setupView(holder: ViewHolder, view: View, message: Message) {
         ItemMessageBinding.bind(view).apply {
+            // Sent messages are always on the right and received ones on the left, also in right-to-left
+            // languages. The text inside a bubble still follows its own script.
+            threadMessageHolder.layoutDirection = View.LAYOUT_DIRECTION_LTR
             threadMessageHolder.isSelected = selectedKeys.contains(message.getSelectionKey())
             val warnAboutLinks = LinkWarning.shouldWarn(activity, message)
             threadMessageBody.apply {

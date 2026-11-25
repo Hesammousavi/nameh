@@ -144,7 +144,7 @@
     <string name="settings_group_organize">تب‌ها و فیلتر تبلیغات</string>
     <string name="settings_group_notifications">اعلان‌ها</string>
     <string name="settings_group_sending">ارسال پیام</string>
-    <string name="settings_group_storage">بایگانی و سطل بازیافت</string>
+    <string name="settings_group_storage">بایگانی</string>
     <string name="settings_group_security">حریم خصوصی و مسدودسازی</string>
     <string name="settings_group_backup">پشتیبان‌گیری و بازیابی</string>
     <string name="details_call">تماس</string>

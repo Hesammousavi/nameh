@@ -60,6 +60,8 @@ object TransactionCard {
             return false
         }
 
+        // the bubble row is fixed left-to-right; the card inside follows the language
+        holder.layoutDirection = View.LAYOUT_DIRECTION_LOCALE
         val card = ViewTransactionCardBinding.inflate(LayoutInflater.from(context), holder, true)
         val muted = textColor.adjustAlpha(MUTED_ALPHA)
         val line = textColor.adjustAlpha(LINE_ALPHA)

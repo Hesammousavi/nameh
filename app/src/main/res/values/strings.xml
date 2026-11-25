@@ -210,7 +210,7 @@
     <string name="settings_group_organize">Tabs and promotion filter</string>
     <string name="settings_group_notifications">Notifications</string>
     <string name="settings_group_sending">Sending messages</string>
-    <string name="settings_group_storage">Archive and recycle bin</string>
+    <string name="settings_group_storage">Archive</string>
     <string name="settings_group_security">Privacy and blocking</string>
     <string name="settings_group_backup">Backup and restore</string>
     <string name="details_call">Call</string>
