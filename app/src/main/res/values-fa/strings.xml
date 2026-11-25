@@ -134,6 +134,8 @@
     <string name="transaction_card">کارت</string>
     <string name="transaction_show_original">متن اصلی</string>
     <string name="transaction_hide_original">پنهان کردن متن اصلی</string>
+    <string name="conversation_archived">گفتگو بایگانی شد</string>
+    <string name="send_message">ارسال</string>
     <string name="channel_unread_count">تعداد نخوانده</string>
     <string name="unread_messages_count">%1$s پیام نخوانده</string>
     <string name="unread_messages_scope">شخصی و خدماتی</string>

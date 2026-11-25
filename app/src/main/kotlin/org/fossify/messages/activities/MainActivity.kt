@@ -65,6 +65,7 @@ import org.fossify.messages.extensions.messagesDB
 import org.fossify.messages.classifier.SmsCategory
 import org.fossify.messages.helpers.CategoryTabs
 import org.fossify.messages.helpers.ConversationCategorizer
+import org.fossify.messages.helpers.ConversationSwipe
 import org.fossify.messages.helpers.LauncherBadge
 import org.fossify.messages.helpers.OPEN_PROMOTIONS_TAB
 import org.fossify.messages.helpers.OtpBanner
@@ -432,12 +433,14 @@ class MainActivity : SimpleActivity() {
             )
 
             binding.conversationsList.adapter = currAdapter
+            ConversationSwipe.attach(this, binding.conversationsList, currAdapter)
             if (areSystemAnimationsEnabled) {
                 binding.conversationsList.scheduleLayoutAnimation()
             }
         }
         return currAdapter as ConversationsAdapter
     }
+
 
     private fun setupConversations(
         conversations: ArrayList<Conversation>,

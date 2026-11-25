@@ -75,6 +75,7 @@ import org.fossify.messages.extensions.startContactDetailsIntent
 import org.fossify.messages.extensions.subscriptionManagerCompat
 import org.fossify.messages.helpers.EXTRA_VCARD_URI
 import org.fossify.messages.helpers.NamehFont
+import org.fossify.messages.helpers.ActionModeStyle
 import org.fossify.messages.helpers.LinkWarning
 import org.fossify.messages.helpers.THREAD_DATE_TIME
 import org.fossify.messages.helpers.TransactionCard
@@ -174,9 +175,9 @@ class ThreadAdapter(
         return currentList.indexOfFirst { (it as? Message)?.getSelectionKey() == key }
     }
 
-    override fun onActionModeCreated() {}
+    override fun onActionModeCreated() = ActionModeStyle.onCreated(activity, actMode)
 
-    override fun onActionModeDestroyed() {}
+    override fun onActionModeDestroyed() = ActionModeStyle.onDestroyed(activity)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = when (viewType) {

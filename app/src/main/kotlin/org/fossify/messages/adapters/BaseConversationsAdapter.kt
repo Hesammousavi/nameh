@@ -24,6 +24,7 @@ import org.fossify.messages.activities.SimpleActivity
 import org.fossify.messages.databinding.ItemConversationBinding
 import org.fossify.messages.extensions.config
 import org.fossify.messages.extensions.getAllDrafts
+import org.fossify.messages.helpers.ActionModeStyle
 import org.fossify.messages.helpers.NamehFont
 import org.fossify.messages.helpers.formatDateOrTimeLocalized
 import org.fossify.messages.models.Conversation
@@ -102,9 +103,9 @@ abstract class BaseConversationsAdapter(
 
     override fun getItemKeyPosition(key: Int) = currentList.indexOfFirst { it.hashCode() == key }
 
-    override fun onActionModeCreated() {}
+    override fun onActionModeCreated() = ActionModeStyle.onCreated(activity, actMode)
 
-    override fun onActionModeDestroyed() {}
+    override fun onActionModeDestroyed() = ActionModeStyle.onDestroyed(activity)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = ItemConversationBinding.inflate(layoutInflater, parent, false)

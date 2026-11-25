@@ -15,6 +15,10 @@
     <color name="nameh_bubble_received_dark">#1E2B2B</color>
     <color name="nameh_divider">#1F000000</color>
 
+    <!-- AppCompat paints a black strip under the status bar while a selection bar is open; use the brand colour. -->
+    <color name="abc_decor_view_status_guard">@color/color_primary_dark</color>
+    <color name="abc_decor_view_status_guard_light">@color/color_primary_dark</color>
+
     <!-- Bank transaction card -->
     <color name="nameh_credit">#1E8E5A</color>
     <color name="nameh_debit">#C62828</color>

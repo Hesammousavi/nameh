@@ -859,10 +859,9 @@ class ThreadActivity : SimpleActivity() {
         val textColor = getProperTextColor()
 
         binding.messageHolder.apply {
-            threadSendMessage.setTextColor(textColor)
-            threadSendMessage.compoundDrawables.forEach {
-                it?.applyColorFilter(textColor)
-            }
+            val sendColor = getProperPrimaryColor()
+            threadSendMessage.background?.mutate()?.setTint(sendColor)
+            threadSendMessage.applyColorFilter(sendColor.getContrastColor())
 
             confirmManageContacts.applyColorFilter(textColor)
             threadAddAttachment.applyColorFilter(textColor)
@@ -1912,12 +1911,7 @@ class ThreadActivity : SimpleActivity() {
 
     private fun updateMessageType() {
         val text = binding.messageHolder.threadTypeMessage.text.toString()
-        val stringId = if (isMmsMessage(text)) {
-            R.string.mms
-        } else {
-            R.string.sms
-        }
-        binding.messageHolder.threadSendMessage.setText(stringId)
+        binding.messageHolder.threadMessageTypeLabel.beVisibleIf(isMmsMessage(text))
     }
 
     private fun showScheduledMessageInfo(message: Message) {
@@ -2036,12 +2030,7 @@ class ThreadActivity : SimpleActivity() {
         } else {
             R.drawable.ic_send_vector
         }
-        ResourcesCompat.getDrawable(resources, drawableResId, theme)?.apply {
-            applyColorFilter(getProperTextColor())
-            binding.messageHolder.threadSendMessage.setCompoundDrawablesWithIntrinsicBounds(
-                null, this, null, null
-            )
-        }
+        binding.messageHolder.threadSendMessage.setImageResource(drawableResId)
     }
 
     private fun buildScheduledMessage(text: String, subscriptionId: Int, messageId: Long): Message {

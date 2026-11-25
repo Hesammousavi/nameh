@@ -200,6 +200,8 @@
     <string name="transaction_card">Card</string>
     <string name="transaction_show_original">Original text</string>
     <string name="transaction_hide_original">Hide original text</string>
+    <string name="conversation_archived">Conversation archived</string>
+    <string name="send_message">Send</string>
     <string name="channel_unread_count">Unread count</string>
     <string name="unread_messages_count">%1$s unread messages</string>
     <string name="unread_messages_scope">Personal and services</string>
