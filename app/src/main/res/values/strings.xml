@@ -200,6 +200,15 @@
     <string name="transaction_card">Card</string>
     <string name="transaction_show_original">Original text</string>
     <string name="transaction_hide_original">Hide original text</string>
+    <string name="onboarding_title_1">Your messages stay on your phone</string>
+    <string name="onboarding_body_1">Nameh has no internet permission, so it cannot send your messages anywhere. Its code is open for anyone to check.</string>
+    <string name="onboarding_title_2">Important messages come first</string>
+    <string name="onboarding_body_2">Personal, service and promotional messages get their own tabs. A new one-time code shows at the top, ready to copy. Promotions are never deleted, they just stay quiet.</string>
+    <string name="onboarding_title_3">One last step</string>
+    <string name="onboarding_body_3">Android needs you to choose Nameh as your default messages app. Your existing messages appear right after.</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_start">Choose Nameh as my messages app</string>
     <string name="sender_moved_to">Moved to %1$s</string>
     <string name="undo">Undo</string>
     <string name="sender_choices">My sender choices</string>

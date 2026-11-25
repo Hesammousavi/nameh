@@ -134,6 +134,15 @@
     <string name="transaction_card">کارت</string>
     <string name="transaction_show_original">متن اصلی</string>
     <string name="transaction_hide_original">پنهان کردن متن اصلی</string>
+    <string name="onboarding_title_1">پیام‌هایت روی گوشی خودت می‌ماند</string>
+    <string name="onboarding_body_1">نامه اجازه‌ی اینترنت ندارد، پس پیام‌هایت را به هیچ جا نمی‌فرستد. کدش هم باز است تا هر کس بتواند بررسی کند.</string>
+    <string name="onboarding_title_2">پیام‌های مهم اول دیده می‌شوند</string>
+    <string name="onboarding_body_2">پیام‌های شخصی، خدماتی و تبلیغاتی تب جدا دارند. کد تأیید تازه بالای لیست می‌آید و با یک لمس کپی می‌شود. تبلیغات حذف نمی‌شوند، فقط بی‌صدا می‌مانند.</string>
+    <string name="onboarding_title_3">یک قدم مانده</string>
+    <string name="onboarding_body_3">اندروید می‌خواهد نامه را به‌عنوان برنامه‌ی پیش‌فرض پیام انتخاب کنی. بعد از آن پیام‌های قبلی‌ات نمایش داده می‌شوند.</string>
+    <string name="onboarding_next">بعدی</string>
+    <string name="onboarding_skip">رد شدن</string>
+    <string name="onboarding_start">انتخاب نامه به‌عنوان برنامه‌ی پیام</string>
     <string name="sender_moved_to">به «%1$s» منتقل شد</string>
     <string name="undo">بازگردانی</string>
     <string name="sender_choices">انتخاب‌های من برای فرستنده‌ها</string>

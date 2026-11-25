@@ -16,6 +16,11 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getBoolean("nameh_theme_applied", false)
         set(value) = prefs.edit().putBoolean("nameh_theme_applied", value).apply()
 
+    /** True once the first-run screens were shown (or skipped). */
+    var onboardingDone: Boolean
+        get() = prefs.getBoolean("nameh_onboarding_done", false)
+        set(value) = prefs.edit().putBoolean("nameh_onboarding_done", value).apply()
+
     /** Warn about links with the shape of a scam (shortened, raw IP, imitated bank name, ...). */
     var linkWarningsEnabled: Boolean
         get() = prefs.getBoolean("nameh_link_warnings", true)
