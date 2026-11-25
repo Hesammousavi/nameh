@@ -7,6 +7,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import org.fossify.messages.models.Message
+import org.fossify.messages.models.MessageBodyRow
 import org.fossify.messages.models.RecycleBinMessage
 
 @Dao
@@ -55,6 +56,12 @@ interface MessagesDao {
 
     @Query("SELECT * FROM messages WHERE body LIKE :text")
     fun getMessagesWithText(text: String): List<Message>
+
+    @Query("SELECT id, body FROM messages")
+    fun getIdsAndBodies(): List<MessageBodyRow>
+
+    @Query("SELECT * FROM messages WHERE id IN (:ids)")
+    fun getMessagesWithIds(ids: List<Long>): List<Message>
 
     @Query("UPDATE messages SET read = 1 WHERE id = :id")
     fun markRead(id: Long)

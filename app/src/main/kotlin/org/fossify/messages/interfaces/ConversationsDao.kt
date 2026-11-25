@@ -42,6 +42,9 @@ interface ConversationsDao {
     @Query("SELECT * FROM conversations WHERE title LIKE :text")
     fun getConversationsWithText(text: String): List<Conversation>
 
+    @Query("SELECT * FROM conversations")
+    fun getAllConversations(): List<Conversation>
+
     @Query("UPDATE conversations SET read = 1 WHERE thread_id = :threadId")
     fun markRead(threadId: Long)
 

@@ -69,6 +69,7 @@ import org.fossify.messages.helpers.LauncherBadge
 import org.fossify.messages.helpers.OPEN_PROMOTIONS_TAB
 import org.fossify.messages.helpers.OtpBanner
 import org.fossify.messages.helpers.SEARCHED_MESSAGE_ID
+import org.fossify.messages.helpers.SearchMatcher
 import org.fossify.messages.helpers.THREAD_ID
 import org.fossify.messages.helpers.THREAD_TITLE
 import org.fossify.messages.helpers.formatDateOrTimeLocalized
@@ -82,6 +83,7 @@ import org.greenrobot.eventbus.ThreadMode
 
 
 private const val MS_PER_SECOND = 1000L
+private const val SEARCH_DEBOUNCE_MS = 250L
 
 class MainActivity : SimpleActivity() {
     override var isSearchBarEnabled = true
@@ -603,9 +605,11 @@ class MainActivity : SimpleActivity() {
         binding.searchPlaceholder2.beGoneIf(text.length >= 2)
         if (text.length >= 2) {
             ensureBackgroundThread {
-                val searchQuery = "%$text%"
-                val messages = messagesDB.getMessagesWithText(searchQuery)
-                val conversations = conversationsDB.getConversationsWithText(searchQuery)
+                // Wait for a pause in typing so a fast typist does not trigger a full scan per key.
+                Thread.sleep(SEARCH_DEBOUNCE_MS)
+                if (text != lastSearchedText) return@ensureBackgroundThread
+                val messages = SearchMatcher.messages(messagesDB, text)
+                val conversations = SearchMatcher.conversations(conversationsDB, text)
                 if (text == lastSearchedText) {
                     showSearchResults(messages, conversations, text)
                 }
