@@ -53,8 +53,9 @@ class ConversationsAdapter(
         menu.apply {
             findItem(R.id.cab_block_number).title =
                 activity.getString(org.fossify.commons.R.string.block_number)
+            val isKnown = ConversationCategorizer.isKnownContact(selectedConversation)
             findItem(R.id.cab_add_number_to_contact).isVisible =
-                isSingleSelection && !isGroupConversation
+                isSingleSelection && !isGroupConversation && !isKnown
             findItem(R.id.cab_dial_number).isVisible =
                 isSingleSelection && !isGroupConversation &&
                         !isShortCodeWithLetters(selectedConversation.phoneNumber)

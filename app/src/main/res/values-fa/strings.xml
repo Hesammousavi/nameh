@@ -149,6 +149,7 @@
     <string name="settings_group_backup">پشتیبان‌گیری و بازیابی</string>
     <string name="details_call">تماس</string>
     <string name="details_add_contact">افزودن مخاطب</string>
+    <string name="details_view_contact">مشاهده مخاطب</string>
     <string name="details_block">مسدود کردن</string>
     <string name="details_is_promotion">این فرستنده تبلیغاتی است</string>
     <string name="sort_and_filter">مرتب‌سازی و فیلتر</string>

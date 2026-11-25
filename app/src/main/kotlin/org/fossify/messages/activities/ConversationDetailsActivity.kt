@@ -132,6 +132,19 @@ class ConversationDetailsActivity : SimpleActivity() {
                 }
             )
         }
+        if (!isGroup) {
+            // a number that is already a contact opens that contact instead of offering to add it again
+            getContactFromAddress(number) { contact ->
+                if (contact != null) {
+                    runOnUiThread {
+                        val icon = org.fossify.commons.R.drawable.ic_person_vector
+                        bindAction(binding.actionAddContact, icon, R.string.details_view_contact, true) {
+                            startContactDetailsIntent(contact)
+                        }
+                    }
+                }
+            }
+        }
         bindAction(binding.actionArchive, R.drawable.ic_archive_vector, R.string.archive, config.isArchiveAvailable) {
             ConversationActions.archive(this, threadId) { finish() }
         }

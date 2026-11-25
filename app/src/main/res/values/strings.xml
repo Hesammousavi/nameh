@@ -215,6 +215,7 @@
     <string name="settings_group_backup">Backup and restore</string>
     <string name="details_call">Call</string>
     <string name="details_add_contact">Add contact</string>
+    <string name="details_view_contact">View contact</string>
     <string name="details_block">Block</string>
     <string name="details_is_promotion">Treat this sender as promotional</string>
     <string name="sort_and_filter">Sort and filter</string>
