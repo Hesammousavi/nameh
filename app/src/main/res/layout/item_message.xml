@@ -87,5 +87,16 @@
             android:textSize="12sp"
             android:visibility="gone"
             tools:text="Suspicious link" />
+
+        <TextView
+            android:id="@+id/thread_message_meta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/thread_message_link_warning"
+            android:layout_marginHorizontal="8dp"
+            android:layout_marginBottom="2dp"
+            android:layout_toEndOf="@id/thread_message_sender_photo"
+            android:visibility="gone"
+            tools:text="19:54" />
     </RelativeLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

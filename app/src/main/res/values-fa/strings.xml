@@ -135,6 +135,9 @@
     <string name="transaction_show_original">متن اصلی</string>
     <string name="transaction_hide_original">پنهان کردن متن اصلی</string>
     <string name="conversation_archived">گفتگو بایگانی شد</string>
+    <string name="day_today">امروز</string>
+    <string name="day_yesterday">دیروز</string>
+    <string name="sim_label">سیم %1$s</string>
     <string name="time_display">نمایش ساعت</string>
     <string name="time_display_auto">خودکار (طبق زبان و ساعت دستگاه)</string>
     <string name="time_display_24_persian">۲۴ ساعته، ارقام فارسی (۱۹:۵۴)</string>
@@ -152,11 +155,7 @@
     <string name="details_view_contact">مشاهده مخاطب</string>
     <string name="details_block">مسدود کردن</string>
     <string name="details_is_promotion">این فرستنده تبلیغاتی است</string>
-    <string name="sort_and_filter">مرتب‌سازی و فیلتر</string>
-    <string name="sort_newest_first">از جدیدترین به قدیمی‌ترین</string>
-    <string name="sort_oldest_first">از قدیمی‌ترین به جدیدترین</string>
     <string name="filter_unread_only">فقط نخوانده‌ها</string>
-    <string name="apply">اعمال</string>
     <string name="marked_read">به‌عنوان خوانده‌شده علامت خورد</string>
     <string name="marked_unread">به‌عنوان نخوانده علامت خورد</string>
     <!-- Clear Persian wording for the selection menu (the library's translations are literal and confusing). -->

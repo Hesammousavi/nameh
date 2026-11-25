@@ -21,11 +21,6 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getStringSet("nameh_unread_only", emptySet())!!
         set(value) = prefs.edit().putStringSet("nameh_unread_only", value).apply()
 
-    /** Tabs that list their conversations from the oldest. */
-    var oldestFirstTabs: Set<String>
-        get() = prefs.getStringSet("nameh_oldest_first", emptySet())!!
-        set(value) = prefs.edit().putStringSet("nameh_oldest_first", value).apply()
-
     /** How times are shown; one of the [TimeDisplay] constants. */
     var timeDisplay: Int
         get() = prefs.getInt("nameh_time_display", TimeDisplay.AUTO)

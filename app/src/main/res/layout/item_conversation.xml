@@ -98,7 +98,8 @@
         app:layout_constraintTop_toTopOf="@id/conversation_body_short"
         tools:visibility="visible" />
 
-    <org.fossify.commons.views.MyTextView
+    <!-- A plain TextView on purpose: Commons recolours every MyTextView to the screen's text colour. -->
+    <TextView
         android:id="@+id/unread_count_badge"
         android:layout_width="wrap_content"
         android:layout_height="@dimen/small_icon_size"

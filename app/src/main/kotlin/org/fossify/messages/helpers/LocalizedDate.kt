@@ -12,6 +12,31 @@ import java.util.Locale
 
 private val PERSIAN_LOCALE = ULocale("fa_IR@calendar=persian")
 
+/** One number per calendar day (year * 1000 + day of year), to tell whether two messages are on the same day. */
+fun dayKeyOf(seconds: Int): Int {
+    val calendar = Calendar.getInstance().apply { timeInMillis = seconds * MILLIS_PER_SECOND }
+    return calendar.get(Calendar.YEAR) * DAY_KEY_YEAR_FACTOR + calendar.get(Calendar.DAY_OF_YEAR)
+}
+
+private const val MILLIS_PER_SECOND = 1000L
+private const val DAY_KEY_YEAR_FACTOR = 1000
+
+/** "Today", "Yesterday" or the date (Jalali when the language is Persian), for the day headers of a conversation. */
+fun Long.formatDayLabel(context: Context): String {
+    val day = dayKeyOf((this / MILLIS_PER_SECOND).toInt())
+    val now = Calendar.getInstance()
+    val yesterday = (now.clone() as Calendar).apply { add(Calendar.DAY_OF_YEAR, -1) }
+    return when (day) {
+        now.get(Calendar.YEAR) * DAY_KEY_YEAR_FACTOR + now.get(Calendar.DAY_OF_YEAR) ->
+            context.getString(org.fossify.messages.R.string.day_today)
+
+        yesterday.get(Calendar.YEAR) * DAY_KEY_YEAR_FACTOR + yesterday.get(Calendar.DAY_OF_YEAR) ->
+            context.getString(org.fossify.messages.R.string.day_yesterday)
+
+        else -> formatDateOrTimeLocalized(context, hideTimeOnOtherDays = true, showCurrentYear = false)
+    }
+}
+
 /** How the time of day is shown, chosen in Settings > Appearance independently of the app language. */
 object TimeDisplay {
     const val AUTO = 0

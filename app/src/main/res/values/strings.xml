@@ -201,6 +201,9 @@
     <string name="transaction_show_original">Original text</string>
     <string name="transaction_hide_original">Hide original text</string>
     <string name="conversation_archived">Conversation archived</string>
+    <string name="day_today">Today</string>
+    <string name="day_yesterday">Yesterday</string>
+    <string name="sim_label">SIM %1$s</string>
     <string name="time_display">Time display</string>
     <string name="time_display_auto">Automatic (follows language and device clock)</string>
     <string name="time_display_24_persian">24-hour, Persian digits (۱۹:۵۴)</string>
@@ -218,11 +221,7 @@
     <string name="details_view_contact">View contact</string>
     <string name="details_block">Block</string>
     <string name="details_is_promotion">Treat this sender as promotional</string>
-    <string name="sort_and_filter">Sort and filter</string>
-    <string name="sort_newest_first">Newest first</string>
-    <string name="sort_oldest_first">Oldest first</string>
     <string name="filter_unread_only">Only unread</string>
-    <string name="apply">Apply</string>
     <string name="marked_read">Marked as read</string>
     <string name="marked_unread">Marked as unread</string>
     <string name="send_message">Send</string>

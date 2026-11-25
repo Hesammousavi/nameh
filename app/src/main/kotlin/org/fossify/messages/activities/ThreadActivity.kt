@@ -159,6 +159,8 @@ import org.fossify.messages.extensions.updateScheduledMessagesThreadId
 import org.fossify.messages.helpers.AudioPlayerManager
 import org.fossify.messages.helpers.BadgeColors
 import org.fossify.messages.helpers.PhoneText
+import org.fossify.messages.helpers.StickyDate
+import org.fossify.messages.helpers.dayKeyOf
 import org.fossify.messages.helpers.CAPTURE_AUDIO_INTENT
 import org.fossify.messages.helpers.CAPTURE_PHOTO_INTENT
 import org.fossify.messages.helpers.CAPTURE_VIDEO_INTENT
@@ -604,6 +606,7 @@ class ThreadActivity : SimpleActivity() {
             )
 
             binding.threadMessagesList.adapter = currAdapter
+            StickyDate(binding.threadStickyDate, binding.threadMessagesList) { currAdapter.currentList }.attach()
         }
         return currAdapter as ThreadAdapter
     }
@@ -1325,16 +1328,6 @@ class ThreadActivity : SimpleActivity() {
         }
     }
 
-    private fun shouldShowThreadDateTime(
-        message: Message,
-        prevDateTime: Int,
-        prevSIMId: Int,
-    ): Boolean {
-        val isSentFromDifferentKnownSIM =
-            prevSIMId != -1 && message.subscriptionId != -1 && prevSIMId != message.subscriptionId
-        return message.date - prevDateTime > MIN_DATE_TIME_DIFF_SECS || isSentFromDifferentKnownSIM
-    }
-
     @SuppressLint("MissingPermission")
     private fun getThreadItems(): List<ThreadItem> {
         if (isFinishing) {
@@ -1344,24 +1337,16 @@ class ThreadActivity : SimpleActivity() {
         val messageSnapshot = messages.toSortedMessages()
         val items = ArrayList<ThreadItem>()
 
-        val subscriptionIdToSimId = HashMap<Int, String>()
-        subscriptionIdToSimId[-1] = "?"
-        subscriptionManagerCompat().activeSubscriptionInfoList?.forEachIndexed { index, subscriptionInfo ->
-            subscriptionIdToSimId[subscriptionInfo.subscriptionId] = "${index + 1}"
-        }
-
-        var prevDateTime = 0
-        var prevSIMId = -2
+        var prevDay = -1
         var hadUnreadItems = false
         val cnt = messageSnapshot.size
         for (i in 0 until cnt) {
             val message = messageSnapshot.getOrNull(i) ?: continue
-            // do not show the date/time above every message, only if the difference between the 2 messages is at least MIN_DATE_TIME_DIFF_SECS,
-            // or if the message is sent from a different SIM
-            if (shouldShowThreadDateTime(message, prevDateTime, prevSIMId)) {
-                val simCardID = subscriptionIdToSimId[message.subscriptionId] ?: "?"
-                items.add(ThreadDateTime(message.date, simCardID))
-                prevDateTime = message.date
+            // a date header only where the day changes; the time and SIM sit quietly under the messages
+            val day = dayKeyOf(message.date)
+            if (day != prevDay) {
+                items.add(ThreadDateTime(message.date, ""))
+                prevDay = day
             }
             items.add(message)
 
@@ -1387,7 +1372,6 @@ class ThreadActivity : SimpleActivity() {
                     )
                 )
             }
-            prevSIMId = message.subscriptionId
         }
 
         if (hadUnreadItems) {
@@ -2200,7 +2184,6 @@ class ThreadActivity : SimpleActivity() {
         private const val TYPE_EDIT = 14
         private const val TYPE_SEND = 15
         private const val TYPE_DELETE = 16
-        private const val MIN_DATE_TIME_DIFF_SECS = 300
         private const val SCROLL_TO_BOTTOM_FAB_LIMIT = 20
         private const val PREFETCH_THRESHOLD = 45
     }

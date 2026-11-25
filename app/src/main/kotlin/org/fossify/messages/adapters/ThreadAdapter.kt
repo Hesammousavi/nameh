@@ -77,6 +77,8 @@ import org.fossify.messages.helpers.EXTRA_VCARD_URI
 import org.fossify.messages.helpers.NamehFont
 import org.fossify.messages.helpers.ActionModeStyle
 import org.fossify.messages.helpers.LinkWarning
+import org.fossify.messages.helpers.MessageMeta
+import org.fossify.messages.helpers.formatDayLabel
 import org.fossify.messages.helpers.THREAD_DATE_TIME
 import org.fossify.messages.helpers.TransactionCard
 import org.fossify.messages.helpers.THREAD_RECEIVED_MESSAGE
@@ -113,6 +115,8 @@ class ThreadAdapter(
 
     companion object {
         private const val DARK_BACKGROUND_LUMINANCE = 0.5
+        private const val META_TEXT_SCALE = 0.7f
+        private const val DAY_HEADER_TEXT_SCALE = 0.85f
         private const val MAX_MEDIA_HEIGHT_RATIO = 3
         private const val SIM_BITS = 21
         private const val SIM_MASK = (1L shl SIM_BITS) - 1
@@ -410,6 +414,16 @@ class ThreadAdapter(
                 textColor = textColor,
                 screenColor = activity.getProperBackgroundColor()
             )
+            val next = holder.bindingAdapterPosition.takeIf { it >= 0 }?.let { currentList.getOrNull(it + 1) }
+            MessageMeta.bind(
+                view = threadMessageMeta,
+                message = message,
+                show = !MessageMeta.continuesCluster(message, next),
+                showSim = hasMultipleSIMCards,
+                textColor = textColor,
+                sizePx = fontSize * META_TEXT_SCALE,
+                photoId = R.id.thread_message_sender_photo
+            )
             LinkWarning.bindBanner(
                 view = threadMessageLinkWarning,
                 body = message.body,
@@ -651,22 +665,10 @@ class ThreadAdapter(
     private fun setupDateTime(view: View, dateTime: ThreadDateTime) {
         ItemThreadDateTimeBinding.bind(view).apply {
             threadDateTime.apply {
-                text = (dateTime.date * 1000L).formatDateOrTimeLocalized(
-                    context = context,
-                    hideTimeOnOtherDays = false,
-                    showCurrentYear = false
-                )
-                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
+                text = (dateTime.date * 1000L).formatDayLabel(context)
+                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * DAY_HEADER_TEXT_SCALE)
             }
             threadDateTime.setTextColor(textColor)
-
-            threadSimIcon.beVisibleIf(hasMultipleSIMCards)
-            threadSimNumber.beVisibleIf(hasMultipleSIMCards)
-            if (hasMultipleSIMCards) {
-                threadSimNumber.text = dateTime.simID
-                threadSimNumber.setTextColor(textColor.getContrastColor())
-                threadSimIcon.applyColorFilter(textColor)
-            }
         }
     }
 
