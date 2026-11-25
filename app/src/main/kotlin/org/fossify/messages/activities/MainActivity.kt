@@ -71,6 +71,7 @@ import org.fossify.messages.helpers.OPEN_PROMOTIONS_TAB
 import org.fossify.messages.helpers.OtpBanner
 import org.fossify.messages.helpers.SEARCHED_MESSAGE_ID
 import org.fossify.messages.helpers.SearchMatcher
+import org.fossify.messages.helpers.TabSortFilter
 import org.fossify.messages.helpers.THREAD_ID
 import org.fossify.messages.helpers.THREAD_TITLE
 import org.fossify.messages.helpers.formatDateOrTimeLocalized
@@ -125,6 +126,10 @@ class MainActivity : SimpleActivity() {
         appLaunched(BuildConfig.APPLICATION_ID)
         setupOptionsMenu()
         refreshMenuItems()
+        // a fresh start always opens on Personal; the last tab is only kept while the app stays open
+        if (savedInstanceState == null && !intent.getBooleanExtra(OPEN_PROMOTIONS_TAB, false)) {
+            config.selectedCategory = SmsCategory.PERSONAL
+        }
         categoryTabs.setup(config.selectedCategory)
         selectPromotionsTabIfRequested(intent)
 
@@ -218,6 +223,7 @@ class MainActivity : SimpleActivity() {
 
         binding.mainMenu.requireToolbar().setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {
+                R.id.sort_filter -> TabSortFilter.showDialog(this, openCategory()) { renderConversations() }
                 R.id.show_recycle_bin -> launchRecycleBin()
                 R.id.show_archived -> launchArchivedConversations()
                 R.id.settings -> launchSettings()
@@ -428,7 +434,7 @@ class MainActivity : SimpleActivity() {
             currAdapter = ConversationsAdapter(
                 activity = this,
                 recyclerView = binding.conversationsList,
-                onRefresh = { notifyDatasetChanged() },
+                onRefresh = { recategorize() },
                 itemClick = { handleConversationClick(it) }
             )
 
@@ -453,13 +459,7 @@ class MainActivity : SimpleActivity() {
 
     /** Shows the conversations of the selected tab. Called after loading and when the tab changes. */
     private fun renderConversations(cached: Boolean = false) {
-        val visibleConversations = conversationsForSelectedTab()
-        val sortedConversations = visibleConversations
-            .sortedWith(
-                compareByDescending<Conversation> {
-                    config.pinnedConversations.contains(it.threadId.toString())
-                }.thenByDescending { it.date }
-            ).toMutableList() as ArrayList<Conversation>
+        val sortedConversations = TabSortFilter.apply(this, openCategory(), conversationsForSelectedTab())
 
         if (cached && config.appRunCount == 1) {
             // there are no cached conversations on the first run so we show the
@@ -467,7 +467,7 @@ class MainActivity : SimpleActivity() {
             showOrHideProgress(categorizedConversations.isEmpty())
         } else {
             showOrHideProgress(false)
-            showOrHidePlaceholder(visibleConversations.isEmpty())
+            showOrHidePlaceholder(sortedConversations.isEmpty())
         }
 
         try {
@@ -543,9 +543,11 @@ class MainActivity : SimpleActivity() {
             }.start()
     }
 
-    @SuppressLint("NotifyDataSetChanged")
-    private fun notifyDatasetChanged() {
-        getOrCreateConversationsAdapter().notifyDataSetChanged()
+    /** Sorts the conversations into tabs again, e.g. after the user moved a sender to another tab. */
+    private fun recategorize() {
+        categorizedConversations = ConversationCategorizer.categorize(this, categorizedConversations)
+        updateCategoryTabs()
+        renderConversations()
     }
 
     private fun handleConversationClick(any: Any) {

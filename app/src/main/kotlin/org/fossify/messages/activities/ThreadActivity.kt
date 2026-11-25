@@ -158,6 +158,7 @@ import org.fossify.messages.extensions.updateLastConversationMessage
 import org.fossify.messages.extensions.updateScheduledMessagesThreadId
 import org.fossify.messages.helpers.AudioPlayerManager
 import org.fossify.messages.helpers.BadgeColors
+import org.fossify.messages.helpers.PhoneText
 import org.fossify.messages.helpers.CAPTURE_AUDIO_INTENT
 import org.fossify.messages.helpers.CAPTURE_PHOTO_INTENT
 import org.fossify.messages.helpers.CAPTURE_VIDEO_INTENT
@@ -263,7 +264,7 @@ class ThreadActivity : SimpleActivity() {
 
         threadId = intent.getLongExtra(THREAD_ID, 0L)
         intent.getStringExtra(THREAD_TITLE)?.let {
-            binding.threadToolbar.title = it
+            binding.threadToolbar.title = PhoneText.isolate(it)
         }
         isRecycleBin = intent.getBooleanExtra(IS_RECYCLE_BIN, false)
         isLaunchedFromShortcut = intent.getBooleanExtra(IS_LAUNCHED_FROM_SHORTCUT, false)
@@ -1068,11 +1069,9 @@ class ThreadActivity : SimpleActivity() {
 
     private fun setupThreadTitle() {
         val title = conversation?.title
-        binding.threadToolbar.title = if (!title.isNullOrEmpty()) {
-            title
-        } else {
-            participants.getThreadTitle()
-        }
+        binding.threadToolbar.title = PhoneText.isolate(
+            if (!title.isNullOrEmpty()) title else participants.getThreadTitle()
+        )
     }
 
     @SuppressLint("MissingPermission")

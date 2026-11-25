@@ -27,6 +27,7 @@ import org.fossify.messages.extensions.getAllDrafts
 import org.fossify.messages.helpers.ActionModeStyle
 import org.fossify.messages.helpers.BadgeColors
 import org.fossify.messages.helpers.NamehFont
+import org.fossify.messages.helpers.PhoneText
 import org.fossify.messages.helpers.formatDateOrTimeLocalized
 import org.fossify.messages.models.Conversation
 
@@ -157,7 +158,7 @@ abstract class BaseConversationsAdapter(
             conversationFrame.isSelected = selectedKeys.contains(conversation.hashCode())
 
             conversationAddress.apply {
-                text = conversation.title
+                PhoneText.setOn(this, conversation.title)
                 setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * 1.2f)
             }
 

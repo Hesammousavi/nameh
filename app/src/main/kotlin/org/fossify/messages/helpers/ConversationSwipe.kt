@@ -133,12 +133,20 @@ class ConversationSwipe(
         }
 
         private fun toggleRead(activity: SimpleActivity, conversation: Conversation) {
+            val wasRead = conversation.read
+            setRead(activity, conversation.threadId, read = !wasRead)
+            activity.runOnUiThread {
+                val root = activity.findViewById<android.view.View>(android.R.id.content)
+                val message = if (wasRead) R.string.marked_unread else R.string.marked_read
+                Snackbar.make(root, message, Snackbar.LENGTH_LONG)
+                    .setAction(R.string.undo) { setRead(activity, conversation.threadId, read = wasRead) }
+                    .show()
+            }
+        }
+
+        private fun setRead(activity: SimpleActivity, threadId: Long, read: Boolean) {
             ensureBackgroundThread {
-                if (conversation.read) {
-                    activity.markThreadMessagesUnread(conversation.threadId)
-                } else {
-                    activity.markThreadMessagesRead(conversation.threadId)
-                }
+                if (read) activity.markThreadMessagesRead(threadId) else activity.markThreadMessagesUnread(threadId)
                 refreshConversations()
             }
         }

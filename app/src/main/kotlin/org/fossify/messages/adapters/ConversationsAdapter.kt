@@ -117,7 +117,10 @@ class ConversationsAdapter(
             }
             activity.config.setSenderOverride(conversation.phoneNumber, chosen)
         }
-        refreshConversationsAndFinishActMode()
+        activity.runOnUiThread {
+            finishActMode()
+            onRefresh()
+        }
         if (selected.isNotEmpty()) SenderRulesUi.offerUndo(activity, chosen, previous)
     }
 

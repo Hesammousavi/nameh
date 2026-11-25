@@ -151,7 +151,7 @@ class NotificationHelper(private val context: Context) {
                 }
 
                 LOCK_SCREEN_SENDER -> {
-                    setContentTitle(sender)
+                    setContentTitle(sender?.let { PhoneText.isolate(it) })
                     setLargeIcon(largeIcon)
                     val summaryText = context.getString(R.string.new_message)
                     setStyle(

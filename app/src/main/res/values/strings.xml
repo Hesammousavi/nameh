@@ -201,6 +201,13 @@
     <string name="transaction_show_original">Original text</string>
     <string name="transaction_hide_original">Hide original text</string>
     <string name="conversation_archived">Conversation archived</string>
+    <string name="sort_and_filter">Sort and filter</string>
+    <string name="sort_newest_first">Newest first</string>
+    <string name="sort_oldest_first">Oldest first</string>
+    <string name="filter_unread_only">Only unread</string>
+    <string name="apply">Apply</string>
+    <string name="marked_read">Marked as read</string>
+    <string name="marked_unread">Marked as unread</string>
     <string name="send_message">Send</string>
     <string name="channel_unread_count">Unread count</string>
     <string name="unread_messages_count">%1$s unread messages</string>

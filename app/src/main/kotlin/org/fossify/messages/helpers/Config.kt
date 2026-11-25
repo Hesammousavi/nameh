@@ -16,6 +16,16 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getBoolean("nameh_theme_applied", false)
         set(value) = prefs.edit().putBoolean("nameh_theme_applied", value).apply()
 
+    /** Tabs (as [SmsCategory] ids; UNKNOWN is the list when tabs are off) that show only unread conversations. */
+    var unreadOnlyTabs: Set<String>
+        get() = prefs.getStringSet("nameh_unread_only", emptySet())!!
+        set(value) = prefs.edit().putStringSet("nameh_unread_only", value).apply()
+
+    /** Tabs that list their conversations from the oldest. */
+    var oldestFirstTabs: Set<String>
+        get() = prefs.getStringSet("nameh_oldest_first", emptySet())!!
+        set(value) = prefs.edit().putStringSet("nameh_oldest_first", value).apply()
+
     /** Show the unread count on the app icon (carried by one silent notification). */
     var showIconBadge: Boolean
         get() = prefs.getBoolean("nameh_show_icon_badge", true)
