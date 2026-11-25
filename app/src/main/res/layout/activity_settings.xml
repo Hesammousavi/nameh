@@ -35,8 +35,18 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
+            <LinearLayout
+                android:id="@+id/settings_home"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                android:background="@drawable/nameh_card_surface"
+                android:orientation="vertical"
+                android:visibility="gone" />
+
             <TextView
                 android:id="@+id/settings_color_customization_section_label"
+        android:tag="appearance"
                 style="@style/SettingsSectionLabelStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -44,6 +54,7 @@
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/settings_color_customization_holder"
+        android:tag="appearance"
                 style="@style/SettingsHolderTextViewOneLinerStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -77,6 +88,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_use_english_holder"
+        android:tag="appearance"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -92,6 +104,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_language_holder"
+        android:tag="appearance"
                 style="@style/SettingsHolderTextViewStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -115,6 +128,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_change_date_time_format_holder"
+        android:tag="appearance"
                 style="@style/SettingsHolderTextViewOneLinerStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -129,7 +143,31 @@
             </RelativeLayout>
 
             <RelativeLayout
+                android:id="@+id/settings_time_display_holder"
+                android:tag="appearance"
+                style="@style/SettingsHolderTextViewStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <org.fossify.commons.views.MyTextView
+                    android:id="@+id/settings_time_display_label"
+                    style="@style/SettingsTextLabelStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/time_display" />
+
+                <org.fossify.commons.views.MyTextView
+                    android:id="@+id/settings_time_display"
+                    style="@style/SettingsTextValueStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/settings_time_display_label" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
                 android:id="@+id/settings_manage_blocked_numbers_holder"
+        android:tag="security"
                 style="@style/SettingsHolderTextViewOneLinerStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -145,6 +183,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_manage_blocked_keywords_holder"
+        android:tag="security"
                 style="@style/SettingsHolderTextViewOneLinerStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -160,6 +199,7 @@
 
             <TextView
                 android:id="@+id/settings_promotion_filter_label"
+        android:tag="organize"
                 style="@style/SettingsSectionLabelStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -167,6 +207,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_sort_into_tabs_holder"
+        android:tag="organize"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -182,6 +223,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_quiet_promotions_holder"
+        android:tag="organize"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -197,6 +239,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_icon_badge_holder"
+        android:tag="organize"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -212,6 +255,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_link_warnings_holder"
+        android:tag="organize"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -227,6 +271,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_sender_choices_holder"
+        android:tag="organize"
                 style="@style/SettingsHolderTextViewStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -242,6 +287,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_font_size_holder"
+        android:tag="appearance"
                 style="@style/SettingsHolderTextViewStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -269,6 +315,7 @@
 
             <TextView
                 android:id="@+id/settings_notifications_label"
+        android:tag="notifications"
                 style="@style/SettingsSectionLabelStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -276,6 +323,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_customize_notifications_holder"
+        android:tag="notifications"
                 style="@style/SettingsHolderTextViewOneLinerStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -291,6 +339,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_lock_screen_visibility_holder"
+        android:tag="notifications"
                 style="@style/SettingsHolderTextViewStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -318,6 +367,7 @@
 
             <TextView
                 android:id="@+id/settings_outgoing_messages_label"
+        android:tag="sending"
                 style="@style/SettingsSectionLabelStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -325,6 +375,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_show_character_counter_holder"
+        android:tag="sending"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -340,6 +391,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_use_simple_characters_holder"
+        android:tag="sending"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -355,6 +407,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_send_on_enter_holder"
+        android:tag="sending"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -370,6 +423,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_enable_delivery_reports_holder"
+        android:tag="sending"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -385,6 +439,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_send_long_message_mms_holder"
+        android:tag="sending"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -400,6 +455,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_send_group_message_mms_holder"
+        android:tag="sending"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -415,6 +471,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_mms_file_size_limit_holder"
+        android:tag="sending"
                 style="@style/SettingsHolderTextViewStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -442,6 +499,7 @@
 
             <TextView
                 android:id="@+id/settings_archived_messages_label"
+        android:tag="storage"
                 style="@style/SettingsSectionLabelStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -449,6 +507,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_keep_conversations_archived_holder"
+        android:tag="storage"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -468,6 +527,7 @@
 
             <TextView
                 android:id="@+id/settings_recycle_bin_label"
+        android:tag="storage"
                 style="@style/SettingsSectionLabelStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -475,6 +535,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_use_recycle_bin_holder"
+        android:tag="storage"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -490,6 +551,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_empty_recycle_bin_holder"
+        android:tag="storage"
                 style="@style/SettingsHolderTextViewStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -517,6 +579,7 @@
 
             <TextView
                 android:id="@+id/settings_security_label"
+        android:tag="security"
                 style="@style/SettingsSectionLabelStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -524,6 +587,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_app_password_protection_holder"
+        android:tag="security"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -543,6 +607,7 @@
 
             <TextView
                 android:id="@+id/settings_migrating_label"
+        android:tag="backup"
                 style="@style/SettingsSectionLabelStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -550,6 +615,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_export_messages_holder"
+        android:tag="backup"
                 style="@style/SettingsHolderTextViewOneLinerStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -565,6 +631,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_import_messages_holder"
+        android:tag="backup"
                 style="@style/SettingsHolderTextViewOneLinerStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">

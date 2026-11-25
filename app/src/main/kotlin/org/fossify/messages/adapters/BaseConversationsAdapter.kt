@@ -163,6 +163,7 @@ abstract class BaseConversationsAdapter(
             }
 
             conversationBodyShort.apply {
+                PhoneText.alignToStart(this)
                 text = smsDraft ?: conversation.snippet
                 setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * 0.9f)
             }

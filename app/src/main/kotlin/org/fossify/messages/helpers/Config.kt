@@ -26,6 +26,11 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getStringSet("nameh_oldest_first", emptySet())!!
         set(value) = prefs.edit().putStringSet("nameh_oldest_first", value).apply()
 
+    /** How times are shown; one of the [TimeDisplay] constants. */
+    var timeDisplay: Int
+        get() = prefs.getInt("nameh_time_display", TimeDisplay.AUTO)
+        set(value) = prefs.edit().putInt("nameh_time_display", value).apply()
+
     /** Show the unread count on the app icon (carried by one silent notification). */
     var showIconBadge: Boolean
         get() = prefs.getBoolean("nameh_show_icon_badge", true)

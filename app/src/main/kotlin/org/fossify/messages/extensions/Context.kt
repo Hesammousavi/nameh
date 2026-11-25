@@ -428,10 +428,12 @@ fun Context.getConversations(
                     phoneNumbers.first()
                 ) else ""
             val isGroupConversation = phoneNumbers.size > 1
-            val read = cursor.getIntValue(Threads.READ) == 1
+            // A conversation is unread when it holds unread messages. The thread's own READ flag is not trusted:
+            // on some devices it stays 0 after every message was read, so opened chats came back as unread.
+            val unreadCount = unreadMap[id] ?: 0
+            val read = unreadCount == 0
             val archived =
                 if (archiveAvailable) cursor.getIntValue(Threads.ARCHIVED) == 1 else false
-            val unreadCount = if (!read) unreadMap[id] ?: 0 else 0
             val conversation = Conversation(
                 threadId = id,
                 snippet = snippet,

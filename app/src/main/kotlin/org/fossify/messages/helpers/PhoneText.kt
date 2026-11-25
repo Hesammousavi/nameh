@@ -18,15 +18,17 @@ object PhoneText {
     /** For places that only take a string (toolbar title, notification): embeds a number as left-to-right text. */
     fun isolate(text: String): String = if (looksLikeNumber(text)) "$LRE$text$PDF" else text
 
-    /** Sets [text] on [view]; a number is laid out left to right but still aligned to the start side. */
+    /**
+     * Sets [text] on [view]. A number is laid out left to right, other text by its own script, and in both cases it
+     * stays aligned to the start side of the screen: an English name in a right-to-left list is not pushed left.
+     */
     fun setOn(view: TextView, text: String) {
         view.text = text
-        if (looksLikeNumber(text)) {
-            view.textDirection = View.TEXT_DIRECTION_LTR
-            view.textAlignment = View.TEXT_ALIGNMENT_VIEW_START
-        } else {
-            view.textDirection = View.TEXT_DIRECTION_INHERIT
-            view.textAlignment = View.TEXT_ALIGNMENT_GRAVITY
-        }
+        view.textDirection = if (looksLikeNumber(text)) View.TEXT_DIRECTION_LTR else View.TEXT_DIRECTION_INHERIT
+        alignToStart(view)
+    }
+
+    fun alignToStart(view: TextView) {
+        view.textAlignment = View.TEXT_ALIGNMENT_VIEW_START
     }
 }

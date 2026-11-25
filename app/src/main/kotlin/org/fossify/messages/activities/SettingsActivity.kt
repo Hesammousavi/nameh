@@ -48,6 +48,8 @@ import org.fossify.messages.helpers.LOCK_SCREEN_SENDER_MESSAGE
 import org.fossify.messages.helpers.LauncherBadge
 import org.fossify.messages.helpers.MessagesImporter
 import org.fossify.messages.helpers.SenderRulesUi
+import org.fossify.messages.helpers.SettingsSections
+import org.fossify.messages.helpers.TimeDisplay
 import org.fossify.messages.helpers.refreshConversations
 import java.util.Locale
 import kotlin.system.exitProcess
@@ -103,6 +105,7 @@ class SettingsActivity : SimpleActivity() {
         setupCustomizeNotifications()
         setupUseEnglish()
         setupLanguage()
+        setupTimeDisplay()
         setupManageBlockedNumbers()
         setupManageBlockedKeywords()
         setupChangeDateTimeFormat()
@@ -142,10 +145,15 @@ class SettingsActivity : SimpleActivity() {
             binding.settingsArchivedMessagesLabel,
             binding.settingsRecycleBinLabel,
             binding.settingsSecurityLabel,
-            binding.settingsMigratingLabel
+            binding.settingsMigratingLabel,
+            binding.settingsPromotionFilterLabel
         ).forEach {
             it.setTextColor(getProperPrimaryColor())
         }
+
+        val section = SettingsSections.find(intent.getStringExtra(SettingsSections.EXTRA_SECTION))
+        binding.settingsToolbar.title = getString(section?.title ?: org.fossify.commons.R.string.settings)
+        SettingsSections.apply(this, binding.settingsHolder, binding.settingsHome, section)
     }
 
     private fun setupMessagesExport() {
@@ -201,6 +209,24 @@ class SettingsActivity : SimpleActivity() {
             }
         } else {
             settingsLanguageHolder.beGone()
+        }
+    }
+
+    private fun setupTimeDisplay() = binding.apply {
+        val options = listOf(
+            TimeDisplay.AUTO to R.string.time_display_auto,
+            TimeDisplay.H24_PERSIAN to R.string.time_display_24_persian,
+            TimeDisplay.H24_LATIN to R.string.time_display_24_latin,
+            TimeDisplay.H12_LATIN to R.string.time_display_12_latin,
+        )
+        settingsTimeDisplay.text = getString(options.first { it.first == config.timeDisplay }.second)
+        settingsTimeDisplayHolder.setOnClickListener {
+            val items = ArrayList(options.map { RadioItem(it.first, getString(it.second)) })
+            RadioGroupDialog(this@SettingsActivity, items, config.timeDisplay) {
+                config.timeDisplay = it as Int
+                settingsTimeDisplay.text = getString(options.first { option -> option.first == it }.second)
+                refreshConversations()
+            }
         }
     }
 
