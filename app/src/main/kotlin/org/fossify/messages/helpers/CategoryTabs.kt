@@ -7,6 +7,7 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
 import android.view.View
+import android.widget.ImageView
 import android.widget.TextView
 import com.google.android.material.tabs.TabLayout
 import java.text.NumberFormat
@@ -24,9 +25,11 @@ class CategoryTabs(
     private val context: Context,
     private val tabs: TabLayout,
     private val onSelectionChanged: (SmsCategory) -> Unit,
+    private val onReselected: (SmsCategory) -> Unit,
 ) {
     private var primaryColor = Color.BLACK
     private var textColor = Color.BLACK
+    private var filtered: Set<SmsCategory> = emptySet()
 
     fun setup(initial: SmsCategory) {
         tabs.removeAllTabs()
@@ -48,7 +51,9 @@ class CategoryTabs(
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab) = styleLabel(tab, selected = false)
-            override fun onTabReselected(tab: TabLayout.Tab) = Unit
+            override fun onTabReselected(tab: TabLayout.Tab) {
+                (tab.tag as? SmsCategory)?.let(onReselected)
+            }
         })
     }
 
@@ -60,9 +65,11 @@ class CategoryTabs(
         tabs.getTabAt(CATEGORIES.indexOf(category).coerceAtLeast(0))?.select()
     }
 
-    fun setVisible(visible: Boolean) {
-        tabs.visibility = if (visible) View.VISIBLE else View.GONE
-    }
+    var isVisible: Boolean
+        get() = tabs.visibility == View.VISIBLE
+        set(value) {
+            tabs.visibility = if (value) View.VISIBLE else View.GONE
+        }
 
     fun updateColors(primary: Int, text: Int) {
         primaryColor = primary
@@ -70,6 +77,10 @@ class CategoryTabs(
         allTabs().forEach { tab ->
             val root = tab.customView ?: return@forEach
             root.findViewById<View>(R.id.category_tab_pill).background = pillBackground()
+            root.findViewById<ImageView>(R.id.category_tab_filter).apply {
+                visibility = if ((tab.tag as? SmsCategory) in filtered) View.VISIBLE else View.GONE
+                setColorFilter(primary)
+            }
             root.findViewById<TextView>(R.id.category_tab_label).setTextColor(
                 ColorStateList(
                     arrayOf(intArrayOf(android.R.attr.state_selected), intArrayOf()),
@@ -103,6 +114,13 @@ class CategoryTabs(
     private fun styleLabel(tab: TabLayout.Tab, selected: Boolean) {
         val label = tab.customView?.findViewById<TextView>(R.id.category_tab_label) ?: return
         label.typeface = NamehFont.typeface(context, if (selected) Typeface.BOLD else Typeface.NORMAL)
+    }
+
+    /** Marks the tabs that show only unread conversations with a small filter icon in the tab. */
+    fun setFilterActive(categories: Set<SmsCategory>) {
+        if (categories == filtered) return
+        filtered = categories
+        updateColors(primaryColor, textColor)
     }
 
     private fun pillBackground(): StateListDrawable {

@@ -113,10 +113,20 @@ class MainActivity : SimpleActivity() {
     }
 
     private val categoryTabs by lazy {
-        CategoryTabs(this, binding.categoryTabs) { category ->
-            config.selectedCategory = category
-            renderConversations()
-        }
+        CategoryTabs(
+            context = this,
+            tabs = binding.categoryTabs,
+            onSelectionChanged = { category ->
+                config.selectedCategory = category
+                renderConversations()
+            },
+            // tapping the open tab again shows only its unread conversations; tapping once more shows all
+            onReselected = { category ->
+                val key = category.id.toString()
+                config.unreadOnlyTabs = config.unreadOnlyTabs.let { if (key in it) it - key else it + key }
+                renderConversations()
+            }
+        )
     }
 
     @SuppressLint("InlinedApi")
@@ -457,6 +467,9 @@ class MainActivity : SimpleActivity() {
 
     /** Shows the conversations of the selected tab. Called after loading and when the tab changes. */
     private fun renderConversations(cached: Boolean = false) {
+        categoryTabs.setFilterActive(
+            CategoryTabs.CATEGORIES.filter { it.id.toString() in config.unreadOnlyTabs }.toSet()
+        )
         val sortedConversations = TabSortFilter.apply(this, openCategory(), conversationsForSelectedTab())
 
         if (cached && config.appRunCount == 1) {
@@ -487,7 +500,7 @@ class MainActivity : SimpleActivity() {
         ConversationCategorizer.inCategory(categorizedConversations, openCategory())
 
     private fun updateCategoryTabs() {
-        categoryTabs.setVisible(config.categoriesEnabled)
+        categoryTabs.isVisible = config.categoriesEnabled
         categoryTabs.updateColors(getProperPrimaryColor(), getProperTextColor())
         ensureBackgroundThread {
             val counts = ConversationCategorizer.unreadMessagesByCategory(this)
