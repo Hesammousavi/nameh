@@ -14,6 +14,7 @@ import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.messages.extensions.config
 import org.fossify.messages.extensions.rescheduleAllScheduledMessages
 import org.fossify.messages.helpers.MessagingCache
+import org.fossify.messages.helpers.SenderDirectory
 
 class App : FossifyApp() {
     override val isAppLockFeatureAvailable = true
@@ -22,6 +23,7 @@ class App : FossifyApp() {
         super.onCreate()
         disableUpstreamSideloadingWarning()
         applyNamehThemeOnce()
+        SenderDirectory.init(this)
         if (hasPermission(PERMISSION_READ_CONTACTS)) {
             listOf(
                 ContactsContract.Contacts.CONTENT_URI,
@@ -37,6 +39,7 @@ class App : FossifyApp() {
 
         ensureBackgroundThread {
             rescheduleAllScheduledMessages()
+            SenderDirectory.refreshStoredTitlesIfNeeded(this)
         }
     }
 

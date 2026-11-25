@@ -28,6 +28,7 @@ import org.fossify.messages.extensions.showReceivedMessageNotification
 import org.fossify.messages.extensions.updateConversationArchivedStatus
 import org.fossify.messages.helpers.LauncherBadge
 import org.fossify.messages.helpers.ReceiverUtils.isMessageFilteredOut
+import org.fossify.messages.helpers.SenderDirectory
 import org.fossify.messages.helpers.getSenderOverride
 import org.fossify.messages.helpers.refreshConversations
 import org.fossify.messages.helpers.refreshMessages
@@ -156,7 +157,8 @@ class SmsReceiver : BroadcastReceiver() {
             SmsClassifier.classify(
                 address = address,
                 body = body,
-                isKnownContact = senderName != address && senderName.any { it.isLetter() },
+                isKnownContact = senderName != address && senderName.any { it.isLetter() } &&
+                    !SenderDirectory.contains(address),
                 senderOverride = context.config.getSenderOverride(address)
             )
         } else {

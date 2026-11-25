@@ -43,7 +43,8 @@ object ConversationCategorizer {
      */
     fun isKnownContact(conversation: Conversation): Boolean {
         val title = conversation.title.trim()
-        return title.isNotEmpty() && title != conversation.phoneNumber.trim() && title.any { it.isLetter() }
+        return title.isNotEmpty() && title != conversation.phoneNumber.trim() && title.any { it.isLetter() } &&
+            !SenderDirectory.contains(conversation.phoneNumber)
     }
 
     /** The category a conversation falls back to when the user says "not a promotion". */

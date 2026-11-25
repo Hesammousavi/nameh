@@ -54,6 +54,7 @@ import org.fossify.messages.classifier.SmsCategory
 import org.fossify.messages.databases.MessagesDatabase
 import org.fossify.messages.helpers.AttachmentUtils.parseAttachmentNames
 import org.fossify.messages.helpers.Config
+import org.fossify.messages.helpers.SenderDirectory
 import org.fossify.messages.helpers.FILE_SIZE_NONE
 import org.fossify.messages.helpers.LauncherBadge
 import org.fossify.messages.helpers.MAX_MESSAGE_LENGTH
@@ -700,7 +701,10 @@ fun Context.getThreadContactNames(
     val names = ArrayList<String>()
     phoneNumbers.forEach { number ->
         val name = SimpleContactsHelper(this).getNameFromPhoneNumber(number)
-        if (name != number) {
+        val brandName = if (name == number) SenderDirectory.nameFor(number) else null
+        if (brandName != null) {
+            names.add(brandName)
+        } else if (name != number) {
             names.add(name)
         } else {
             val privateContact = privateContacts.firstOrNull { it.doesHavePhoneNumber(number) }
@@ -792,7 +796,7 @@ fun Context.getSuggestedContacts(
 fun Context.getNameAndPhotoFromPhoneNumber(number: String): NamePhoto {
     MessagingCache.namePhoto.get(number)?.let { return it }
     if (!hasPermission(PERMISSION_READ_CONTACTS)) {
-        return NamePhoto(number, null)
+        return NamePhoto(SenderDirectory.nameFor(number) ?: number, null)
     }
 
     val uri = Uri.withAppendedPath(PhoneLookup.CONTENT_FILTER_URI, Uri.encode(number))
@@ -809,11 +813,11 @@ fun Context.getNameAndPhotoFromPhoneNumber(number: String): NamePhoto {
                 val photoUri = cursor.getStringValue(PhoneLookup.PHOTO_URI)
                 NamePhoto(name, photoUri)
             } else {
-                NamePhoto(number, null)
+                NamePhoto(SenderDirectory.nameFor(number) ?: number, null)
             }
         }
     } catch (_: Exception) {
-        NamePhoto(number, null)
+        NamePhoto(SenderDirectory.nameFor(number) ?: number, null)
     }
 
     MessagingCache.namePhoto.put(number, result)

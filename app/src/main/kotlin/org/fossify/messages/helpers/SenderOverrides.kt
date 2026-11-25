@@ -22,7 +22,7 @@ fun Config.setSenderOverride(address: String, category: SmsCategory?) {
 }
 
 /** Numbers are compared by their last 10 digits so +98 and 0 prefixes match; other ids by lowercase text. */
-private fun senderKey(address: String): String {
+internal fun senderKey(address: String): String {
     val digits = address.filter { it.isDigit() }
     val isNumber = address.none { it.isLetter() } && digits.length >= MIN_NUMBER_DIGITS
     return if (isNumber) digits.takeLast(NUMBER_KEY_DIGITS) else address.lowercase()
