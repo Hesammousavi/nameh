@@ -1072,6 +1072,8 @@ class ThreadActivity : SimpleActivity() {
         binding.threadToolbar.title = PhoneText.isolate(
             if (!title.isNullOrEmpty()) title else participants.getThreadTitle()
         )
+        // tapping the name opens the conversation's profile page, as in other messaging apps
+        binding.threadToolbar.setOnClickListener { launchConversationDetails(threadId) }
     }
 
     @SuppressLint("MissingPermission")

@@ -32,90 +32,117 @@
         <LinearLayout
             android:id="@+id/conversation_details_holder"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="24dp">
+
+            <ImageView
+                android:id="@+id/details_avatar"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="24dp"
+                android:importantForAccessibility="no" />
 
             <TextView
-                android:id="@+id/notifications_heading"
-                style="@style/SettingsSectionLabelStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/notifications"
-                android:visibility="gone"
-                tools:visibility="visible" />
-
-            <RelativeLayout
-                android:id="@+id/custom_notifications_holder"
-                style="@style/SettingsHolderSwitchStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:visibility="gone"
-                tools:visibility="visible">
-
-                <org.fossify.commons.views.MyMaterialSwitch
-                    android:id="@+id/custom_notifications"
-                    style="@style/SettingsSwitchStyle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/enable_custom_notifications" />
-
-            </RelativeLayout>
-
-            <org.fossify.commons.views.MyTextView
-                android:id="@+id/custom_notifications_button"
-                style="@style/SettingsHolderTextViewOneLinerStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/customize_notifications"
-                android:visibility="gone"
-                tools:visibility="visible" />
-
-            <include
-                android:id="@+id/settings_conversation_notifications_divider"
-                layout="@layout/divider" />
-
-            <TextView
-                android:id="@+id/conversation_name_heading"
-                style="@style/SettingsSectionLabelStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/conversation_name" />
-
-            <org.fossify.commons.views.MyTextView
                 android:id="@+id/conversation_name"
-                style="@style/SettingsHolderTextViewOneLinerStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
                 android:background="?attr/selectableItemBackground"
-                android:clickable="true"
-                android:drawableEnd="@drawable/ic_edit_vector"
-                android:drawablePadding="@dimen/bigger_margin"
                 android:ellipsize="end"
-                android:focusable="true"
-                android:maxLines="1"
-                android:textSize="@dimen/bigger_text_size"
+                android:gravity="center"
+                android:maxLines="2"
+                android:textSize="24sp"
+                android:textStyle="bold"
                 tools:text="Conversation name" />
 
-            <include
-                android:id="@+id/settings_conversation_name_divider"
-                layout="@layout/divider" />
+            <TextView
+                android:id="@+id/details_subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:textSize="14sp"
+                android:visibility="gone"
+                tools:text="+98 912 000 0000"
+                tools:visibility="visible" />
+
+            <LinearLayout
+                android:id="@+id/details_actions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="horizontal">
+
+                <include
+                    android:id="@+id/action_call"
+                    layout="@layout/item_details_action" />
+
+                <include
+                    android:id="@+id/action_add_contact"
+                    layout="@layout/item_details_action" />
+
+                <include
+                    android:id="@+id/action_archive"
+                    layout="@layout/item_details_action" />
+
+                <include
+                    android:id="@+id/action_block"
+                    layout="@layout/item_details_action" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/card_settings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/nameh_card_surface"
+                android:orientation="vertical">
+
+                <include
+                    android:id="@+id/row_notifications"
+                    layout="@layout/item_details_row" />
+
+                <include
+                    android:id="@+id/row_customize_notifications"
+                    layout="@layout/item_details_row" />
+
+                <include
+                    android:id="@+id/row_promotion"
+                    layout="@layout/item_details_row" />
+
+                <include
+                    android:id="@+id/row_rename"
+                    layout="@layout/item_details_row" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/members_heading"
-                style="@style/SettingsSectionLabelStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/members" />
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="8dp"
+                android:paddingHorizontal="8dp"
+                android:text="@string/members"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                tools:visibility="visible" />
 
             <org.fossify.commons.views.MyRecyclerView
                 android:id="@+id/participants_recyclerview"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginTop="@dimen/medium_margin"
+                android:layout_height="wrap_content"
+                android:background="@drawable/nameh_card_surface"
                 android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:visibility="gone"
                 app:layoutManager="org.fossify.commons.views.MyLinearLayoutManager"
                 tools:itemCount="3"
-                tools:listitem="@layout/item_contact_with_number" />
+                tools:listitem="@layout/item_contact_with_number"
+                tools:visibility="visible" />
 
         </LinearLayout>
 

@@ -201,6 +201,10 @@
     <string name="transaction_show_original">Original text</string>
     <string name="transaction_hide_original">Hide original text</string>
     <string name="conversation_archived">Conversation archived</string>
+    <string name="details_call">Call</string>
+    <string name="details_add_contact">Add contact</string>
+    <string name="details_block">Block</string>
+    <string name="details_is_promotion">Treat this sender as promotional</string>
     <string name="sort_and_filter">Sort and filter</string>
     <string name="sort_newest_first">Newest first</string>
     <string name="sort_oldest_first">Oldest first</string>
