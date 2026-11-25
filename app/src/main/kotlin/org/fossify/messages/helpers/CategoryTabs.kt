@@ -77,8 +77,8 @@ class CategoryTabs(
                 )
             )
             root.findViewById<TextView>(R.id.category_tab_count).apply {
-                setTextColor(primary.getContrastColor())
-                background?.mutate()?.setTint(primary)
+                setTextColor(BadgeColors.TEXT)
+                background?.mutate()?.setTint(BadgeColors.fill(primary))
             }
             styleLabel(tab, selected = tab.isSelected)
         }

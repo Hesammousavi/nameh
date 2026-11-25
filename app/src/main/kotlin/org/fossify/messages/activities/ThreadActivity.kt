@@ -157,6 +157,7 @@ import org.fossify.messages.extensions.updateConversationArchivedStatus
 import org.fossify.messages.extensions.updateLastConversationMessage
 import org.fossify.messages.extensions.updateScheduledMessagesThreadId
 import org.fossify.messages.helpers.AudioPlayerManager
+import org.fossify.messages.helpers.BadgeColors
 import org.fossify.messages.helpers.CAPTURE_AUDIO_INTENT
 import org.fossify.messages.helpers.CAPTURE_PHOTO_INTENT
 import org.fossify.messages.helpers.CAPTURE_VIDEO_INTENT
@@ -1099,7 +1100,7 @@ class ThreadActivity : SimpleActivity() {
             }
 
             currentSIMCardIndex = getProperSimIndex(availableSIMs, numbers)
-            binding.messageHolder.threadSelectSimIcon.applyColorFilter(getProperPrimaryColor())
+            binding.messageHolder.threadSelectSimIcon.applyColorFilter(BadgeColors.fill(getProperPrimaryColor()))
             binding.messageHolder.threadSelectSimIcon.beVisible()
             binding.messageHolder.threadSelectSimNumber.beVisible()
 
@@ -1117,7 +1118,7 @@ class ThreadActivity : SimpleActivity() {
                 }
             }
 
-            binding.messageHolder.threadSelectSimNumber.setTextColor(getProperPrimaryColor())
+            binding.messageHolder.threadSelectSimNumber.setTextColor(BadgeColors.TEXT)
             try {
                 @SuppressLint("SetTextI18n")
                 binding.messageHolder.threadSelectSimNumber.text =
