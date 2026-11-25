@@ -1100,7 +1100,10 @@ class ThreadActivity : SimpleActivity() {
             }
 
             currentSIMCardIndex = getProperSimIndex(availableSIMs, numbers)
-            binding.messageHolder.threadSelectSimIcon.applyColorFilter(BadgeColors.fill(getProperPrimaryColor()))
+            val simColor = getProperPrimaryColor()
+            binding.messageHolder.threadSelectSimIcon.applyColorFilter(BadgeColors.fill(simColor))
+            binding.messageHolder.threadSelectSimIcon.background?.mutate()
+                ?.setTint(simColor.adjustAlpha(ATTACH_BACKGROUND_ALPHA))
             binding.messageHolder.threadSelectSimIcon.beVisible()
             binding.messageHolder.threadSelectSimNumber.beVisible()
 

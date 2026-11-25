@@ -398,18 +398,14 @@ class ThreadAdapter(
                 setupSentMessageView(messageBinding = this, message = message)
             }
 
-            val isDarkBackground =
-                ColorUtils.calculateLuminance(activity.getProperBackgroundColor()) < DARK_BACKGROUND_LUMINANCE
-            val bubbleColor = activity.getColor(
-                if (isDarkBackground) R.color.nameh_bubble_received_dark else R.color.nameh_bubble_received
-            )
             val showsCard = message.isReceivedMessage() && TransactionCard.bind(
                 context = activity,
                 holder = threadMessageCardHolder,
                 bodyView = threadMessageBody,
                 body = message.body,
+                dateSeconds = message.date,
                 textColor = textColor,
-                bubbleColor = bubbleColor
+                screenColor = activity.getProperBackgroundColor()
             )
             LinkWarning.bindBanner(
                 view = threadMessageLinkWarning,
