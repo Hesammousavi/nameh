@@ -118,6 +118,8 @@ class MainActivity : SimpleActivity() {
             tabs = binding.categoryTabs,
             onSelectionChanged = { category ->
                 config.selectedCategory = category
+                // "only unread" belongs to the tab it was turned on in; it never follows the user to another tab
+                config.unreadOnlyTabs = emptySet()
                 renderConversations()
             },
             // tapping the open tab again shows only its unread conversations; tapping once more shows all
@@ -139,6 +141,7 @@ class MainActivity : SimpleActivity() {
         // a fresh start always opens on Personal; the last tab is only kept while the app stays open
         if (savedInstanceState == null && !intent.getBooleanExtra(OPEN_PROMOTIONS_TAB, false)) {
             config.selectedCategory = SmsCategory.PERSONAL
+            config.unreadOnlyTabs = emptySet()
         }
         categoryTabs.setup(config.selectedCategory)
         selectPromotionsTabIfRequested(intent)
