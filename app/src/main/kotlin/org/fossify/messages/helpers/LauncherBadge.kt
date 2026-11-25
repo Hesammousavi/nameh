@@ -1,69 +1,81 @@
 package org.fossify.messages.helpers
 
-import android.content.ContentValues
+import android.annotation.SuppressLint
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.Context
-import android.net.Uri
+import android.content.Intent
+import android.os.Build
+import androidx.core.app.NotificationCompat
+import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.helpers.ensureBackgroundThread
+import org.fossify.messages.R
+import org.fossify.messages.activities.MainActivity
 import org.fossify.messages.classifier.SmsCategory
 import org.fossify.messages.extensions.config
-import org.fossify.messages.extensions.conversationsDB
+import java.text.NumberFormat
 
 /**
- * The number on the app icon. Launchers normally count notifications, and promotions are one grouped notification,
- * so the icon would say "1" next to hundreds of unread messages. Nameh sets the count itself to the unread
- * conversations that matter (everything except promotions).
- *
- * Only Samsung One UI is supported, through its badge provider; elsewhere this does nothing and the launcher keeps
- * its own dot or count.
+ * The number on the app icon. Launchers count notifications, and promotions are one grouped notification, so the
+ * icon would say "1" next to hundreds of unread messages. Samsung's own badge provider is closed to other apps
+ * (its WRITE permission is signature-only), so the count is carried by one silent notification whose number is the
+ * unread messages that matter: personal and services, not promotions.
  */
 object LauncherBadge {
-    private val SAMSUNG_URI = Uri.parse("content://com.sec.badge/apps?notify=true")
-    private const val COLUMN_ID = "_id"
-    private const val COLUMN_PACKAGE = "package"
-    private const val COLUMN_CLASS = "class"
-    private const val COLUMN_COUNT = "badgecount"
+    private const val CHANNEL_ID = "nameh_unread_count"
+    private const val NOTIFICATION_ID = 7002
 
     /** Recounts from the database and updates the icon. Safe to call from any thread. */
     fun refresh(context: Context) {
         val appContext = context.applicationContext
         ensureBackgroundThread {
-            val unread = appContext.conversationsDB.getUnreadConversations().filter { !it.isArchived }
-            val important = if (appContext.config.categoriesEnabled) {
-                ConversationCategorizer.categorize(appContext, unread).count { it.category != SmsCategory.PROMO }
-            } else {
-                unread.size
-            }
-            update(appContext, important)
+            val counts = ConversationCategorizer.unreadMessagesByCategory(appContext)
+            update(appContext, counts.filterKeys { it != SmsCategory.PROMO }.values.sum())
         }
     }
 
+    @SuppressLint("MissingPermission", "NewApi")
     fun update(context: Context, count: Int) {
-        val launcherClass = context.packageManager.getLaunchIntentForPackage(context.packageName)
-            ?.component?.className ?: return
-        runCatching { updateSamsung(context, count, launcherClass) }
-    }
-
-    private fun updateSamsung(context: Context, count: Int, launcherClass: String) {
-        val resolver = context.contentResolver
-        if (context.packageManager.resolveContentProvider("com.sec.badge", 0) == null) return
-
-        var updated = false
-        resolver.query(
-            SAMSUNG_URI, arrayOf(COLUMN_ID, COLUMN_CLASS), "$COLUMN_PACKAGE=?", arrayOf(context.packageName), null
-        )?.use { cursor ->
-            while (cursor.moveToNext()) {
-                val values = ContentValues().apply { put(COLUMN_COUNT, count) }
-                resolver.update(SAMSUNG_URI, values, "$COLUMN_ID=?", arrayOf(cursor.getInt(0).toString()))
-                if (cursor.getString(1) == launcherClass) updated = true
-            }
+        val manager = context.getSystemService(NotificationManager::class.java) ?: return
+        if (count <= 0 || !context.config.showIconBadge) {
+            manager.cancel(NOTIFICATION_ID)
+            return
         }
-        if (!updated) {
-            val values = ContentValues().apply {
-                put(COLUMN_PACKAGE, context.packageName)
-                put(COLUMN_CLASS, launcherClass)
-                put(COLUMN_COUNT, count)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                CHANNEL_ID, context.getString(R.string.channel_unread_count), NotificationManager.IMPORTANCE_LOW
+            ).apply {
+                setShowBadge(true)
+                setSound(null, null)
+                enableVibration(false)
             }
-            resolver.insert(SAMSUNG_URI, values)
+            manager.createNotificationChannel(channel)
         }
+
+        val openPendingIntent = PendingIntent.getActivity(
+            context,
+            NOTIFICATION_ID,
+            Intent(context, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            },
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val title = context.getString(R.string.unread_messages_count, NumberFormat.getInstance().format(count))
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_messenger)
+            .setColor(context.getProperPrimaryColor())
+            .setContentTitle(title)
+            .setContentText(context.getString(R.string.unread_messages_scope))
+            .setNumber(count)
+            .setContentIntent(openPendingIntent)
+            .setCategory(Notification.CATEGORY_STATUS)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .setOnlyAlertOnce(true)
+            .setSilent(true)
+            .build()
+        runCatching { manager.notify(NOTIFICATION_ID, notification) }
     }
 }

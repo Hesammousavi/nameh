@@ -27,10 +27,6 @@
         <package android:name="org.fossify.contacts" />
     </queries>
 
-    <!-- Lets Nameh set the unread number on the app icon on Samsung One UI. -->
-    <uses-permission android:name="com.sec.android.provider.badge.permission.READ" />
-    <uses-permission android:name="com.sec.android.provider.badge.permission.WRITE" />
-
     <uses-feature android:name="android.hardware.telephony" />
 
     <application

@@ -196,6 +196,21 @@
             </RelativeLayout>
 
             <RelativeLayout
+                android:id="@+id/settings_icon_badge_holder"
+                style="@style/SettingsHolderSwitchStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <org.fossify.commons.views.MyMaterialSwitch
+                    android:id="@+id/settings_icon_badge"
+                    style="@style/SettingsSwitchStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/show_icon_badge" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
                 android:id="@+id/settings_link_warnings_holder"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"

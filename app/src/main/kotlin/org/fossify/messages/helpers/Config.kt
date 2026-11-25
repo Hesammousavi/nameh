@@ -16,6 +16,11 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getBoolean("nameh_theme_applied", false)
         set(value) = prefs.edit().putBoolean("nameh_theme_applied", value).apply()
 
+    /** Show the unread count on the app icon (carried by one silent notification). */
+    var showIconBadge: Boolean
+        get() = prefs.getBoolean("nameh_show_icon_badge", true)
+        set(value) = prefs.edit().putBoolean("nameh_show_icon_badge", value).apply()
+
     /** True once the first-run screens were shown (or skipped). */
     var onboardingDone: Boolean
         get() = prefs.getBoolean("nameh_onboarding_done", false)

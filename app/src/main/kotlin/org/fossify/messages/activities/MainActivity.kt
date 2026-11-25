@@ -488,7 +488,10 @@ class MainActivity : SimpleActivity() {
     private fun updateCategoryTabs() {
         categoryTabs.setVisible(config.categoriesEnabled)
         categoryTabs.updateColors(getProperPrimaryColor(), getProperTextColor())
-        categoryTabs.setCounts(ConversationCategorizer.unreadCounts(categorizedConversations))
+        ensureBackgroundThread {
+            val counts = ConversationCategorizer.unreadMessagesByCategory(this)
+            runOnUiThread { categoryTabs.setCounts(counts) }
+        }
         updateOtpBanner()
     }
 

@@ -8,6 +8,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 import org.fossify.messages.models.Message
 import org.fossify.messages.models.MessageBodyRow
+import org.fossify.messages.models.ThreadUnreadCount
 import org.fossify.messages.models.RecycleBinMessage
 
 @Dao
@@ -56,6 +57,14 @@ interface MessagesDao {
 
     @Query("SELECT * FROM messages WHERE body LIKE :text")
     fun getMessagesWithText(text: String): List<Message>
+
+    @Query(
+        "SELECT messages.thread_id AS thread_id, COUNT(*) AS unread FROM messages " +
+            "LEFT OUTER JOIN recycle_bin_messages ON messages.id = recycle_bin_messages.id " +
+            "WHERE recycle_bin_messages.id IS NULL AND messages.read = 0 AND messages.is_scheduled = 0 " +
+            "AND messages.type = 1 GROUP BY messages.thread_id"
+    )
+    fun getUnreadCountsByThread(): List<ThreadUnreadCount>
 
     @Query("SELECT id, body FROM messages")
     fun getIdsAndBodies(): List<MessageBodyRow>

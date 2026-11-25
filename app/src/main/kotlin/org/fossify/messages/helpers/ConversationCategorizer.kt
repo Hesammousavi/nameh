@@ -7,6 +7,8 @@ import org.fossify.messages.classifier.SenderShape
 import org.fossify.messages.classifier.SmsCategory
 import org.fossify.messages.classifier.SmsClassifier
 import org.fossify.messages.extensions.config
+import org.fossify.messages.extensions.conversationsDB
+import org.fossify.messages.extensions.messagesDB
 import org.fossify.messages.models.Conversation
 
 /** Applies [SmsClassifier] to conversations, honouring the user's per-sender overrides. */
@@ -52,9 +54,18 @@ object ConversationCategorizer {
         return if (SenderShape.isMobileNumber(conversation.phoneNumber)) SmsCategory.PERSONAL else SmsCategory.SERVICE
     }
 
-    /** Unread conversations per category, used for the tab badges. */
-    fun unreadCounts(categorized: List<Conversation>): Map<SmsCategory, Int> {
-        return categorized.filter { !it.read }.groupingBy { it.category }.eachCount()
+    /**
+     * Unread received messages per category (personal, services, promotions), the one source for both the tab
+     * counts and the icon badge so the two can never disagree. A conversation counts as unread when the
+     * conversation row says so; its message count comes from the messages table, and is at least 1.
+     * Reads the database, so call it off the main thread.
+     */
+    fun unreadMessagesByCategory(context: Context): Map<SmsCategory, Int> {
+        val unreadConversations = context.conversationsDB.getNonArchived().filter { !it.read }
+        val unreadByThread = context.messagesDB.getUnreadCountsByThread().associate { it.threadId to it.unread }
+        return categorize(context, unreadConversations)
+            .groupBy { if (it.category == SmsCategory.UNKNOWN) SmsCategory.PERSONAL else it.category }
+            .mapValues { (_, conversations) -> conversations.sumOf { maxOf(unreadByThread[it.threadId] ?: 0, 1) } }
     }
 
     /** The conversations of one tab. [category] null (tabs switched off) means all of them. */

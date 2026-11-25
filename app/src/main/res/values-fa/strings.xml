@@ -134,6 +134,10 @@
     <string name="transaction_card">کارت</string>
     <string name="transaction_show_original">متن اصلی</string>
     <string name="transaction_hide_original">پنهان کردن متن اصلی</string>
+    <string name="channel_unread_count">تعداد نخوانده</string>
+    <string name="unread_messages_count">%1$s پیام نخوانده</string>
+    <string name="unread_messages_scope">شخصی و خدماتی</string>
+    <string name="show_icon_badge">نمایش تعداد نخوانده روی آیکون برنامه</string>
     <string name="onboarding_title_1">پیام‌هایت روی گوشی خودت می‌ماند</string>
     <string name="onboarding_body_1">نامه اجازه‌ی اینترنت ندارد، پس پیام‌هایت را به هیچ جا نمی‌فرستد. کدش هم باز است تا هر کس بتواند بررسی کند.</string>
     <string name="onboarding_title_2">پیام‌های مهم اول دیده می‌شوند</string>

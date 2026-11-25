@@ -45,6 +45,7 @@ import org.fossify.messages.helpers.FILE_SIZE_NONE
 import org.fossify.messages.helpers.LOCK_SCREEN_NOTHING
 import org.fossify.messages.helpers.LOCK_SCREEN_SENDER
 import org.fossify.messages.helpers.LOCK_SCREEN_SENDER_MESSAGE
+import org.fossify.messages.helpers.LauncherBadge
 import org.fossify.messages.helpers.MessagesImporter
 import org.fossify.messages.helpers.SenderRulesUi
 import org.fossify.messages.helpers.refreshConversations
@@ -108,6 +109,7 @@ class SettingsActivity : SimpleActivity() {
         setupFontSize()
         setupSortIntoTabs()
         setupQuietPromotions()
+        setupIconBadge()
         setupLinkWarnings()
         setupSenderChoices()
         setupShowCharacterCounter()
@@ -267,6 +269,15 @@ class SettingsActivity : SimpleActivity() {
         settingsQuietPromotionsHolder.setOnClickListener {
             settingsQuietPromotions.toggle()
             config.quietPromotionNotifications = settingsQuietPromotions.isChecked
+        }
+    }
+
+    private fun setupIconBadge() = binding.apply {
+        settingsIconBadge.isChecked = config.showIconBadge
+        settingsIconBadgeHolder.setOnClickListener {
+            settingsIconBadge.toggle()
+            config.showIconBadge = settingsIconBadge.isChecked
+            LauncherBadge.refresh(this@SettingsActivity)
         }
     }
 

@@ -200,6 +200,10 @@
     <string name="transaction_card">Card</string>
     <string name="transaction_show_original">Original text</string>
     <string name="transaction_hide_original">Hide original text</string>
+    <string name="channel_unread_count">Unread count</string>
+    <string name="unread_messages_count">%1$s unread messages</string>
+    <string name="unread_messages_scope">Personal and services</string>
+    <string name="show_icon_badge">Show unread count on the app icon</string>
     <string name="onboarding_title_1">Your messages stay on your phone</string>
     <string name="onboarding_body_1">Nameh has no internet permission, so it cannot send your messages anywhere. Its code is open for anyone to check.</string>
     <string name="onboarding_title_2">Important messages come first</string>
