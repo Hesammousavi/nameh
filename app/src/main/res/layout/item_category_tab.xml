@@ -16,11 +16,11 @@
 
         <ImageView
             android:id="@+id/category_tab_filter"
-            android:layout_width="16dp"
-            android:layout_height="16dp"
-            android:layout_marginEnd="4dp"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginEnd="5dp"
             android:contentDescription="@string/filter_unread_only"
-            android:src="@drawable/ic_nameh_filter"
+            android:src="@drawable/ic_nameh_unread"
             android:visibility="gone" />
 
         <TextView
