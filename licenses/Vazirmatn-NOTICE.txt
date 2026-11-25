@@ -1,0 +1,11 @@
+Vazirmatn font
+==============
+Bundled files: app/src/main/res/font/vazirmatn_regular.ttf, vazirmatn_medium.ttf, vazirmatn_bold.ttf
+
+The font's own metadata states: "This Font Software is licensed under the SIL Open Font
+License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL".
+Its Latin glyphs come from Roboto-Classic, which the metadata lists under the Apache License,
+Version 2.0.
+
+TODO before the first public release: add the full text of the SIL OFL 1.1 and of the
+Apache 2.0 license next to this notice, as both licenses require when redistributing.

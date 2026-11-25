@@ -11,6 +11,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
+        android:background="@drawable/nameh_date_pill"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="4dp"
         android:textSize="@dimen/normal_text_size"
         tools:text="13 March, 13:30" />
 

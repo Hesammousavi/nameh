@@ -5,19 +5,18 @@
     android:id="@+id/conversation_frame"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/tiny_margin"
     android:clickable="true"
     android:focusable="true"
     android:minHeight="@dimen/two_line_list_item_min_height"
     android:paddingStart="@dimen/activity_margin"
     android:paddingTop="@dimen/medium_margin"
     android:paddingEnd="@dimen/activity_margin"
-    android:paddingBottom="@dimen/medium_margin">
+    android:paddingBottom="0dp">
 
     <ImageView
         android:id="@+id/conversation_image"
-        android:layout_width="@dimen/list_icon_size_medium"
-        android:layout_height="@dimen/list_icon_size_medium"
+        android:layout_width="@dimen/nameh_avatar_size"
+        android:layout_height="@dimen/nameh_avatar_size"
         app:layout_constraintBottom_toBottomOf="@id/conversation_body_short"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@id/conversation_address"
@@ -101,10 +100,12 @@
 
     <org.fossify.commons.views.MyTextView
         android:id="@+id/unread_count_badge"
-        android:layout_width="@dimen/small_icon_size"
+        android:layout_width="wrap_content"
         android:layout_height="@dimen/small_icon_size"
-        android:background="@drawable/circle_background"
+        android:background="@drawable/nameh_badge_pill"
         android:gravity="center"
+        android:minWidth="@dimen/small_icon_size"
+        android:paddingHorizontal="6dp"
         android:textSize="@dimen/list_tertiary_text_size"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@id/conversation_body_short"
@@ -112,4 +113,17 @@
         app:layout_constraintTop_toTopOf="@id/conversation_body_short"
         tools:text="42"
         tools:visibility="visible" />
+
+    <View
+        android:id="@+id/conversation_divider"
+        android:layout_width="0dp"
+        android:layout_height="0.5dp"
+        android:layout_marginStart="@dimen/activity_margin"
+        android:layout_marginTop="@dimen/medium_margin"
+        android:background="@color/nameh_divider"
+        android:importantForAccessibility="no"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/conversation_image"
+        app:layout_constraintTop_toBottomOf="@id/conversation_image" />
 </androidx.constraintlayout.widget.ConstraintLayout>

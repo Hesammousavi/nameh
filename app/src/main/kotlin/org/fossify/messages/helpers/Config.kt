@@ -10,6 +10,11 @@ class Config(context: Context) : BaseConfig(context) {
         fun newInstance(context: Context) = Config(context)
     }
 
+    /** True once Nameh's brand colours were written as the initial theme (done once, first launch). */
+    var namehThemeApplied: Boolean
+        get() = prefs.getBoolean("nameh_theme_applied", false)
+        set(value) = prefs.edit().putBoolean("nameh_theme_applied", value).apply()
+
     fun saveUseSIMIdAtNumber(number: String, SIMId: Int) {
         prefs.edit().putInt(USE_SIM_ID_PREFIX + number, SIMId).apply()
     }

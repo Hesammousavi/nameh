@@ -1,4 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Nameh brand palette. These names override the defaults declared in fossify-commons. -->
+    <color name="color_primary">#0B8A85</color>
+    <color name="color_primary_dark">#076B67</color>
 
+    <!-- First-run theme defaults (light). Commons' theme presets still allow dark. -->
+    <color name="default_background_color">#FFFFFF</color>
+    <color name="default_text_color">#1B2A2A</color>
+    <color name="theme_dark_background_color">#0F1717</color>
+    <color name="theme_dark_text_color">#E6EEEE</color>
+
+    <!-- Chat bubbles -->
+    <color name="nameh_bubble_received">#EEF2F2</color>
+    <color name="nameh_bubble_received_dark">#1E2B2B</color>
+    <color name="nameh_divider">#1F000000</color>
 </resources>
