@@ -21,13 +21,13 @@
     <string name="not_blocking_keywords">کلیدواژه‌ای برای مسدودسازی ندارید. می‌توانید کلیدواژه‌ای اضافه کنید تا پیام‌های حاوی آن مسدود شوند.</string>
     <string name="lock_screen_visibility">نمایش اعلان در صفحه‌ی قفل</string>
     <string name="sender_and_message">فرستنده و پیام</string>
-    <string name="mms_file_size_limit">تغییر اندازه‌ی تصاویر ارسالی در فراپیام</string>
+    <string name="mms_file_size_limit">کاهش حجم تصاویر هنگام ارسال MMS</string>
     <string name="outgoing_messages">پیام‌های ارسالی</string>
-    <string name="group_message_mms">ارسال پیام گروهی در قالب فراپیام</string>
-    <string name="send_long_message_mms">ارسال پیام‌های طولانی در قالب فراپیام</string>
-    <string name="export_messages">برون‌برد پیام‌ها</string>
+    <string name="group_message_mms">ارسال پیام گروهی به‌صورت MMS (پیام چندرسانه‌ای)</string>
+    <string name="send_long_message_mms">ارسال پیام‌های طولانی به‌صورت MMS</string>
+    <string name="export_messages">گرفتن نسخه‌ی پشتیبان از پیام‌ها</string>
     <string name="export_mms">برون‌برد فراپیام‌ها</string>
-    <string name="import_messages">درون‌برد پیام‌ها</string>
+    <string name="import_messages">بازیابی پیام‌ها از نسخه‌ی پشتیبان</string>
     <string name="import_sms">درون‌برد پیامک‌ها</string>
     <string name="import_mms">درون‌برد فراپیام‌ها</string>
     <string name="no_option_selected">حداقل یک مورد را انتخاب کنید</string>
@@ -64,9 +64,9 @@
         <item quantity="one">‏%d پیام</item>
         <item quantity="other">‏%d پیام</item>
     </plurals>
-    <string name="manage_blocked_keywords">مدیریت کلیدواژه‌های مسدودشده</string>
+    <string name="manage_blocked_keywords">کلمه‌های مسدودشده</string>
     <string name="enable_delivery_reports">گزارش تحویل پیام</string>
-    <string name="use_simple_characters">حذف نشانه‌های حروف لاتین هنگام ارسال پیام</string>
+    <string name="use_simple_characters">حذف نشانه‌های روی حروف هنگام ارسال (کاهش هزینه‌ی پیامک)</string>
     <string name="mms_file_size_limit_none">بدون محدودیت</string>
     <string name="messages">پیام‌ها</string>
     <string name="export_sms">برون‌برد پیامک‌ها</string>
@@ -92,7 +92,7 @@
     <string name="new_conversation">گفت‌وگوی تازه</string>
     <string name="suggestions">پیشنهادها</string>
     <string name="no_conversations_found">هیچ گفت‌وگویی نداشته اید</string>
-    <string name="show_character_counter">نمایش شمارشگر نویسه‌ها هنگام نوشتن پیام</string>
+    <string name="show_character_counter">نمایش شمارنده‌ی نویسه هنگام نوشتن پیام</string>
     <string name="rename_conversation">تغییر عنوان گفت‌وگو</string>
     <string name="scheduled_message">پیام زمان‌بندی‌شده</string>
     <string name="schedule_message">زمان‌بندی پیام</string>
@@ -112,8 +112,8 @@
     <string name="mark_as_unread">خوانده نشده</string>
     <string name="me">من</string>
     <string name="sender_only">فقط فرستنده</string>
-    <string name="send_on_enter">ارسال پیام با کلید اینتر</string>
-    <string name="keep_conversations_archived">گفت‌و‌گو بایگانی بماند</string>
+    <string name="send_on_enter">ارسال پیام با کلید Enter</string>
+    <string name="keep_conversations_archived">گفتگوهای بایگانی‌شده در بایگانی بمانند</string>
     <string name="send_group_message">قالب پیام گروهی</string>
     <string name="group_mms">فراپیام گروهی</string>
     <string name="separate_messages">ارسال جداگانه</string>
@@ -197,4 +197,22 @@
     <string name="promotion_filter">فیلتر تبلیغات</string>
     <string name="sort_messages_into_tabs">دسته‌بندی پیام‌ها در تب‌ها</string>
     <string name="quiet_promotion_notifications">اعلان بی‌صدا و تجمیعی برای تبلیغات</string>
+    <!-- Clearer wording for settings (the library translations are literal). -->
+    <string name="change_date_and_time_format">قالب تاریخ و ساعت</string>
+    <string name="color_customization">رنگ‌ها و ظاهر</string>
+    <string name="customize_colors">سفارشی‌سازی رنگ‌ها</string>
+    <string name="customize_notifications">تنظیم اعلان‌ها</string>
+    <string name="empty_recycle_bin">خالی کردن سطل بازیافت</string>
+    <string name="font_size">اندازه‌ی نوشته</string>
+    <string name="general_settings">عمومی</string>
+    <string name="language">زبان</string>
+    <string name="manage_blocked_numbers">شماره‌های مسدودشده</string>
+    <string name="migrating">پشتیبان‌گیری و بازیابی</string>
+    <string name="move_items_into_recycle_bin">انتقال پیام‌های حذف‌شده به سطل بازیافت</string>
+    <string name="notifications">اعلان‌ها</string>
+    <string name="password_protect_whole_app">قفل برنامه با رمز</string>
+    <string name="recycle_bin">سطل بازیافت</string>
+    <string name="security">امنیت</string>
+    <string name="use_english_language">استفاده از زبان انگلیسی</string>
+    <string name="medium">متوسط</string>
 </resources>
