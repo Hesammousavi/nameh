@@ -75,6 +75,7 @@ import org.fossify.messages.extensions.subscriptionManagerCompat
 import org.fossify.messages.helpers.EXTRA_VCARD_URI
 import org.fossify.messages.helpers.NamehFont
 import org.fossify.messages.helpers.THREAD_DATE_TIME
+import org.fossify.messages.helpers.TransactionCard
 import org.fossify.messages.helpers.THREAD_RECEIVED_MESSAGE
 import org.fossify.messages.helpers.THREAD_SENT_MESSAGE
 import org.fossify.messages.helpers.THREAD_SENT_MESSAGE_ERROR
@@ -390,6 +391,29 @@ class ThreadAdapter(
                 setupReceivedMessageView(messageBinding = this, message = message)
             } else {
                 setupSentMessageView(messageBinding = this, message = message)
+            }
+
+            val isDarkBackground =
+                ColorUtils.calculateLuminance(activity.getProperBackgroundColor()) < DARK_BACKGROUND_LUMINANCE
+            val bubbleColor = activity.getColor(
+                if (isDarkBackground) R.color.nameh_bubble_received_dark else R.color.nameh_bubble_received
+            )
+            val showsCard = message.isReceivedMessage() && TransactionCard.bind(
+                context = activity,
+                holder = threadMessageCardHolder,
+                bodyView = threadMessageBody,
+                body = message.body,
+                textColor = textColor,
+                bubbleColor = bubbleColor
+            )
+            if (showsCard) {
+                threadMessageCardHolder.setOnClickListener { holder.viewClicked(message) }
+                threadMessageCardHolder.setOnLongClickListener {
+                    holder.viewLongClicked()
+                    true
+                }
+            } else {
+                threadMessageCardHolder.beGone()
             }
 
             threadMessageAttachmentsHolder.removeAllViews()

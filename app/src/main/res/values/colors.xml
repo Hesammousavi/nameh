@@ -14,4 +14,8 @@
     <color name="nameh_bubble_received">#EEF2F2</color>
     <color name="nameh_bubble_received_dark">#1E2B2B</color>
     <color name="nameh_divider">#1F000000</color>
+
+    <!-- Bank transaction card -->
+    <color name="nameh_credit">#1E8E5A</color>
+    <color name="nameh_debit">#C62828</color>
 </resources>

@@ -194,6 +194,14 @@
     <string name="copy_code">Copy code</string>
     <string name="dismiss">Dismiss</string>
     <string name="code_copied">Code copied</string>
+    <string name="transaction_deposit">Deposit</string>
+    <string name="transaction_withdrawal">Withdrawal</string>
+    <string name="transaction_balance">Balance</string>
+    <string name="transaction_card">Card</string>
+    <string name="transaction_show_original">Original text</string>
+    <string name="transaction_hide_original">Hide original text</string>
+    <string name="unit_rial">rial</string>
+    <string name="unit_toman">toman</string>
     <string name="promotion_filter">Promotion filter</string>
     <string name="sort_messages_into_tabs">Sort messages into tabs</string>
     <string name="quiet_promotion_notifications">Quiet, grouped notification for promotions</string>

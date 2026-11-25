@@ -128,6 +128,14 @@
     <string name="copy_code">کپی کد</string>
     <string name="dismiss">بستن</string>
     <string name="code_copied">کد کپی شد</string>
+    <string name="transaction_deposit">واریز</string>
+    <string name="transaction_withdrawal">برداشت</string>
+    <string name="transaction_balance">مانده</string>
+    <string name="transaction_card">کارت</string>
+    <string name="transaction_show_original">متن اصلی</string>
+    <string name="transaction_hide_original">پنهان کردن متن اصلی</string>
+    <string name="unit_rial">ریال</string>
+    <string name="unit_toman">تومان</string>
     <string name="promotion_filter">فیلتر تبلیغات</string>
     <string name="sort_messages_into_tabs">دسته‌بندی پیام‌ها در تب‌ها</string>
     <string name="quiet_promotion_notifications">اعلان بی‌صدا و تجمیعی برای تبلیغات</string>
