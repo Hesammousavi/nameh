@@ -183,6 +183,21 @@
     <string name="faq_4_text">You need to enable \"Send group messages as MMS\" in the app settings. This will ensure that group messages are sent as proper MMS, allowing all participants to see each other\'s replies.</string>
     <string name="play">Play</string>
     <string name="pause">Pause</string>
+    <!-- Nameh: categories and promotion filter -->
+    <string name="tab_personal">Personal</string>
+    <string name="tab_service">Services</string>
+    <string name="tab_promotions">Promotions</string>
+    <string name="mark_as_promotion">Mark as promotion</string>
+    <string name="unmark_as_promotion">Not a promotion</string>
+    <string name="channel_promotions">Promotions</string>
+    <string name="new_promotions_count">%1$d new promotional messages</string>
+    <string name="copy_code">Copy code</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="code_copied">Code copied</string>
+    <string name="promotion_filter">Promotion filter</string>
+    <string name="sort_messages_into_tabs">Sort messages into tabs</string>
+    <string name="quiet_promotion_notifications">Quiet, grouped notification for promotions</string>
+
     <!--
         Haven't found some strings? There's more at
         https://github.com/FossifyOrg/Commons/tree/master/commons/src/main/res

@@ -13,6 +13,7 @@ import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.views.MyRecyclerView
 import org.fossify.messages.R
 import org.fossify.messages.activities.SimpleActivity
+import org.fossify.messages.classifier.SmsCategory
 import org.fossify.messages.dialogs.RenameConversationDialog
 import org.fossify.messages.extensions.config
 import org.fossify.messages.extensions.deleteConversation
@@ -22,7 +23,9 @@ import org.fossify.messages.extensions.markThreadMessagesRead
 import org.fossify.messages.extensions.markThreadMessagesUnread
 import org.fossify.messages.extensions.renameConversation
 import org.fossify.messages.extensions.updateConversationArchivedStatus
+import org.fossify.messages.helpers.ConversationCategorizer
 import org.fossify.messages.helpers.refreshConversations
+import org.fossify.messages.helpers.setSenderOverride
 import org.fossify.messages.messaging.isShortCodeWithLetters
 import org.fossify.messages.models.Conversation
 
@@ -56,6 +59,11 @@ class ConversationsAdapter(
             findItem(R.id.cab_mark_as_read).isVisible = selectedItems.any { !it.read }
             findItem(R.id.cab_mark_as_unread).isVisible = selectedItems.any { it.read }
             findItem(R.id.cab_archive).isVisible = archiveAvailable
+            val categoriesOn = activity.config.categoriesEnabled
+            findItem(R.id.cab_mark_promotion).isVisible =
+                categoriesOn && selectedItems.any { it.category != SmsCategory.PROMO && !it.isGroupConversation }
+            findItem(R.id.cab_unmark_promotion).isVisible =
+                categoriesOn && selectedItems.any { it.category == SmsCategory.PROMO }
             checkPinBtnVisibility(this)
         }
     }
@@ -79,10 +87,29 @@ class ConversationsAdapter(
 
             R.id.cab_mark_as_read -> markAsRead()
             R.id.cab_mark_as_unread -> markAsUnread()
+            R.id.cab_mark_promotion -> setPromotion(true)
+            R.id.cab_unmark_promotion -> setPromotion(false)
             R.id.cab_pin_conversation -> pinConversation(true)
             R.id.cab_unpin_conversation -> pinConversation(false)
             R.id.cab_select_all -> selectAll()
         }
+    }
+
+    /**
+     * Teaches Nameh that these senders are (or are not) promotions. The override beats every rule, so it also
+     * applies to future messages from the same sender.
+     */
+    private fun setPromotion(isPromotion: Boolean) {
+        val selected = getSelectedItems().filter { !it.isGroupConversation }
+        selected.forEach { conversation ->
+            val category = if (isPromotion) {
+                SmsCategory.PROMO
+            } else {
+                ConversationCategorizer.nonPromoCategory(conversation)
+            }
+            activity.config.setSenderOverride(conversation.phoneNumber, category)
+        }
+        refreshConversationsAndFinishActMode()
     }
 
     private fun askConfirmBlock() {

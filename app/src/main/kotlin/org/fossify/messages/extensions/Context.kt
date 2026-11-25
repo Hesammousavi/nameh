@@ -50,10 +50,12 @@ import org.fossify.commons.helpers.isQPlus
 import org.fossify.commons.models.PhoneNumber
 import org.fossify.commons.models.SimpleContact
 import org.fossify.messages.R
+import org.fossify.messages.classifier.SmsCategory
 import org.fossify.messages.databases.MessagesDatabase
 import org.fossify.messages.helpers.AttachmentUtils.parseAttachmentNames
 import org.fossify.messages.helpers.Config
 import org.fossify.messages.helpers.FILE_SIZE_NONE
+import org.fossify.messages.helpers.LauncherBadge
 import org.fossify.messages.helpers.MAX_MESSAGE_LENGTH
 import org.fossify.messages.helpers.MESSAGES_LIMIT
 import org.fossify.messages.helpers.MessagingCache
@@ -882,6 +884,7 @@ fun Context.deleteConversation(threadId: Long) {
     conversationsDB.deleteThreadId(threadId)
     messagesDB.deleteThreadMessages(threadId)
     MessagingCache.participantsCache.remove(threadId)
+    LauncherBadge.refresh(this)
 
     if (config.customNotifications.contains(threadId.toString())) {
         config.removeCustomNotificationsByThreadId(threadId)
@@ -1003,6 +1006,7 @@ fun Context.markMessageRead(id: Long, isMMS: Boolean) {
     val selectionArgs = arrayOf(id.toString())
     contentResolver.update(uri, contentValues, selection, selectionArgs)
     messagesDB.markRead(id)
+    LauncherBadge.refresh(this)
 }
 
 fun Context.markThreadMessagesRead(threadId: Long) {
@@ -1026,6 +1030,7 @@ fun Context.markThreadMessagesRead(threadId: Long) {
 
     messagesDB.markThreadRead(threadId)
     conversationsDB.markRead(threadId)
+    LauncherBadge.refresh(this)
 }
 
 fun Context.markThreadMessagesUnread(threadId: Long) {
@@ -1039,7 +1044,8 @@ fun Context.markThreadMessagesUnread(threadId: Long) {
         contentResolver.update(uri, contentValues, selection, selectionArgs)
     }
     conversationsDB.markUnread(threadId)
-} 
+    LauncherBadge.refresh(this)
+}
 
 @SuppressLint("NewApi")
 fun Context.getThreadId(address: String): Long {
@@ -1067,6 +1073,8 @@ fun Context.showReceivedMessageNotification(
     body: String,
     threadId: Long,
     bitmap: Bitmap?,
+    category: SmsCategory = SmsCategory.UNKNOWN,
+    otpCode: String? = null,
 ) {
     Handler(Looper.getMainLooper()).post {
         notificationHelper.showMessageNotification(
@@ -1076,7 +1084,9 @@ fun Context.showReceivedMessageNotification(
             body = body,
             threadId = threadId,
             bitmap = bitmap,
-            sender = senderName
+            sender = senderName,
+            category = category,
+            otpCode = otpCode
         )
     }
 }

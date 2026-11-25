@@ -9,6 +9,7 @@ import android.provider.ContactsContract
 import org.fossify.commons.FossifyApp
 import org.fossify.commons.extensions.hasPermission
 import org.fossify.commons.helpers.PERMISSION_READ_CONTACTS
+import org.fossify.commons.helpers.SIDELOADING_FALSE
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.messages.extensions.config
 import org.fossify.messages.extensions.rescheduleAllScheduledMessages
@@ -19,6 +20,7 @@ class App : FossifyApp() {
 
     override fun onCreate() {
         super.onCreate()
+        disableUpstreamSideloadingWarning()
         applyNamehThemeOnce()
         if (hasPermission(PERMISSION_READ_CONTACTS)) {
             listOf(
@@ -36,6 +38,15 @@ class App : FossifyApp() {
         ensureBackgroundThread {
             rescheduleAllScheduledMessages()
         }
+    }
+
+    /**
+     * Fossify Commons shows "you are using a fake version of the app" at every launch of an app that is not signed
+     * by Fossify, which is every fork. Nameh is its own app, so the stored status is always "not sideloaded". It is
+     * set on every start because Commons would otherwise compute and store it again.
+     */
+    private fun disableUpstreamSideloadingWarning() {
+        config.appSideloadingStatus = SIDELOADING_FALSE
     }
 
     /**

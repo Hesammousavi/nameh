@@ -22,6 +22,7 @@ import org.fossify.commons.extensions.beGoneIf
 import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.checkWhatsNew
+import org.fossify.commons.extensions.copyToClipboard
 import org.fossify.commons.extensions.convertToBitmap
 import org.fossify.commons.extensions.fadeIn
 import org.fossify.commons.extensions.getMyContactsCursor
@@ -61,6 +62,12 @@ import org.fossify.messages.extensions.getConversations
 import org.fossify.messages.extensions.getMessages
 import org.fossify.messages.extensions.insertOrUpdateConversation
 import org.fossify.messages.extensions.messagesDB
+import org.fossify.messages.classifier.SmsCategory
+import org.fossify.messages.helpers.CategoryTabs
+import org.fossify.messages.helpers.ConversationCategorizer
+import org.fossify.messages.helpers.LauncherBadge
+import org.fossify.messages.helpers.OPEN_PROMOTIONS_TAB
+import org.fossify.messages.helpers.OtpBanner
 import org.fossify.messages.helpers.SEARCHED_MESSAGE_ID
 import org.fossify.messages.helpers.THREAD_ID
 import org.fossify.messages.helpers.THREAD_TITLE
@@ -73,6 +80,9 @@ import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
 
+
+private const val MS_PER_SECOND = 1000L
+
 class MainActivity : SimpleActivity() {
     override var isSearchBarEnabled = true
     
@@ -83,7 +93,27 @@ class MainActivity : SimpleActivity() {
     private var lastSearchedText = ""
     private var bus: EventBus? = null
 
+    /** Every conversation with its category set, before the tab filter is applied. */
+    private var categorizedConversations: List<Conversation> = emptyList()
+
     private val binding by viewBinding(ActivityMainBinding::inflate)
+
+    private val otpBanner by lazy {
+        OtpBanner(
+            root = binding.otpBanner,
+            onOpen = { threadId ->
+                categorizedConversations.firstOrNull { it.threadId == threadId }?.let { handleConversationClick(it) }
+            },
+            onCopy = { code -> copyToClipboard(code) }
+        )
+    }
+
+    private val categoryTabs by lazy {
+        CategoryTabs(this, binding.categoryTabs) { category ->
+            config.selectedCategory = category
+            renderConversations()
+        }
+    }
 
     @SuppressLint("InlinedApi")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -92,6 +122,8 @@ class MainActivity : SimpleActivity() {
         appLaunched(BuildConfig.APPLICATION_ID)
         setupOptionsMenu()
         refreshMenuItems()
+        categoryTabs.setup(config.selectedCategory)
+        selectPromotionsTabIfRequested(intent)
 
         setupEdgeToEdge(padBottomImeAndSystem = listOf(binding.conversationsList))
 
@@ -102,10 +134,20 @@ class MainActivity : SimpleActivity() {
         // Fossify's sideloading check ("fake version" dialog) is intentionally removed: it flags every fork.
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        selectPromotionsTabIfRequested(intent)
+    }
+
     override fun onResume() {
         super.onResume()
         updateMenuColors()
         refreshMenuItems()
+        updateCategoryTabs()
+        LauncherBadge.refresh(this)
+        // promotions that arrive from now on are "new"; the quiet notification only counts those
+        config.promotionsSeenUntil = (System.currentTimeMillis() / MS_PER_SECOND).toInt()
 
         getOrCreateConversationsAdapter().apply {
             if (storedTextColor != getProperTextColor()) {
@@ -399,7 +441,15 @@ class MainActivity : SimpleActivity() {
         conversations: ArrayList<Conversation>,
         cached: Boolean = false,
     ) {
-        val sortedConversations = conversations
+        categorizedConversations = ConversationCategorizer.categorize(this, conversations)
+        updateCategoryTabs()
+        renderConversations(cached)
+    }
+
+    /** Shows the conversations of the selected tab. Called after loading and when the tab changes. */
+    private fun renderConversations(cached: Boolean = false) {
+        val visibleConversations = conversationsForSelectedTab()
+        val sortedConversations = visibleConversations
             .sortedWith(
                 compareByDescending<Conversation> {
                     config.pinnedConversations.contains(it.threadId.toString())
@@ -409,10 +459,10 @@ class MainActivity : SimpleActivity() {
         if (cached && config.appRunCount == 1) {
             // there are no cached conversations on the first run so we show the
             // loading placeholder and progress until we are done loading from telephony
-            showOrHideProgress(conversations.isEmpty())
+            showOrHideProgress(categorizedConversations.isEmpty())
         } else {
             showOrHideProgress(false)
-            showOrHidePlaceholder(conversations.isEmpty())
+            showOrHidePlaceholder(visibleConversations.isEmpty())
         }
 
         try {
@@ -424,6 +474,36 @@ class MainActivity : SimpleActivity() {
                 }
             }
         } catch (_: Exception) {
+        }
+    }
+
+    /** The category whose tab is open, or null when sorting into tabs is switched off (then everything is shown). */
+    private fun openCategory(): SmsCategory? = if (config.categoriesEnabled) categoryTabs.selected() else null
+
+    private fun conversationsForSelectedTab() =
+        ConversationCategorizer.inCategory(categorizedConversations, openCategory())
+
+    private fun updateCategoryTabs() {
+        categoryTabs.setVisible(config.categoriesEnabled)
+        categoryTabs.updateColors(getProperPrimaryColor(), getProperTextColor())
+        categoryTabs.setCounts(ConversationCategorizer.unreadCounts(categorizedConversations))
+        updateOtpBanner()
+    }
+
+    /** Offers the newest unread one-time code at the top, whichever tab is open. */
+    private fun updateOtpBanner() {
+        val candidates = if (config.categoriesEnabled) {
+            ConversationCategorizer.otpCandidates(this, categorizedConversations, System.currentTimeMillis())
+        } else {
+            emptyList()
+        }
+        otpBanner.update(candidates, getProperPrimaryColor(), getProperTextColor())
+    }
+
+    private fun selectPromotionsTabIfRequested(intent: Intent?) {
+        if (intent?.getBooleanExtra(OPEN_PROMOTIONS_TAB, false) == true) {
+            categoryTabs.select(SmsCategory.PROMO)
+            intent.removeExtra(OPEN_PROMOTIONS_TAB)
         }
     }
 

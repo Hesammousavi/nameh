@@ -12,6 +12,10 @@ import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.models.PhoneNumber
 import org.fossify.commons.models.SimpleContact
+import org.fossify.messages.classifier.SmsCategory
+import org.fossify.messages.classifier.SmsClassifier
+import org.fossify.messages.classifier.SmsSubtype
+import org.fossify.messages.extensions.config
 import org.fossify.messages.extensions.getConversations
 import org.fossify.messages.extensions.getNameFromAddress
 import org.fossify.messages.extensions.getNotificationBitmap
@@ -22,7 +26,9 @@ import org.fossify.messages.extensions.messagesDB
 import org.fossify.messages.extensions.shouldUnarchive
 import org.fossify.messages.extensions.showReceivedMessageNotification
 import org.fossify.messages.extensions.updateConversationArchivedStatus
+import org.fossify.messages.helpers.LauncherBadge
 import org.fossify.messages.helpers.ReceiverUtils.isMessageFilteredOut
+import org.fossify.messages.helpers.getSenderOverride
 import org.fossify.messages.helpers.refreshConversations
 import org.fossify.messages.helpers.refreshMessages
 import org.fossify.messages.models.Message
@@ -143,6 +149,20 @@ class SmsReceiver : BroadcastReceiver() {
 
         refreshMessages()
         refreshConversations()
+        LauncherBadge.refresh(context)
+
+        // Classified before notifying so promotions can be quiet and one-time codes get a "Copy code" action.
+        val classification = if (context.config.categoriesEnabled) {
+            SmsClassifier.classify(
+                address = address,
+                body = body,
+                isKnownContact = senderName != address && senderName.any { it.isLetter() },
+                senderOverride = context.config.getSenderOverride(address)
+            )
+        } else {
+            null
+        }
+
         context.showReceivedMessageNotification(
             messageId = newMessageId,
             isMms = false,
@@ -150,7 +170,9 @@ class SmsReceiver : BroadcastReceiver() {
             senderName = senderName,
             body = body,
             threadId = threadId,
-            bitmap = bitmap
+            bitmap = bitmap,
+            category = classification?.category ?: SmsCategory.UNKNOWN,
+            otpCode = if (classification?.subtype == SmsSubtype.OTP) SmsClassifier.extractOtp(body) else null
         )
     }
 }

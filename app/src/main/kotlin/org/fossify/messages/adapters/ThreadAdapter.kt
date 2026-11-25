@@ -108,6 +108,7 @@ class ThreadAdapter(
     private val maxChatBubbleWidth = (activity.usableScreenSize.x * 0.8f).toInt()
 
     companion object {
+        private const val DARK_BACKGROUND_LUMINANCE = 0.5
         private const val MAX_MEDIA_HEIGHT_RATIO = 3
         private const val SIM_BITS = 21
         private const val SIM_MASK = (1L shl SIM_BITS) - 1
@@ -434,7 +435,8 @@ class ThreadAdapter(
 
             threadMessageBody.apply {
                 background = AppCompatResources.getDrawable(activity, R.drawable.item_received_background)
-                val isDarkBackground = ColorUtils.calculateLuminance(activity.getProperBackgroundColor()) < 0.5
+                val isDarkBackground =
+                    ColorUtils.calculateLuminance(activity.getProperBackgroundColor()) < DARK_BACKGROUND_LUMINANCE
                 background.applyColorFilter(
                     activity.getColor(
                         if (isDarkBackground) R.color.nameh_bubble_received_dark else R.color.nameh_bubble_received

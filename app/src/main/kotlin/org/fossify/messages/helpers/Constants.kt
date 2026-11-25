@@ -8,6 +8,7 @@ import kotlin.math.abs
 import kotlin.random.Random
 
 const val THREAD_ID = "thread_id"
+const val OPEN_PROMOTIONS_TAB = "open_promotions_tab"
 const val THREAD_TITLE = "thread_title"
 const val THREAD_TEXT = "thread_text"
 const val THREAD_NUMBER = "thread_number"

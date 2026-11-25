@@ -105,6 +105,8 @@ class SettingsActivity : SimpleActivity() {
         setupManageBlockedKeywords()
         setupChangeDateTimeFormat()
         setupFontSize()
+        setupSortIntoTabs()
+        setupQuietPromotions()
         setupShowCharacterCounter()
         setupUseSimpleCharacters()
         setupSendOnEnter()
@@ -244,6 +246,24 @@ class SettingsActivity : SimpleActivity() {
                 config.fontSize = it as Int
                 settingsFontSize.text = getFontSizeText()
             }
+        }
+    }
+
+    private fun setupSortIntoTabs() = binding.apply {
+        settingsSortIntoTabs.isChecked = config.categoriesEnabled
+        settingsQuietPromotionsHolder.beVisibleIf(config.categoriesEnabled)
+        settingsSortIntoTabsHolder.setOnClickListener {
+            settingsSortIntoTabs.toggle()
+            config.categoriesEnabled = settingsSortIntoTabs.isChecked
+            settingsQuietPromotionsHolder.beVisibleIf(settingsSortIntoTabs.isChecked)
+        }
+    }
+
+    private fun setupQuietPromotions() = binding.apply {
+        settingsQuietPromotions.isChecked = config.quietPromotionNotifications
+        settingsQuietPromotionsHolder.setOnClickListener {
+            settingsQuietPromotions.toggle()
+            config.quietPromotionNotifications = settingsQuietPromotions.isChecked
         }
     }
 

@@ -2,6 +2,7 @@ package org.fossify.messages.helpers
 
 import android.content.Context
 import org.fossify.commons.helpers.BaseConfig
+import org.fossify.messages.classifier.SmsCategory
 import org.fossify.messages.extensions.getDefaultKeyboardHeight
 import org.fossify.messages.models.Conversation
 
@@ -95,6 +96,32 @@ class Config(context: Context) : BaseConfig(context) {
     fun removeBlockedKeyword(keyword: String) {
         blockedKeywords = blockedKeywords.minus(keyword)
     }
+
+    /** Sort conversations into the personal / services / promotions tabs. */
+    var categoriesEnabled: Boolean
+        get() = prefs.getBoolean("nameh_categories_enabled", true)
+        set(value) = prefs.edit().putBoolean("nameh_categories_enabled", value).apply()
+
+    /** Show one quiet, grouped notification for promotions instead of a normal one per message. */
+    var quietPromotionNotifications: Boolean
+        get() = prefs.getBoolean("nameh_quiet_promotion_notifications", true)
+        set(value) = prefs.edit().putBoolean("nameh_quiet_promotion_notifications", value).apply()
+
+    /** Promotions dated after this (epoch seconds) count as new in the quiet notification. Set when the app opens. */
+    var promotionsSeenUntil: Int
+        get() = prefs.getInt("nameh_promotions_seen_until", 0)
+        set(value) = prefs.edit().putInt("nameh_promotions_seen_until", value).apply()
+
+    /** Tab selected on the main screen. Stored as a [SmsCategory] id. */
+    var selectedCategory: SmsCategory
+        get() = SmsCategory.fromId(prefs.getInt("nameh_selected_category", SmsCategory.PERSONAL.id))
+            .takeIf { it != SmsCategory.UNKNOWN } ?: SmsCategory.PERSONAL
+        set(value) = prefs.edit().putInt("nameh_selected_category", value.id).apply()
+
+    /** User overrides as "senderKey|categoryId" entries. Use the helpers in SenderOverrides.kt. */
+    var senderOverrideEntries: Set<String>
+        get() = prefs.getStringSet("nameh_sender_overrides", emptySet())!!
+        set(value) = prefs.edit().putStringSet("nameh_sender_overrides", value).apply()
 
     var exportSms: Boolean
         get() = prefs.getBoolean(EXPORT_SMS, true)

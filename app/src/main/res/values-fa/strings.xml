@@ -118,4 +118,17 @@
     <string name="group_mms">فراپیام گروهی</string>
     <string name="separate_messages">ارسال جداگانه</string>
     <string name="keywords">کلمه‌های کلیدی</string>
+    <string name="tab_personal">شخصی</string>
+    <string name="tab_service">خدماتی</string>
+    <string name="tab_promotions">تبلیغاتی</string>
+    <string name="mark_as_promotion">تبلیغاتی است</string>
+    <string name="unmark_as_promotion">تبلیغاتی نیست</string>
+    <string name="channel_promotions">پیام‌های تبلیغاتی</string>
+    <string name="new_promotions_count">%1$d پیام تبلیغاتی جدید</string>
+    <string name="copy_code">کپی کد</string>
+    <string name="dismiss">بستن</string>
+    <string name="code_copied">کد کپی شد</string>
+    <string name="promotion_filter">فیلتر تبلیغات</string>
+    <string name="sort_messages_into_tabs">دسته‌بندی پیام‌ها در تب‌ها</string>
+    <string name="quiet_promotion_notifications">اعلان بی‌صدا و تجمیعی برای تبلیغات</string>
 </resources>
