@@ -46,6 +46,7 @@ import org.fossify.messages.helpers.LOCK_SCREEN_NOTHING
 import org.fossify.messages.helpers.LOCK_SCREEN_SENDER
 import org.fossify.messages.helpers.LOCK_SCREEN_SENDER_MESSAGE
 import org.fossify.messages.helpers.MessagesImporter
+import org.fossify.messages.helpers.SenderRulesUi
 import org.fossify.messages.helpers.refreshConversations
 import java.util.Locale
 import kotlin.system.exitProcess
@@ -108,6 +109,7 @@ class SettingsActivity : SimpleActivity() {
         setupSortIntoTabs()
         setupQuietPromotions()
         setupLinkWarnings()
+        setupSenderChoices()
         setupShowCharacterCounter()
         setupUseSimpleCharacters()
         setupSendOnEnter()
@@ -266,6 +268,10 @@ class SettingsActivity : SimpleActivity() {
             settingsQuietPromotions.toggle()
             config.quietPromotionNotifications = settingsQuietPromotions.isChecked
         }
+    }
+
+    private fun setupSenderChoices() = binding.apply {
+        settingsSenderChoicesHolder.setOnClickListener { SenderRulesUi.showChoices(this@SettingsActivity) }
     }
 
     private fun setupLinkWarnings() = binding.apply {

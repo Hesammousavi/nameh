@@ -21,6 +21,24 @@ fun Config.setSenderOverride(address: String, category: SmsCategory?) {
     senderOverrideEntries = if (category == null) kept else kept + "$key$KEY_SEPARATOR${category.id}"
 }
 
+/** Every override the user made, as (sender key, category). The key is the one [senderKey] gives. */
+fun Config.senderOverrideList(): List<Pair<String, SmsCategory>> {
+    return senderOverrideEntries.mapNotNull { entry ->
+        val category = SmsCategory.fromId(entry.substringAfterLast(KEY_SEPARATOR).toIntOrNull() ?: 0)
+        if (category == SmsCategory.UNKNOWN) null else entry.substringBeforeLast(KEY_SEPARATOR) to category
+    }.sortedBy { it.first }
+}
+
+/** Forgets the override stored under [key] (a key from [senderOverrideList]). */
+fun Config.removeSenderOverrideKey(key: String) {
+    senderOverrideEntries = senderOverrideEntries.filterNot { it.substringBeforeLast(KEY_SEPARATOR) == key }.toSet()
+}
+
+/** Puts back what [previous] holds for each address: a category, or no override when null. */
+fun Config.restoreSenderOverrides(previous: Map<String, SmsCategory?>) {
+    previous.forEach { (address, category) -> setSenderOverride(address, category) }
+}
+
 /** Numbers are compared by their last 10 digits so +98 and 0 prefixes match; other ids by lowercase text. */
 internal fun senderKey(address: String): String {
     val digits = address.filter { it.isDigit() }

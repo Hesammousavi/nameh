@@ -134,6 +134,11 @@
     <string name="transaction_card">کارت</string>
     <string name="transaction_show_original">متن اصلی</string>
     <string name="transaction_hide_original">پنهان کردن متن اصلی</string>
+    <string name="sender_moved_to">به «%1$s» منتقل شد</string>
+    <string name="undo">بازگردانی</string>
+    <string name="sender_choices">انتخاب‌های من برای فرستنده‌ها</string>
+    <string name="sender_choices_empty">هنوز فرستنده‌ای را جابه‌جا نکرده‌اید.</string>
+    <string name="sender_choices_remove">حذف انتخاب‌شده‌ها</string>
     <string name="link_warnings">هشدار درباره‌ی لینک‌های مشکوک</string>
     <string name="link_warning_title">لینک مشکوک</string>
     <string name="link_warning_confirm">این لینک به %1$s می‌رود. %2$s با این حال باز شود؟</string>

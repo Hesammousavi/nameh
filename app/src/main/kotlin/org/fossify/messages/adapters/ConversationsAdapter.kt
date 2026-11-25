@@ -24,6 +24,8 @@ import org.fossify.messages.extensions.markThreadMessagesUnread
 import org.fossify.messages.extensions.renameConversation
 import org.fossify.messages.extensions.updateConversationArchivedStatus
 import org.fossify.messages.helpers.ConversationCategorizer
+import org.fossify.messages.helpers.SenderRulesUi
+import org.fossify.messages.helpers.getSenderOverride
 import org.fossify.messages.helpers.refreshConversations
 import org.fossify.messages.helpers.setSenderOverride
 import org.fossify.messages.messaging.isShortCodeWithLetters
@@ -101,15 +103,18 @@ class ConversationsAdapter(
      */
     private fun setPromotion(isPromotion: Boolean) {
         val selected = getSelectedItems().filter { !it.isGroupConversation }
+        val previous = selected.associate { it.phoneNumber to activity.config.getSenderOverride(it.phoneNumber) }
+        var chosen = SmsCategory.PROMO
         selected.forEach { conversation ->
-            val category = if (isPromotion) {
+            chosen = if (isPromotion) {
                 SmsCategory.PROMO
             } else {
                 ConversationCategorizer.nonPromoCategory(conversation)
             }
-            activity.config.setSenderOverride(conversation.phoneNumber, category)
+            activity.config.setSenderOverride(conversation.phoneNumber, chosen)
         }
         refreshConversationsAndFinishActMode()
+        if (selected.isNotEmpty()) SenderRulesUi.offerUndo(activity, chosen, previous)
     }
 
     private fun askConfirmBlock() {

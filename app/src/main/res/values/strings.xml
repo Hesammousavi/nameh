@@ -200,6 +200,11 @@
     <string name="transaction_card">Card</string>
     <string name="transaction_show_original">Original text</string>
     <string name="transaction_hide_original">Hide original text</string>
+    <string name="sender_moved_to">Moved to %1$s</string>
+    <string name="undo">Undo</string>
+    <string name="sender_choices">My sender choices</string>
+    <string name="sender_choices_empty">You have not moved any sender yet.</string>
+    <string name="sender_choices_remove">Remove selected</string>
     <string name="link_warnings">Warn about suspicious links</string>
     <string name="link_warning_title">Suspicious link</string>
     <string name="link_warning_confirm">This link leads to %1$s. %2$s Open it anyway?</string>
