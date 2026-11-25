@@ -3,8 +3,9 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Arabic-script letter noon, outline taken from Vazirmatn Bold (SIL OFL). -->
+    <!-- Same mark as the colour icon, for themed (monochrome) launchers. -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M53.39,31.0L59.22,36.82L53.39,42.64L47.57,36.82L53.39,31.0ZM53.83,68.08Q58.85,68.08 61.69,66.47Q64.53,64.85 65.73,62.13Q66.92,59.4 66.92,56.04Q66.92,52.33 65.78,48.46Q64.63,44.59 63.29,41.3L71.63,38.13Q73.48,43.05 74.29,47.27Q75.1,51.49 75.1,55.77Q75.1,65.49 69.73,71.25Q64.36,77.0 53.83,77.0Q46.56,77.0 41.94,74.26Q37.31,71.51 35.11,66.8Q32.9,62.09 32.9,56.24Q32.9,52.3 33.78,48.13Q34.65,43.96 36.2,39.82L43.84,42.78Q42.66,46.24 41.85,49.61Q41.04,52.97 41.04,55.93Q41.04,59.27 42.21,62.03Q43.37,64.78 46.16,66.43Q48.95,68.08 53.83,68.08Z" />
+        android:fillType="evenOdd"
+        android:pathData="M38,32H70A8,8 0 0 1 78,40V62A8,8 0 0 1 70,70H52L40,81V70H38A8,8 0 0 1 30,62V40A8,8 0 0 1 38,32Z M35,40.2L37.4,37.6L54,50.4L70.6,37.6L73,40.2L54,55.4Z" />
 </vector>
