@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_contact_heading">Contact us</string>
+    <string name="about_email">Email</string>
+    <string name="about_issues">Known issues and bug reports</string>
+    <string name="about_github">Source code on GitHub</string>
+    <string name="about_faq_heading">Frequently asked questions</string>
+    <string name="about_faq_1_title">Does Nameh have internet access?</string>
+    <string name="about_faq_1_text">No. Nameh has no internet permission, so your messages and contacts never leave the phone. Sorting messages into tabs also happens entirely on the device. There are no ads, trackers or analytics.</string>
+    <string name="about_faq_2_title">How are messages sorted into tabs?</string>
+    <string name="about_faq_2_text">Nameh puts messages into three tabs: Personal (people), Services (banks, verification codes, service notices) and Promotions (offers and campaigns). It decides from the kind of sender and the text of the message. It is not always right, and you can correct it yourself.</string>
+    <string name="about_faq_3_title">A conversation is in the wrong tab. How do I fix it?</string>
+    <string name="about_faq_3_text">Long press the conversation and choose the promotion option. From then on your choice applies to every message from that sender. A bar with an Undo button appears right away, and you can review or remove your choices in Settings.</string>
+    <string name="about_faq_4_title">How do I copy a verification code?</string>
+    <string name="about_faq_4_text">When a message with a verification code arrives, a card with the code and a Copy code button appears at the top of the main screen. Tap the button, then paste the code where you need it.</string>
+    <string name="about_faq_5_title">Why are bank messages shown as cards?</string>
+    <string name="about_faq_5_text">If a bank message contains an amount, the kind of transaction (deposit or withdrawal), the balance or a card number, Nameh summarises it like a receipt so you see what happened at a glance. The original text is always available below the card. If the card ever misreads something, trust the original text.</string>
+    <string name="about_faq_6_title">What does the suspicious link warning mean?</string>
+    <string name="about_faq_6_text">Nameh checks the addresses in a message without opening them. Shortened links, addresses made of numbers only and addresses that imitate bank websites are flagged and ask for confirmation before opening. The warning means be careful, not that the link is certainly a scam. You can turn it off in Settings.</string>
+    <string name="about_faq_7_title">What does the number on the app icon count?</string>
+    <string name="about_faq_7_text">Unread Personal and Services messages. Promotions are left out so the icon is not flooded with offers. You can turn the icon number off in Settings.</string>
+    <string name="about_faq_8_title">How do I see only the unread messages of a tab?</string>
+    <string name="about_faq_8_text">Tap the tab you are already on to show only its unread conversations. Tap it once more to go back to all of them.</string>
+    <string name="about_faq_9_title">How do I schedule a message?</string>
+    <string name="about_faq_9_text">Long press the Send button and pick a date and time. The message is sent automatically at that time.</string>
+    <string name="about_faq_10_title">The other person does not receive my MMS. What can I do?</string>
+    <string name="about_faq_10_text">Carriers limit the size of MMS. In Settings, set Resize sent MMS images to a smaller value and send again. Also make sure mobile data is on.</string>
+    <string name="about_faq_11_title">Why do my replies in a group reach each person separately?</string>
+    <string name="about_faq_11_text">Turn on Send group messages as MMS in Settings so the message is sent as one real group and everyone sees each other\'s replies. Note that MMS may cost money with your carrier.</string>
+    <string name="about_faq_12_title">How do I back up my messages or move them to another phone?</string>
+    <string name="about_faq_12_text">In Settings, under backup and restore, export your messages to a file and import it on the other phone. The file stays with you and is not sent anywhere.</string>
+</resources>
