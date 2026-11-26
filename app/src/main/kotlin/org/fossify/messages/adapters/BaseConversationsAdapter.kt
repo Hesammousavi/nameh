@@ -20,6 +20,7 @@ import org.fossify.commons.extensions.setupViewBackground
 import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.views.MyRecyclerView
+import org.fossify.messages.helpers.DefaultAvatar
 import org.fossify.messages.activities.SimpleActivity
 import org.fossify.messages.databinding.ItemConversationBinding
 import org.fossify.messages.extensions.config
@@ -200,7 +201,7 @@ abstract class BaseConversationsAdapter(
             val placeholder = if (conversation.isGroupConversation) {
                 SimpleContactsHelper(activity).getColoredGroupIcon(conversation.title)
             } else {
-                null
+                DefaultAvatar.drawable(activity, conversation.title)
             }
 
             SimpleContactsHelper(activity).loadContactImage(

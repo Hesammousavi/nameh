@@ -12,6 +12,7 @@ import org.fossify.commons.extensions.getTextSize
 import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.models.SimpleContact
 import org.fossify.commons.views.MyRecyclerView
+import org.fossify.messages.helpers.DefaultAvatar
 import org.fossify.messages.activities.SimpleActivity
 
 class ContactsAdapter(
@@ -75,7 +76,9 @@ class ContactsAdapter(
                 setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
             }
 
-            SimpleContactsHelper(activity).loadContactImage(contact.photoUri, itemContactImage, contact.name)
+            SimpleContactsHelper(activity).loadContactImage(
+                contact.photoUri, itemContactImage, contact.name, DefaultAvatar.drawable(activity, contact.name)
+            )
         }
     }
 

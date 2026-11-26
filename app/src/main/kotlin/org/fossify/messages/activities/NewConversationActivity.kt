@@ -33,6 +33,7 @@ import org.fossify.commons.helpers.PERMISSION_READ_CONTACTS
 import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.models.SimpleContact
+import org.fossify.messages.helpers.DefaultAvatar
 import org.fossify.messages.R
 import org.fossify.messages.adapters.ContactsAdapter
 import org.fossify.messages.databinding.ActivityNewConversationBinding
@@ -233,7 +234,8 @@ class NewConversationActivity : SimpleActivity() {
                                 SimpleContactsHelper(this@NewConversationActivity).loadContactImage(
                                     contact.photoUri,
                                     suggestedContactImage,
-                                    contact.name
+                                    contact.name,
+                                    DefaultAvatar.drawable(this@NewConversationActivity, contact.name)
                                 )
                                 binding.suggestionsHolder.addView(root)
                                 root.setOnClickListener {

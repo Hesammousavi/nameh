@@ -22,6 +22,7 @@ import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.models.SimpleContact
+import org.fossify.messages.helpers.DefaultAvatar
 import org.fossify.messages.R
 import org.fossify.messages.adapters.ContactsAdapter
 import org.fossify.messages.classifier.SmsCategory
@@ -95,6 +96,7 @@ class ConversationDetailsActivity : SimpleActivity() {
             path = current.photoUri,
             imageView = binding.detailsAvatar,
             placeholderName = current.title,
+            placeholderImage = if (isGroup) null else DefaultAvatar.drawable(this, current.title),
         )
         PhoneText.setOn(binding.conversationName, current.title)
         binding.conversationName.setTextColor(getProperTextColor())
