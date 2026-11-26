@@ -38,7 +38,7 @@ object TabsModel {
 
     private val json = Json { ignoreUnknownKeys = true }
 
-    fun defaultTabs() = listOf(PERSONAL, SERVICE, PROMO, ALL).map { TabDef(it) }
+    fun defaultTabs() = listOf(ALL, PERSONAL, SERVICE, PROMO).map { TabDef(it) }
 
     fun isBuiltin(id: String) = id == ALL || id == PERSONAL || id == SERVICE || id == PROMO
 

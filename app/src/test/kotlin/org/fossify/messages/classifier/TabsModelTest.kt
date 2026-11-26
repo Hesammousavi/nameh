@@ -12,7 +12,7 @@ class TabsModelTest {
 
     @Test
     fun defaultsAreThePersonalServicesPromotionsAndAllTabs() {
-        assertEquals(listOf("1", "2", "3", "0"), ids(TabsState()))
+        assertEquals(listOf("0", "1", "2", "3"), ids(TabsState()))
         assertEquals("1", TabsState().startTabId)
     }
 
@@ -23,7 +23,7 @@ class TabsModelTest {
         assertEquals("c1", a)
         assertEquals("c2", b)
         assertEquals("Family", second.find(a)?.title)
-        assertEquals(listOf("1", "2", "3", "0", "c1", "c2"), ids(second))
+        assertEquals(listOf("0", "1", "2", "3", "c1", "c2"), ids(second))
     }
 
     @Test
@@ -47,10 +47,10 @@ class TabsModelTest {
     @Test
     fun movingStopsAtTheEnds() {
         val state = TabsState()
-        assertEquals(listOf("2", "1", "3", "0"), ids(TabsEdit.move(state, "1", +1)))
-        assertEquals(ids(state), ids(TabsEdit.move(state, "1", -1)))
-        assertEquals(listOf("1", "2", "0", "3"), ids(TabsEdit.move(state, "0", -1)))
-        assertEquals(ids(state), ids(TabsEdit.move(state, "0", +1)))
+        assertEquals(listOf("1", "0", "2", "3"), ids(TabsEdit.move(state, "0", +1)))
+        assertEquals(ids(state), ids(TabsEdit.move(state, "0", -1)))
+        assertEquals(listOf("0", "1", "3", "2"), ids(TabsEdit.move(state, "3", -1)))
+        assertEquals(ids(state), ids(TabsEdit.move(state, "3", +1)))
     }
 
     @Test

@@ -19,7 +19,7 @@
     <string name="about_faq_6_title">What does the suspicious link warning mean?</string>
     <string name="about_faq_6_text">Nameh checks the addresses in a message without opening them. Shortened links, addresses made of numbers only and addresses that imitate bank websites are flagged and ask for confirmation before opening. The warning means be careful, not that the link is certainly a scam. You can turn it off in Settings.</string>
     <string name="about_faq_7_title">What does the number on the app icon count?</string>
-    <string name="about_faq_7_text">Unread Personal and Services messages. Promotions are left out so the icon is not flooded with offers. You can turn the icon number off in Settings.</string>
+    <string name="about_faq_7_text">Unread messages in all tabs, the same number the All tab shows. You can turn the icon number off in Settings.</string>
     <string name="about_faq_8_title">How do I see only the unread messages of a tab?</string>
     <string name="about_faq_8_text">Tap the tab you are already on to show only its unread conversations. Tap it once more to go back to all of them.</string>
     <string name="about_faq_9_title">How do I schedule a message?</string>

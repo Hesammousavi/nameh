@@ -13,7 +13,6 @@ import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.messages.R
 import org.fossify.messages.activities.MainActivity
-import org.fossify.messages.classifier.SmsCategory
 import org.fossify.messages.extensions.config
 import java.text.NumberFormat
 
@@ -21,7 +20,7 @@ import java.text.NumberFormat
  * The number on the app icon. Launchers count notifications, and promotions are one grouped notification, so the
  * icon would say "1" next to hundreds of unread messages. Samsung's own badge provider is closed to other apps
  * (its WRITE permission is signature-only), so the count is carried by one silent notification whose number is the
- * unread messages that matter: personal and services, not promotions.
+ * unread messages in all tabs, the same number the "All" tab shows.
  */
 object LauncherBadge {
     private const val CHANNEL_ID = "nameh_unread_count"
@@ -32,7 +31,7 @@ object LauncherBadge {
         val appContext = context.applicationContext
         ensureBackgroundThread {
             val counts = ConversationCategorizer.unreadMessagesByCategory(appContext)
-            update(appContext, counts.filterKeys { it != SmsCategory.PROMO }.values.sum())
+            update(appContext, counts.values.sum())
         }
     }
 
