@@ -13,7 +13,6 @@ import com.google.android.material.tabs.TabLayout
 import java.text.NumberFormat
 import org.fossify.commons.extensions.adjustAlpha
 import org.fossify.messages.R
-import org.fossify.messages.classifier.TabDef
 import org.fossify.messages.classifier.TabsModel
 import org.fossify.messages.classifier.TabsState
 
@@ -44,7 +43,7 @@ class CategoryTabs(
         state.tabs.forEach { def ->
             val tab = tabs.newTab().setCustomView(R.layout.item_category_tab)
             tab.tag = def.id
-            tab.customView?.findViewById<TextView>(R.id.category_tab_label)?.text = titleOf(def)
+            tab.customView?.findViewById<TextView>(R.id.category_tab_label)?.text = TabTitles.of(context, def)
             tabs.addTab(tab, false)
             tab.view.setOnLongClickListener {
                 onLongPress(def.id, tab.view)
@@ -143,21 +142,9 @@ class CategoryTabs(
         }
     }
 
-    /** What the tab says: the name the user gave it, or the built-in name. */
-    private fun titleOf(def: TabDef): String {
-        def.title?.let { return it }
-        return context.getString(
-            when (def.id) {
-                TabsModel.SERVICE -> R.string.tab_service
-                TabsModel.PROMO -> R.string.tab_promotions
-                TabsModel.ALL -> R.string.tab_all
-                else -> R.string.tab_personal
-            }
-        )
-    }
 
     companion object {
-        private const val MAX_COUNT = 99
+        private const val MAX_COUNT = 999
         private const val MAX_FIXED_TABS = 4
         private const val PILL_RADIUS_DP = 18
         private const val PILL_ALPHA = 0.14f

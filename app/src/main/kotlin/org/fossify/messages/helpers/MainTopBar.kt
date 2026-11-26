@@ -113,8 +113,8 @@ class MainTopBar(
                     setPadding(pad, pad, pad, pad)
                     textSize = ROW_TEXT_SP
                 }
-                row.text = getItem(position)?.title
-                row.setTextColor(textColor)
+                val item = getItem(position)
+                MenuRows.bind(row, item?.title, item?.icon, textColor)
                 return row
             }
         })

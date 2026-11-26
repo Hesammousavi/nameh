@@ -47,6 +47,7 @@ import org.fossify.commons.extensions.usableScreenSize
 import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.views.MyRecyclerView
+import org.fossify.messages.helpers.MenuIcons
 import org.fossify.messages.helpers.DefaultAvatar
 import org.fossify.messages.R
 import org.fossify.messages.activities.NewConversationActivity
@@ -132,6 +133,7 @@ class ThreadAdapter(
     override fun getActionMenuId() = R.menu.cab_thread
 
     override fun prepareActionMode(menu: Menu) {
+        MenuIcons.show(menu, activity)
         val isOneItemSelected = isOneItemSelected()
         val selectedMessages = getSelectedItems().filterIsInstance<Message>()
         val hasText = selectedMessages.any { it.body.isNotEmpty() }

@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tab_all">All</string>
-    <string name="tab_move_left">Move left</string>
-    <string name="tab_move_right">Move right</string>
     <string name="tab_rename">Rename tab</string>
     <string name="tab_mute">Mute tab</string>
     <string name="tab_unmute">Unmute tab</string>
@@ -21,4 +19,7 @@
     <string name="add_to_tab">Add to tab</string>
     <string name="remove_from_tab">Remove from this tab</string>
     <string name="tab_empty_hint">This tab is empty. Long press a conversation and choose Add to tab.</string>
+    <string name="tab_groups_stay_personal">Group conversations always stay in Personal</string>
+    <string name="tab_reorder">Reorder tabs</string>
+    <string name="tab_reorder_hint">Drag a tab to move it. Tap the cross to delete a tab you made.</string>
 </resources>

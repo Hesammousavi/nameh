@@ -45,12 +45,16 @@ class TabsModelTest {
     }
 
     @Test
-    fun movingStopsAtTheEnds() {
+    fun reorderingFollowsTheGivenOrder() {
         val state = TabsState()
-        assertEquals(listOf("1", "0", "2", "3"), ids(TabsEdit.move(state, "0", +1)))
-        assertEquals(ids(state), ids(TabsEdit.move(state, "0", -1)))
-        assertEquals(listOf("0", "1", "3", "2"), ids(TabsEdit.move(state, "3", -1)))
-        assertEquals(ids(state), ids(TabsEdit.move(state, "3", +1)))
+        assertEquals(listOf("1", "0", "2", "3"), ids(TabsEdit.reorder(state, listOf("1", "0", "2", "3"))))
+        assertEquals(listOf("3", "2", "1", "0"), ids(TabsEdit.reorder(state, listOf("3", "2", "1", "0"))))
+    }
+
+    @Test
+    fun reorderingKeepsATabTheListForgot() {
+        val (state, id) = TabsEdit.add(TabsState(), "Family")
+        assertEquals(listOf("3", "0", "1", "2", id), ids(TabsEdit.reorder(state, listOf("3", "0", "1", "2"))))
     }
 
     @Test

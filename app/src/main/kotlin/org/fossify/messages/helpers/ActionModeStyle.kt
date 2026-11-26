@@ -25,6 +25,7 @@ object ActionModeStyle {
             activity.findViewById<ImageView>(androidx.appcompat.R.id.action_mode_close_button)
                 ?.setColorFilter(Color.WHITE)
         }
+        MenuIcons.show(mode?.menu)
         mode?.menu?.let { menu ->
             for (index in 0 until menu.size()) {
                 menu.getItem(index).icon?.mutate()?.setTint(Color.WHITE)

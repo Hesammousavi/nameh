@@ -19,6 +19,7 @@ import org.fossify.messages.databinding.ActivityArchivedConversationsBinding
 import org.fossify.messages.extensions.config
 import org.fossify.messages.extensions.conversationsDB
 import org.fossify.messages.extensions.removeAllArchivedConversations
+import org.fossify.messages.helpers.MenuIcons
 import org.fossify.messages.helpers.THREAD_ID
 import org.fossify.messages.helpers.THREAD_TITLE
 import org.fossify.messages.models.Conversation
@@ -59,6 +60,7 @@ class ArchivedConversationsActivity : SimpleActivity() {
 
     private fun setupOptionsMenu() {
         binding.archiveToolbar.inflateMenu(R.menu.archive_menu)
+        MenuIcons.show(binding.archiveToolbar.menu)
         binding.archiveToolbar.setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {
                 R.id.empty_archive -> removeAll()

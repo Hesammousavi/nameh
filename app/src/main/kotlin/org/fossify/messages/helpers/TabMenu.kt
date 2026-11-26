@@ -6,7 +6,9 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.ListPopupWindow
 import android.widget.TextView
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.core.content.ContextCompat
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.extensions.getAlertDialogBuilder
 import org.fossify.commons.extensions.getProperBackgroundColor
@@ -35,47 +37,50 @@ class TabMenuActions(
  */
 class TabMenu(private val activity: SimpleActivity, private val actions: TabMenuActions) {
 
-    private class Entry(val label: String, val run: () -> Unit)
+    private class Entry(val label: String, @DrawableRes val icon: Int, val run: () -> Unit)
 
     fun show(tabId: String, anchor: View) {
         val state = TabsStore.get(activity.config)
         val index = state.tabs.indexOfFirst { it.id == tabId }
         if (index < 0) return
+        val muted = state.tabs[index].muted
+        val unreadOnly = tabId in activity.config.unreadOnlyTabs
+        val isStart = state.startTabId == tabId
         val entries = buildList {
-            addAll(moveEntries(state, tabId, index, anchor))
-            add(Entry(string(R.string.tab_rename)) { askRename(tabId) })
-            val muted = state.tabs[index].muted
-            add(Entry(string(if (muted) R.string.tab_unmute else R.string.tab_mute)) {
-                change(selected = null) { TabsEdit.toggleMute(it, tabId) }
-            })
-            add(Entry(string(R.string.tab_mark_all_read)) { actions.onMarkAllRead(tabId) })
-            val unreadOnly = tabId in activity.config.unreadOnlyTabs
+            add(entry(R.string.tab_reorder, R.drawable.ic_nameh_reorder) { reorder() })
+            add(entry(R.string.tab_rename, R.drawable.ic_nameh_edit) { askRename(tabId) })
             add(
-                Entry(string(if (unreadOnly) R.string.tab_show_all_messages else R.string.tab_show_unread)) {
-                    actions.onToggleUnreadOnly(tabId)
-                }
+                entry(
+                    if (muted) R.string.tab_unmute else R.string.tab_mute,
+                    if (muted) R.drawable.ic_nameh_bell else R.drawable.ic_nameh_bell_off
+                ) { change(selected = null) { TabsEdit.toggleMute(it, tabId) } }
             )
-            val isStart = state.startTabId == tabId
-            add(Entry(string(if (isStart) R.string.tab_unpin_start else R.string.tab_pin_start)) {
-                change(selected = null) { TabsEdit.toggleStart(it, tabId) }
-            })
-            if (!TabsModel.isBuiltin(tabId)) add(Entry(string(R.string.tab_delete)) { askDelete(tabId) })
-            add(Entry(string(R.string.tab_add)) { askNewTab() })
+            add(entry(R.string.tab_mark_all_read, R.drawable.ic_nameh_done_all) { actions.onMarkAllRead(tabId) })
+            add(
+                entry(
+                    if (unreadOnly) R.string.tab_show_all_messages else R.string.tab_show_unread,
+                    if (unreadOnly) R.drawable.ic_nameh_list else R.drawable.ic_nameh_unread
+                ) { actions.onToggleUnreadOnly(tabId) }
+            )
+            add(
+                entry(
+                    if (isStart) R.string.tab_unpin_start else R.string.tab_pin_start,
+                    if (isStart) R.drawable.ic_unpin_vector else R.drawable.ic_pin_vector
+                ) { change(selected = null) { TabsEdit.toggleStart(it, tabId) } }
+            )
+            if (!TabsModel.isBuiltin(tabId)) {
+                add(entry(R.string.tab_delete, org.fossify.commons.R.drawable.ic_delete_vector) { askDelete(tabId) })
+            }
+            add(entry(R.string.tab_add, org.fossify.commons.R.drawable.ic_plus_vector) { askNewTab() })
         }
         popup(anchor, entries)
     }
 
-    private fun moveEntries(state: TabsState, tabId: String, index: Int, anchor: View): List<Entry> {
-        // "earlier" sits on the right of the screen in a right-to-left language
-        val rtl = anchor.layoutDirection == View.LAYOUT_DIRECTION_RTL
-        val earlier = string(if (rtl) R.string.tab_move_right else R.string.tab_move_left)
-        val later = string(if (rtl) R.string.tab_move_left else R.string.tab_move_right)
-        return buildList {
-            if (index > 0) add(Entry(earlier) { change(selected = tabId) { TabsEdit.move(it, tabId, -1) } })
-            if (index < state.tabs.size - 1) {
-                add(Entry(later) { change(selected = tabId) { TabsEdit.move(it, tabId, 1) } })
-            }
-        }
+    private fun entry(@StringRes label: Int, @DrawableRes icon: Int, run: () -> Unit) =
+        Entry(string(label), icon, run)
+
+    private fun reorder() {
+        TabReorderDialog(activity) { actions.onChanged(null) }.show()
     }
 
     private fun change(selected: String?, edit: (TabsState) -> TabsState) {
@@ -154,8 +159,9 @@ class TabMenu(private val activity: SimpleActivity, private val actions: TabMenu
                     setPadding(pad, pad, pad, pad)
                     textSize = ROW_TEXT_SP
                 }
-                row.text = getItem(position)?.label
-                row.setTextColor(textColor)
+                val item = getItem(position)
+                val icon = item?.let { ContextCompat.getDrawable(activity, it.icon) }
+                MenuRows.bind(row, item?.label, icon, textColor)
                 return row
             }
         })

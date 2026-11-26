@@ -18,9 +18,9 @@
     <item
         android:id="@+id/cab_save_as"
         android:icon="@drawable/ic_save_vector"
-        android:showAsAction="ifRoom"
+        android:showAsAction="never"
         android:title="@string/save_as"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
     <item
         android:id="@+id/cab_delete"
         android:icon="@drawable/ic_delete_vector"
@@ -29,6 +29,7 @@
         app:showAsAction="always" />
     <item
         android:id="@+id/cab_forward_message"
+        android:icon="@drawable/ic_nameh_forward"
         android:showAsAction="never"
         android:title="@string/forward_message"
         app:showAsAction="never" />
@@ -52,6 +53,7 @@
         app:showAsAction="never" />
     <item
         android:id="@+id/cab_restore"
+        android:icon="@drawable/ic_nameh_restore"
         android:showAsAction="never"
         android:title="@string/restore"
         app:showAsAction="never" />

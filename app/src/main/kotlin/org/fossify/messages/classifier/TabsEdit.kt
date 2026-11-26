@@ -18,16 +18,6 @@ object TabsEdit {
         return state.copy(tabs = state.tabs.map { if (it.id == id) it.copy(title = clean) else it })
     }
 
-    /** Moves a tab one place earlier ([delta] = -1) or later (+1) in the order. */
-    fun move(state: TabsState, id: String, delta: Int): TabsState {
-        val from = state.tabs.indexOfFirst { it.id == id }
-        val to = from + delta
-        if (from < 0 || to !in state.tabs.indices) return state
-        val list = state.tabs.toMutableList()
-        list.add(to, list.removeAt(from))
-        return state.copy(tabs = list)
-    }
-
     /** Only the tabs the user made can be deleted; the conversations in them stay where they were. */
     fun delete(state: TabsState, id: String): TabsState {
         if (TabsModel.isBuiltin(id)) return state
@@ -56,5 +46,11 @@ object TabsEdit {
     fun removeMembers(state: TabsState, id: String, threadIds: Collection<Long>): TabsState {
         val left = (state.members[id] ?: return state).filterNot { it in threadIds }
         return state.copy(members = state.members + (id to left))
+    }
+
+    /** Puts the tabs in the order of [ids]; a tab missing from the list keeps its place at the end. */
+    fun reorder(state: TabsState, ids: List<String>): TabsState {
+        val rank = ids.withIndex().associate { it.value to it.index }
+        return state.copy(tabs = state.tabs.sortedBy { rank[it.id] ?: Int.MAX_VALUE })
     }
 }

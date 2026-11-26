@@ -24,6 +24,7 @@ import org.fossify.messages.dialogs.ExportBlockedKeywordsDialog
 import org.fossify.messages.dialogs.ManageBlockedKeywordsAdapter
 import org.fossify.messages.extensions.config
 import org.fossify.messages.extensions.toArrayList
+import org.fossify.messages.helpers.MenuIcons
 import org.fossify.messages.helpers.BlockedKeywordsExporter
 import org.fossify.messages.helpers.BlockedKeywordsImporter
 import java.io.FileOutputStream
@@ -61,6 +62,7 @@ class ManageBlockedKeywordsActivity : SimpleActivity(), RefreshRecyclerViewListe
     }
 
     private fun setupOptionsMenu() {
+        MenuIcons.show(binding.blockKeywordsToolbar.menu)
         binding.blockKeywordsToolbar.setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {
                 R.id.add_blocked_keyword -> {

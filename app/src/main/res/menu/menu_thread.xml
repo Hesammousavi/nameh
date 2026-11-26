@@ -23,34 +23,41 @@
         app:showAsAction="always" />
     <item
         android:id="@+id/manage_people"
+        android:icon="@drawable/ic_nameh_group"
         android:showAsAction="never"
         android:title="@string/add_person"
         app:showAsAction="never" />
     <item
         android:id="@+id/add_number_to_contact"
+        android:icon="@drawable/ic_nameh_person_add"
         android:title="@string/add_number_to_contact"
         app:showAsAction="never" />
     <item
         android:id="@+id/copy_number"
+        android:icon="@drawable/ic_copy_vector"
         android:title="@string/copy_number_to_clipboard"
         app:showAsAction="never" />
     <item
         android:id="@+id/rename_conversation"
+        android:icon="@drawable/ic_nameh_edit"
         android:showAsAction="never"
         android:title="@string/rename_conversation"
         app:showAsAction="never" />
     <item
         android:id="@+id/conversation_details"
+        android:icon="@drawable/ic_info_vector"
         android:showAsAction="never"
         android:title="@string/conversation_details"
         app:showAsAction="never" />
     <item
         android:id="@+id/mark_as_unread"
+        android:icon="@drawable/ic_nameh_unread"
         android:showAsAction="never"
         android:title="@string/mark_as_unread"
         app:showAsAction="never" />
     <item
         android:id="@+id/block_number"
+        android:icon="@drawable/ic_nameh_block"
         android:showAsAction="never"
         android:title="@string/block_number"
         app:showAsAction="never" />
@@ -62,6 +69,7 @@
         app:showAsAction="never" />
     <item
         android:id="@+id/restore"
+        android:icon="@drawable/ic_nameh_restore"
         android:showAsAction="never"
         android:title="@string/restore_all_messages"
         app:showAsAction="never" />

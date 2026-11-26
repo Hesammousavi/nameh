@@ -156,6 +156,7 @@ import org.fossify.messages.extensions.toSortedMessages
 import org.fossify.messages.extensions.updateConversationArchivedStatus
 import org.fossify.messages.extensions.updateLastConversationMessage
 import org.fossify.messages.extensions.updateScheduledMessagesThreadId
+import org.fossify.messages.helpers.MenuIcons
 import org.fossify.messages.helpers.AudioPlayerManager
 import org.fossify.messages.helpers.BadgeColors
 import org.fossify.messages.helpers.PhoneText
@@ -360,6 +361,7 @@ class ThreadActivity : SimpleActivity() {
     private fun refreshMenuItems() {
         val firstPhoneNumber = participants.firstOrNull()?.phoneNumbers?.firstOrNull()?.value
         val archiveAvailable = config.isArchiveAvailable
+        MenuIcons.show(binding.threadToolbar.menu)
         binding.threadToolbar.menu.apply {
             findItem(R.id.delete).isVisible = threadItems.isNotEmpty()
             findItem(R.id.restore).isVisible = threadItems.isNotEmpty() && isRecycleBin

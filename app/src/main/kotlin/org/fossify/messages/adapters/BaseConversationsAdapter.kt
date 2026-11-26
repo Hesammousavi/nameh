@@ -249,6 +249,6 @@ abstract class BaseConversationsAdapter(
     }
 
     companion object {
-        private const val MAX_UNREAD_BADGE_COUNT = 99
+        private const val MAX_UNREAD_BADGE_COUNT = 999
     }
 }

@@ -17,6 +17,7 @@ import org.fossify.messages.databinding.ActivityRecycleBinConversationsBinding
 import org.fossify.messages.extensions.config
 import org.fossify.messages.extensions.conversationsDB
 import org.fossify.messages.extensions.emptyMessagesRecycleBin
+import org.fossify.messages.helpers.MenuIcons
 import org.fossify.messages.helpers.IS_RECYCLE_BIN
 import org.fossify.messages.helpers.THREAD_ID
 import org.fossify.messages.helpers.THREAD_TITLE
@@ -58,6 +59,7 @@ class RecycleBinConversationsActivity : SimpleActivity() {
 
     private fun setupOptionsMenu() {
         binding.recycleBinToolbar.inflateMenu(R.menu.recycle_bin_menu)
+        MenuIcons.show(binding.recycleBinToolbar.menu)
         binding.recycleBinToolbar.setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {
                 R.id.empty_recycle_bin -> removeAll()

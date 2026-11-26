@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tab_all">همه</string>
-    <string name="tab_move_left">انتقال به چپ</string>
-    <string name="tab_move_right">انتقال به راست</string>
     <string name="tab_rename">ویرایش نام تب</string>
     <string name="tab_mute">بی‌صدا کردن تب</string>
     <string name="tab_unmute">صدادار کردن تب</string>
@@ -21,4 +19,7 @@
     <string name="add_to_tab">افزودن به تب</string>
     <string name="remove_from_tab">برداشتن از این تب</string>
     <string name="tab_empty_hint">این تب خالی است. گفتگویی را نگه دارید و «افزودن به تب» را بزنید.</string>
+    <string name="tab_groups_stay_personal">گفتگوهای گروهی همیشه در تب شخصی می‌مانند</string>
+    <string name="tab_reorder">تغییر ترتیب تب‌ها</string>
+    <string name="tab_reorder_hint">برای جابه‌جایی، تب را بکشید. با ضربدر، تب‌هایی را که خودتان ساخته‌اید حذف کنید.</string>
 </resources>

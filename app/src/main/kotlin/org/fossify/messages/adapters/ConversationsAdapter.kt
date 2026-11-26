@@ -24,6 +24,7 @@ import org.fossify.messages.extensions.markThreadMessagesRead
 import org.fossify.messages.extensions.markThreadMessagesUnread
 import org.fossify.messages.extensions.renameConversation
 import org.fossify.messages.extensions.updateConversationArchivedStatus
+import org.fossify.messages.helpers.MenuIcons
 import org.fossify.messages.helpers.ConversationCategorizer
 import org.fossify.messages.helpers.SenderRulesUi
 import org.fossify.messages.helpers.TabHooks
@@ -49,6 +50,7 @@ class ConversationsAdapter(
     fun conversationAt(position: Int): Conversation? = currentList.getOrNull(position)
 
     override fun prepareActionMode(menu: Menu) {
+        MenuIcons.show(menu, activity)
         val selectedItems = getSelectedItems()
         val isSingleSelection = isOneItemSelected()
         val selectedConversation = selectedItems.firstOrNull() ?: return
