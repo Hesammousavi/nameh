@@ -1,44 +1,63 @@
-# Fossify Messages
-<img alt="Logo" src="graphics/icon.webp" width="120" />
+<div dir="rtl" align="right">
 
-<a href='https://play.google.com/store/apps/details?id=org.fossify.messages'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png' height=80/></a> <a href="https://f-droid.org/packages/org.fossify.messages/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on-en.svg" alt="Get it on F-Droid" height=80/></a> <a href="https://apt.izzysoft.de/fdroid/index/apk/org.fossify.messages"><img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height=80/></a>
+# نامه (Nameh)
 
-Fossify Messages is your trusted messaging companion, designed to enhance your messaging experience in various ways.
+برنامه‌ی پیامک متن‌باز و بدون اینترنت برای اندروید، ساخته‌شده برای کاربران ایرانی.
 
-**📱 STAY CONNECTED WITH EASE:**  
-With Fossify Messages, you can effortlessly send SMS and MMS messages to stay connected with your loved ones. Enjoy SMS/MMS based group messaging and express yourself with photos, emojis, and quick greetings.
+پیامک‌های بانک، کد تأیید، تبلیغات و گفتگوهای شخصی همه در یک صندوق می‌آیند و پیدا کردن چیزی در آن سخت می‌شود. نامه پیام‌ها را روی خود گوشی دسته‌بندی می‌کند تا هر چیزی جای خودش باشد.
 
-**🚫 BLOCK UNWANTED MESSAGES:**  
-Take control of your messaging experience with a robust blocking feature, easily preventing unwanted messages, even from unknown contacts. You can also export and import blocked numbers for hassle-free backup. Additionally, customize your experience by preventing messages with specific words or phrases from reaching your inbox.
+## امکانات
 
-**🔒 EFFORTLESS SMS BACKUP:**  
-Say goodbye to worries about losing important messages. Fossify Messages offers convenient SMS backup functionality by allowing you to export and import your messages. This feature ensures that you can easily switch devices without losing your valuable conversations.
+- **تب‌های دسته‌بندی:** شخصی، خدماتی، تبلیغاتی و همه. هر تب شمارنده‌ی پیام خوانده‌نشده‌ی خودش را دارد.
+- **تب‌های خودتان:** تب بسازید، نام بدهید، ترتیب را عوض کنید و هر گفتگو را به هر تبی ببرید. تب‌های آماده را می‌شود حذف کرد و بعداً از «افزودن تب» برگرداند.
+- **کارت کد تأیید:** کد یک‌بارمصرف از میان متن بیرون کشیده می‌شود و با یک لمس کپی می‌شود.
+- **اعلان بی‌صدا برای تبلیغات:** تبلیغات دیگر گوشی را به صدا درنمی‌آورند.
+- **جابه‌جایی بین تب‌ها با کشیدن** انگشت به چپ و راست.
+- **فارسی و راست‌به‌چپ:** رابط فارسی، فونت فارسی و ارقام فارسی.
+- **مسدودسازی، پشتیبان‌گیری و جستجو:** مسدود کردن شماره و کلمه، خروجی و ورودی پیام‌ها و جستجوی سریع.
+- **قفل صفحه‌ی خصوصی:** تعیین کنید روی صفحه‌ی قفل فرستنده، متن یا هیچ‌چیز نمایش داده شود.
 
-**🚀 LIGHTNING-FAST AND LIGHTWEIGHT:**  
-Despite its powerful features, Fossify Messages boasts a remarkably small app size, making it quick and easy to download and install. Experience speed and efficiency while enjoying the peace of mind that comes with SMS backup.
+## حریم خصوصی
 
-**🔐 ENHANCED PRIVACY:**  
-Customize what appears on your lock screen for added privacy. Choose to display only the sender, message content, or nothing at all. Your messages are in your control.
+- برنامه **اجازه‌ی اینترنت ندارد**. پیام‌ها هیچ‌جا فرستاده نمی‌شوند و دسته‌بندی کاملاً روی گوشی انجام می‌شود.
+- تبلیغ ندارد و ردیابی نمی‌کند.
+- کد کامل برنامه باز است و هر کسی می‌تواند آن را بررسی کند.
 
-**🔍 EFFICIENT MESSAGE SEARCH:**  
-Say goodbye to endless scrolling through conversations. Fossify Messages simplifies message retrieval with a quick and efficient search feature. Find what you need, when you need it.
+## ساخت از روی کد
 
-**🌈 MODERN DESIGN & USER-FRIENDLY INTERFACE:**  
-Enjoy a clean, modern design with a user-friendly interface. The app features a material design and a dark theme option, providing a visually appealing and comfortable user experience.
+نیاز به Android Studio و JDK 17 یا بالاتر.
 
-**🌐 OPEN-SOURCE TRANSPARENCY:**  
-Your privacy is a top priority. Fossify Messages operates without requiring an internet connection, guaranteeing message security and stability. Our app is completely free of ads and does not request unnecessary permissions. Moreover, it is fully open-source, providing you with peace of mind, as you have access to the source code for security and privacy audits.
+```
+./gradlew :app:assembleFossDebug
+```
 
-Make the switch to Fossify Messages and experience messaging the way it should be – private, efficient, and user-friendly. Download now and join our community committed to safeguarding your messaging experience.
+فایل APK در `app/build/outputs/apk/foss/debug/` ساخته می‌شود. برای اجرای تست‌ها و بررسی کیفیت کد:
 
-➡️ Explore more Fossify apps: https://www.fossify.org<br>
-➡️ Open-Source Code: https://www.github.com/FossifyOrg<br>
-➡️ Join the community on Reddit: https://www.reddit.com/r/Fossify<br>
-➡️ Connect on Telegram: https://t.me/Fossify
+```
+./gradlew :app:testFossDebugUnitTest :app:detekt
+```
 
-<div align="center">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png" width="30%">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png" width="30%">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png" width="30%">
+## مشارکت
+
+خطا، پیشنهاد و پیام‌های نمونه (با حذف اطلاعات شخصی) را در بخش Issues بنویسید. راهنمای مشارکت در [CONTRIBUTING.md](CONTRIBUTING.md) است.
+
+## مجوز و منبع
+
+نامه تحت مجوز GPLv3 منتشر شده است ([LICENSE](LICENSE)).
+این پروژه بر پایه‌ی [Fossify Messages](https://github.com/FossifyOrg/Messages) ساخته شده است. از تیم Fossify سپاسگزاریم.
+
 </div>
 
+---
+
+# Nameh
+
+An open-source, offline SMS app for Android, built for Iranian users.
+
+Bank texts, verification codes, ads and personal chats all land in one inbox. Nameh sorts them on the device itself, so everything has its place.
+
+**Features:** Personal / Services / Promotions / All tabs with unread counts, your own tabs, one-tap copy for verification codes, silent notifications for promotions, swipe between tabs, full Persian and right-to-left support, blocking, backup and search.
+
+**Privacy:** no internet permission, no ads, no tracking. Nothing leaves the phone.
+
+Build: `./gradlew :app:assembleFossDebug`. Licensed under GPLv3. Based on [Fossify Messages](https://github.com/FossifyOrg/Messages).
