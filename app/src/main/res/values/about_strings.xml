@@ -30,4 +30,6 @@
     <string name="about_faq_11_text">Turn on Send group messages as MMS in Settings so the message is sent as one real group and everyone sees each other\'s replies. Note that MMS may cost money with your carrier.</string>
     <string name="about_faq_12_title">How do I back up my messages or move them to another phone?</string>
     <string name="about_faq_12_text">In Settings, under backup and restore, export your messages to a file and import it on the other phone. The file stays with you and is not sent anywhere.</string>
+    <string name="copy_selection">Copy</string>
+    <string name="select_text_hint">Select part of the text</string>
 </resources>

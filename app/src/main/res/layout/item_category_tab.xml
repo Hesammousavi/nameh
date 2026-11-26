@@ -1,27 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The root fills the tab slot, so the pill is centred in it whatever the layout direction. -->
+<!-- The root fills the tab slot, so the pill is centred in it whatever the layout direction.
+     The pill is a chain: when the slot is narrow the label shrinks (and is cut with "…") but the count never is. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/category_tab_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/category_tab_pill"
         android:layout_width="wrap_content"
         android:layout_height="36dp"
         android:layout_gravity="center"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:paddingHorizontal="14dp">
+        android:paddingHorizontal="10dp">
 
         <ImageView
             android:id="@+id/category_tab_filter"
             android:layout_width="18dp"
             android:layout_height="18dp"
-            android:layout_marginEnd="5dp"
+            android:layout_marginEnd="4dp"
             android:contentDescription="@string/filter_unread_only"
             android:src="@drawable/ic_nameh_unread"
-            android:visibility="gone" />
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/category_tab_label"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/category_tab_label"
@@ -29,18 +34,31 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textSize="14sp" />
+            android:textSize="14sp"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/category_tab_count"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@id/category_tab_filter"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/category_tab_count"
             android:layout_width="wrap_content"
             android:layout_height="18dp"
-            android:layout_marginStart="6dp"
+            android:layout_marginStart="5dp"
             android:background="@drawable/nameh_badge_pill"
+            android:ellipsize="none"
             android:gravity="center"
+            android:maxLines="1"
             android:minWidth="18dp"
             android:paddingHorizontal="5dp"
+            android:singleLine="true"
             android:textSize="11sp"
-            android:visibility="gone" />
-    </LinearLayout>
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/category_tab_label"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </FrameLayout>

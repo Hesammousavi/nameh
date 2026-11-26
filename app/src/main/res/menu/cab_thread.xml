@@ -34,9 +34,10 @@
         app:showAsAction="never" />
     <item
         android:id="@+id/cab_select_text"
-        android:showAsAction="never"
+        android:icon="@drawable/ic_nameh_select_text"
+        android:showAsAction="always"
         android:title="@string/select_text"
-        app:showAsAction="never" />
+        app:showAsAction="always" />
     <item
         android:id="@+id/cab_select_all"
         android:icon="@drawable/ic_select_all_vector"
