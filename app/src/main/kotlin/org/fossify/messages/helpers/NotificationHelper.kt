@@ -23,6 +23,7 @@ import org.fossify.messages.R
 import org.fossify.messages.activities.MainActivity
 import org.fossify.messages.activities.ThreadActivity
 import org.fossify.messages.classifier.SmsCategory
+import org.fossify.messages.classifier.TabsModel
 import org.fossify.messages.extensions.config
 import org.fossify.messages.extensions.conversationsDB
 import org.fossify.messages.extensions.shortcutHelper
@@ -57,6 +58,9 @@ class NotificationHelper(private val context: Context) {
         category: SmsCategory = SmsCategory.UNKNOWN,
         otpCode: String? = null,
     ) {
+        // A muted tab (or a muted tab of the user's own that holds this conversation) never alerts.
+        if (TabsModel.isMuted(TabsStore.get(context.config), threadId, category)) return
+
         val hasCustomNotifications =
             context.config.customNotifications.contains(threadId.toString())
 

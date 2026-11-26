@@ -3,6 +3,7 @@ package org.fossify.messages.helpers
 import android.content.Context
 import org.fossify.commons.helpers.BaseConfig
 import org.fossify.messages.classifier.SmsCategory
+import org.fossify.messages.classifier.TabsModel
 import org.fossify.messages.extensions.getDefaultKeyboardHeight
 import org.fossify.messages.models.Conversation
 
@@ -142,11 +143,15 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getInt("nameh_promotions_seen_until", 0)
         set(value) = prefs.edit().putInt("nameh_promotions_seen_until", value).apply()
 
-    /** Tab selected on the main screen. Stored as a [SmsCategory] id. */
-    var selectedCategory: SmsCategory
-        get() = SmsCategory.fromId(prefs.getInt("nameh_selected_category", SmsCategory.PERSONAL.id))
-            .takeIf { it != SmsCategory.UNKNOWN } ?: SmsCategory.PERSONAL
-        set(value) = prefs.edit().putInt("nameh_selected_category", value.id).apply()
+    /** The tabs the user arranged, as JSON. Read and write it through [TabsStore]. */
+    var tabsJson: String?
+        get() = prefs.getString("nameh_tabs", null)
+        set(value) = prefs.edit().putString("nameh_tabs", value).apply()
+
+    /** Id of the tab open on the main screen (see [TabsModel]). */
+    var selectedTab: String
+        get() = prefs.getString("nameh_selected_tab", TabsModel.PERSONAL) ?: TabsModel.PERSONAL
+        set(value) = prefs.edit().putString("nameh_selected_tab", value).apply()
 
     /** User overrides as "senderKey|categoryId" entries. Use the helpers in SenderOverrides.kt. */
     var senderOverrideEntries: Set<String>

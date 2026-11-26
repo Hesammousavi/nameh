@@ -6,6 +6,9 @@ import org.fossify.messages.classifier.OtpCandidate
 import org.fossify.messages.classifier.SenderShape
 import org.fossify.messages.classifier.SmsCategory
 import org.fossify.messages.classifier.SmsClassifier
+import org.fossify.messages.classifier.TabsModel
+import org.fossify.messages.classifier.TabsState
+import org.fossify.messages.classifier.isMember
 import org.fossify.messages.extensions.config
 import org.fossify.messages.extensions.conversationsDB
 import org.fossify.messages.extensions.messagesDB
@@ -66,6 +69,25 @@ object ConversationCategorizer {
         return categorize(context, unreadConversations)
             .groupBy { if (it.category == SmsCategory.UNKNOWN) SmsCategory.PERSONAL else it.category }
             .mapValues { (_, conversations) -> conversations.sumOf { maxOf(unreadByThread[it.threadId] ?: 0, 1) } }
+    }
+
+    /**
+     * Unread received messages per tab id, from the same source as the icon badge. Personal, Services and
+     * Promotions count their category, All counts everything and a tab the user made counts its own conversations.
+     * Reads the database, so call it off the main thread.
+     */
+    fun unreadMessagesByTab(context: Context, state: TabsState): Map<String, Int> {
+        val unreadConversations = context.conversationsDB.getNonArchived().filter { !it.read }
+        val unreadByThread = context.messagesDB.getUnreadCountsByThread().associate { it.threadId to it.unread }
+        val categorized = categorize(context, unreadConversations)
+        fun total(list: List<Conversation>) = list.sumOf { maxOf(unreadByThread[it.threadId] ?: 0, 1) }
+        return state.tabs.associate { tab ->
+            tab.id to when {
+                tab.id == TabsModel.ALL -> total(categorized)
+                TabsModel.isBuiltin(tab.id) -> total(categorized.filter { TabsModel.tabFor(it.category) == tab.id })
+                else -> total(categorized.filter { state.isMember(tab.id, it.threadId) })
+            }
+        }
     }
 
     /** The conversations of one tab. [category] null (tabs switched off) means all of them. */

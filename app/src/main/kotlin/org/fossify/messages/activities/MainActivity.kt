@@ -58,8 +58,8 @@ import org.fossify.messages.extensions.getConversations
 import org.fossify.messages.extensions.getMessages
 import org.fossify.messages.extensions.insertOrUpdateConversation
 import org.fossify.messages.extensions.messagesDB
-import org.fossify.messages.classifier.SmsCategory
-import org.fossify.messages.helpers.CategoryTabs
+import org.fossify.messages.classifier.TabsModel
+import org.fossify.messages.helpers.MainTabs
 import org.fossify.messages.helpers.ConversationCategorizer
 import org.fossify.messages.helpers.ConversationSwipe
 import org.fossify.messages.helpers.LauncherBadge
@@ -111,22 +111,12 @@ class MainActivity : SimpleActivity() {
         )
     }
 
-    private val categoryTabs by lazy {
-        CategoryTabs(
-            context = this,
-            tabs = binding.categoryTabs,
-            onSelectionChanged = { category ->
-                config.selectedCategory = category
-                // "only unread" belongs to the tab it was turned on in; it never follows the user to another tab
-                config.unreadOnlyTabs = emptySet()
-                renderConversations()
-            },
-            // tapping the open tab again shows only its unread conversations; tapping once more shows all
-            onReselected = { category ->
-                val key = category.id.toString()
-                config.unreadOnlyTabs = config.unreadOnlyTabs.let { if (key in it) it - key else it + key }
-                renderConversations()
-            }
+    private val mainTabs by lazy {
+        MainTabs(
+            activity = this,
+            layout = binding.categoryTabs,
+            categorized = { categorizedConversations },
+            render = { renderConversations() }
         )
     }
 
@@ -137,12 +127,9 @@ class MainActivity : SimpleActivity() {
         appLaunched(BuildConfig.APPLICATION_ID)
         setupOptionsMenu()
         refreshMenuItems()
-        // a fresh start always opens on Personal; the last tab is only kept while the app stays open
-        if (savedInstanceState == null && !intent.getBooleanExtra(OPEN_PROMOTIONS_TAB, false)) {
-            config.selectedCategory = SmsCategory.PERSONAL
-            config.unreadOnlyTabs = emptySet()
-        }
-        categoryTabs.setup(config.selectedCategory)
+        // a fresh start opens the pinned tab (Personal by default); later the open tab is kept
+        val freshStart = savedInstanceState == null && !intent.getBooleanExtra(OPEN_PROMOTIONS_TAB, false)
+        mainTabs.setup(freshStart)
         selectPromotionsTabIfRequested(intent)
 
         setupEdgeToEdge(padBottomImeAndSystem = listOf(binding.conversationsList))
@@ -442,6 +429,7 @@ class MainActivity : SimpleActivity() {
                 itemClick = { handleConversationClick(it) }
             )
 
+            currAdapter.tabHooks = mainTabs.hooks
             binding.conversationsList.adapter = currAdapter
             ConversationSwipe.attach(this, binding.conversationsList, currAdapter)
             if (areSystemAnimationsEnabled) {
@@ -463,10 +451,8 @@ class MainActivity : SimpleActivity() {
 
     /** Shows the conversations of the selected tab. Called after loading and when the tab changes. */
     private fun renderConversations(cached: Boolean = false) {
-        categoryTabs.setFilterActive(
-            CategoryTabs.CATEGORIES.filter { it.id.toString() in config.unreadOnlyTabs }.toSet()
-        )
-        val sortedConversations = TabSortFilter.apply(this, openCategory(), conversationsForSelectedTab())
+        mainTabs.syncFilterIcons()
+        val sortedConversations = TabSortFilter.apply(this, mainTabs.listKey(), mainTabs.visibleConversations())
 
         if (cached && config.appRunCount == 1) {
             // there are no cached conversations on the first run so we show the
@@ -489,19 +475,10 @@ class MainActivity : SimpleActivity() {
         }
     }
 
-    /** The category whose tab is open, or null when sorting into tabs is switched off (then everything is shown). */
-    private fun openCategory(): SmsCategory? = if (config.categoriesEnabled) categoryTabs.selected() else null
-
-    private fun conversationsForSelectedTab() =
-        ConversationCategorizer.inCategory(categorizedConversations, openCategory())
-
     private fun updateCategoryTabs() {
-        categoryTabs.isVisible = config.categoriesEnabled
-        categoryTabs.updateColors(getProperPrimaryColor(), getProperTextColor())
-        ensureBackgroundThread {
-            val counts = ConversationCategorizer.unreadMessagesByCategory(this)
-            runOnUiThread { categoryTabs.setCounts(counts) }
-        }
+        mainTabs.view.isVisible = config.categoriesEnabled
+        mainTabs.view.updateColors(getProperPrimaryColor(), getProperTextColor())
+        mainTabs.refreshCounts()
         updateOtpBanner()
     }
 
@@ -517,7 +494,7 @@ class MainActivity : SimpleActivity() {
 
     private fun selectPromotionsTabIfRequested(intent: Intent?) {
         if (intent?.getBooleanExtra(OPEN_PROMOTIONS_TAB, false) == true) {
-            categoryTabs.select(SmsCategory.PROMO)
+            mainTabs.view.select(TabsModel.PROMO)
             intent.removeExtra(OPEN_PROMOTIONS_TAB)
         }
     }
@@ -536,7 +513,7 @@ class MainActivity : SimpleActivity() {
     private fun showOrHidePlaceholder(show: Boolean) {
         binding.conversationsFastscroller.beGoneIf(show)
         binding.noConversationsPlaceholder.beVisibleIf(show)
-        binding.noConversationsPlaceholder.text = getString(R.string.no_conversations_found)
+        binding.noConversationsPlaceholder.text = mainTabs.placeholderText(getString(R.string.no_conversations_found))
         binding.noConversationsPlaceholder2.beVisibleIf(show)
     }
 

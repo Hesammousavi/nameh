@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_all">همه</string>
+    <string name="tab_move_left">انتقال به چپ</string>
+    <string name="tab_move_right">انتقال به راست</string>
+    <string name="tab_rename">ویرایش نام تب</string>
+    <string name="tab_mute">بی‌صدا کردن تب</string>
+    <string name="tab_unmute">صدادار کردن تب</string>
+    <string name="tab_mark_all_read">علامت‌گذاری همه به‌عنوان خوانده‌شده</string>
+    <string name="tab_show_unread">فقط خوانده‌نشده‌ها</string>
+    <string name="tab_show_all_messages">نمایش همه‌ی گفتگوها</string>
+    <string name="tab_pin_start">سنجاق به‌عنوان تب شروع</string>
+    <string name="tab_unpin_start">برداشتن سنجاق تب شروع</string>
+    <string name="tab_delete">حذف تب</string>
+    <string name="tab_add">افزودن تب جدید</string>
+    <string name="tab_name_hint">نام تب</string>
+    <string name="tab_delete_confirm">تب «%s» حذف شود؟ گفتگوهای داخل آن پاک نمی‌شوند و فقط از این تب برداشته می‌شوند.</string>
+    <string name="tab_new_option">تب جدید…</string>
+    <string name="tab_marked_read">همه‌ی گفتگوهای این تب خوانده‌شده شدند</string>
+    <string name="tab_added_conversations">به تب اضافه شد</string>
+    <string name="add_to_tab">افزودن به تب</string>
+    <string name="remove_from_tab">برداشتن از این تب</string>
+    <string name="tab_empty_hint">این تب خالی است. گفتگویی را نگه دارید و «افزودن به تب» را بزنید.</string>
+</resources>

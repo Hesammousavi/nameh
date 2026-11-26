@@ -34,6 +34,16 @@
         android:title="@string/delete"
         app:showAsAction="always" />
     <item
+        android:id="@+id/cab_add_to_tab"
+        android:showAsAction="never"
+        android:title="@string/add_to_tab"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/cab_remove_from_tab"
+        android:showAsAction="never"
+        android:title="@string/remove_from_tab"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/cab_select_all"
         android:icon="@drawable/ic_select_all_vector"
         android:showAsAction="ifRoom"

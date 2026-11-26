@@ -12,57 +12,68 @@ import android.widget.TextView
 import com.google.android.material.tabs.TabLayout
 import java.text.NumberFormat
 import org.fossify.commons.extensions.adjustAlpha
-import org.fossify.commons.extensions.getContrastColor
 import org.fossify.messages.R
-import org.fossify.messages.classifier.SmsCategory
+import org.fossify.messages.classifier.TabDef
+import org.fossify.messages.classifier.TabsModel
+import org.fossify.messages.classifier.TabsState
 
 /**
- * The personal / services / promotions switcher above the conversation list. Every conversation lives in exactly
- * one tab (like Gmail's inbox tabs), and each tab carries its own unread count so a new promotion is never
- * invisible. Selected tab is a pill tinted with the theme colour; the count sits inside the tab.
+ * The tab switcher above the conversation list: Personal / Services / Promotions / All plus the tabs the user made
+ * (see [TabsModel]). Each tab carries its own unread count so a new promotion is never invisible. The selected tab is
+ * a pill tinted with the theme colour; the count sits inside the tab. A tab is identified by its id string.
  */
 class CategoryTabs(
     private val context: Context,
     private val tabs: TabLayout,
-    private val onSelectionChanged: (SmsCategory) -> Unit,
-    private val onReselected: (SmsCategory) -> Unit,
+    private val onSelectionChanged: (String) -> Unit,
+    private val onReselected: (String) -> Unit,
+    private val onLongPress: (String, View) -> Unit,
 ) {
     private var primaryColor = Color.BLACK
     private var textColor = Color.BLACK
-    private var filtered: Set<SmsCategory> = emptySet()
+    private var filtered: Set<String> = emptySet()
+    private var counts: Map<String, Int> = emptyMap()
 
-    fun setup(initial: SmsCategory) {
+    /** Builds the tabs from [state] and opens [initial] (or the first tab when it no longer exists). */
+    fun setup(state: TabsState, initial: String) {
+        tabs.clearOnTabSelectedListeners()
+        // up to four tabs share the width evenly; more than that scroll sideways
+        tabs.tabMode = if (state.tabs.size <= MAX_FIXED_TABS) TabLayout.MODE_FIXED else TabLayout.MODE_SCROLLABLE
+        tabs.tabGravity = TabLayout.GRAVITY_FILL
         tabs.removeAllTabs()
-        CATEGORIES.forEach { category ->
+        state.tabs.forEach { def ->
             val tab = tabs.newTab().setCustomView(R.layout.item_category_tab)
-            tab.tag = category
-            tab.customView?.findViewById<TextView>(R.id.category_tab_label)?.setText(labelOf(category))
+            tab.tag = def.id
+            tab.customView?.findViewById<TextView>(R.id.category_tab_label)?.text = titleOf(def)
             tabs.addTab(tab, false)
+            tab.view.setOnLongClickListener {
+                onLongPress(def.id, tab.view)
+                true
+            }
         }
         // select before the listener exists, so the initial selection does not trigger a reload
-        tabs.getTabAt(CATEGORIES.indexOf(initial).coerceAtLeast(0))?.let {
-            it.select()
-            styleLabel(it, selected = true)
-        }
+        tabs.getTabAt(state.tabs.indexOfFirst { it.id == initial }.coerceAtLeast(0))?.select()
         tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {
                 styleLabel(tab, selected = true)
-                (tab.tag as? SmsCategory)?.let(onSelectionChanged)
+                (tab.tag as? String)?.let(onSelectionChanged)
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab) = styleLabel(tab, selected = false)
             override fun onTabReselected(tab: TabLayout.Tab) {
-                (tab.tag as? SmsCategory)?.let(onReselected)
+                (tab.tag as? String)?.let(onReselected)
             }
         })
+        updateColors(primaryColor, textColor)
+        setCounts(counts)
     }
 
-    fun selected(): SmsCategory {
-        return (tabs.getTabAt(tabs.selectedTabPosition)?.tag as? SmsCategory) ?: DEFAULT
+    fun selected(): String {
+        return (tabs.getTabAt(tabs.selectedTabPosition)?.tag as? String) ?: TabsModel.PERSONAL
     }
 
-    fun select(category: SmsCategory) {
-        tabs.getTabAt(CATEGORIES.indexOf(category).coerceAtLeast(0))?.select()
+    fun select(id: String) {
+        allTabs().firstOrNull { it.tag == id }?.select()
     }
 
     var isVisible: Boolean
@@ -78,7 +89,7 @@ class CategoryTabs(
             val root = tab.customView ?: return@forEach
             root.findViewById<View>(R.id.category_tab_pill).background = pillBackground()
             root.findViewById<ImageView>(R.id.category_tab_filter).apply {
-                visibility = if ((tab.tag as? SmsCategory) in filtered) View.VISIBLE else View.GONE
+                visibility = if (tab.tag in filtered) View.VISIBLE else View.GONE
                 setColorFilter(primary)
             }
             root.findViewById<TextView>(R.id.category_tab_label).setTextColor(
@@ -97,15 +108,13 @@ class CategoryTabs(
 
     private fun allTabs(): List<TabLayout.Tab> = (0 until tabs.tabCount).mapNotNull { tabs.getTabAt(it) }
 
-    /** Unread conversations per category; zero hides the count. */
-    fun setCounts(unread: Map<SmsCategory, Int>) {
+    /** Unread messages per tab id; zero hides the count. */
+    fun setCounts(unread: Map<String, Int>) {
+        counts = unread
         val format = NumberFormat.getInstance()
         allTabs().forEach { tab ->
-            val category = tab.tag as? SmsCategory
-            val count = tab.customView?.findViewById<TextView>(R.id.category_tab_count)
-            if (category == null || count == null) return@forEach
-            val total = (unread[category] ?: 0) +
-                if (category == SmsCategory.PERSONAL) unread[SmsCategory.UNKNOWN] ?: 0 else 0
+            val count = tab.customView?.findViewById<TextView>(R.id.category_tab_count) ?: return@forEach
+            val total = unread[tab.tag as? String] ?: 0
             count.visibility = if (total > 0) View.VISIBLE else View.GONE
             count.text = if (total > MAX_COUNT) format.format(MAX_COUNT) + "+" else format.format(total)
         }
@@ -117,9 +126,9 @@ class CategoryTabs(
     }
 
     /** Marks the tabs that show only unread conversations with a small filter icon in the tab. */
-    fun setFilterActive(categories: Set<SmsCategory>) {
-        if (categories == filtered) return
-        filtered = categories
+    fun setFilterActive(ids: Set<String>) {
+        if (ids == filtered) return
+        filtered = ids
         updateColors(primaryColor, textColor)
     }
 
@@ -134,16 +143,22 @@ class CategoryTabs(
         }
     }
 
-    private fun labelOf(category: SmsCategory): Int = when (category) {
-        SmsCategory.SERVICE -> R.string.tab_service
-        SmsCategory.PROMO -> R.string.tab_promotions
-        else -> R.string.tab_personal
+    /** What the tab says: the name the user gave it, or the built-in name. */
+    private fun titleOf(def: TabDef): String {
+        def.title?.let { return it }
+        return context.getString(
+            when (def.id) {
+                TabsModel.SERVICE -> R.string.tab_service
+                TabsModel.PROMO -> R.string.tab_promotions
+                TabsModel.ALL -> R.string.tab_all
+                else -> R.string.tab_personal
+            }
+        )
     }
 
     companion object {
-        val CATEGORIES = listOf(SmsCategory.PERSONAL, SmsCategory.SERVICE, SmsCategory.PROMO)
-        val DEFAULT = SmsCategory.PERSONAL
         private const val MAX_COUNT = 99
+        private const val MAX_FIXED_TABS = 4
         private const val PILL_RADIUS_DP = 18
         private const val PILL_ALPHA = 0.14f
         private const val INACTIVE_TEXT_ALPHA = 0.65f

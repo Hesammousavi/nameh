@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_all">All</string>
+    <string name="tab_move_left">Move left</string>
+    <string name="tab_move_right">Move right</string>
+    <string name="tab_rename">Rename tab</string>
+    <string name="tab_mute">Mute tab</string>
+    <string name="tab_unmute">Unmute tab</string>
+    <string name="tab_mark_all_read">Mark all as read</string>
+    <string name="tab_show_unread">Show unread only</string>
+    <string name="tab_show_all_messages">Show all conversations</string>
+    <string name="tab_pin_start">Pin as start tab</string>
+    <string name="tab_unpin_start">Unpin start tab</string>
+    <string name="tab_delete">Delete tab</string>
+    <string name="tab_add">Add new tab</string>
+    <string name="tab_name_hint">Tab name</string>
+    <string name="tab_delete_confirm">Delete the tab \"%s\"? The conversations in it are not deleted, they are only taken out of this tab.</string>
+    <string name="tab_new_option">New tab…</string>
+    <string name="tab_marked_read">All conversations in this tab are marked as read</string>
+    <string name="tab_added_conversations">Added to the tab</string>
+    <string name="add_to_tab">Add to tab</string>
+    <string name="remove_from_tab">Remove from this tab</string>
+    <string name="tab_empty_hint">This tab is empty. Long press a conversation and choose Add to tab.</string>
+</resources>

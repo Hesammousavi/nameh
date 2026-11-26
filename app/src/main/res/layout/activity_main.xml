@@ -192,7 +192,7 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@id/otp_banner"
                     android:background="@android:color/transparent"
-                    android:layout_marginHorizontal="16dp"
+                    android:paddingHorizontal="16dp"
                     android:clipToPadding="false"
                     android:paddingVertical="8dp"
                     app:tabGravity="fill"
