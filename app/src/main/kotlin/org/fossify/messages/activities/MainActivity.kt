@@ -266,7 +266,7 @@ class MainActivity : SimpleActivity() {
     }
 
     private fun updateMenuColors() {
-        topBar.updateColors(getProperPrimaryColor(), getProperTextColor())
+        topBar.updateColors(getProperPrimaryColor(), getProperTextColor(), getProperBackgroundColor())
     }
 
     private fun loadMessages() {

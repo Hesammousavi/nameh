@@ -1,10 +1,17 @@
 package org.fossify.messages.helpers
 
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.Menu
+import android.view.MenuItem
 import android.view.View
+import android.view.ViewGroup
+import android.widget.ArrayAdapter
+import android.widget.ListPopupWindow
 import android.widget.PopupMenu
+import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import org.fossify.commons.extensions.applyColorFilter
@@ -28,6 +35,9 @@ class MainTopBar(
 ) {
     var isSearchOpen = false
         private set
+
+    private var textColor = Color.BLACK
+    private var backgroundColor = Color.WHITE
 
     fun setup() {
         ViewCompat.setOnApplyWindowInsetsListener(views.mainAppBar) { bar, insets ->
@@ -59,7 +69,10 @@ class MainTopBar(
         onSearchClosed()
     }
 
-    fun updateColors(primary: Int, text: Int) {
+    fun updateColors(primary: Int, text: Int, background: Int) {
+        textColor = text
+        backgroundColor = background
+        views.mainAppBar.setBackgroundColor(background)
         views.mainTitle.setTextColor(text)
         views.mainSearchInput.setTextColor(text)
         views.mainSearchInput.setHintTextColor(text and RGB_MASK or HINT_ALPHA)
@@ -76,16 +89,47 @@ class MainTopBar(
         activity.showKeyboard(views.mainSearchInput)
     }
 
+    /** Drawn by hand so the rows follow the app's own colors, light or dark, instead of the system popup style. */
     private fun showMenu() {
-        PopupMenu(activity, views.mainMoreButton).apply {
-            menuInflater.inflate(menuRes, menu)
-            prepareMenu(menu)
-            setOnMenuItemClickListener { onMenuItem(it.itemId) }
-            show()
+        val source = PopupMenu(activity, views.mainMoreButton)
+        source.menuInflater.inflate(menuRes, source.menu)
+        prepareMenu(source.menu)
+        val items = (0 until source.menu.size()).map { source.menu.getItem(it) }.filter { it.isVisible }
+        val density = activity.resources.displayMetrics.density
+        val popup = ListPopupWindow(activity)
+        popup.anchorView = views.mainMoreButton
+        popup.width = (MENU_WIDTH_DP * density).toInt()
+        popup.isModal = true
+        popup.setBackgroundDrawable(
+            GradientDrawable().apply {
+                setColor(backgroundColor)
+                cornerRadius = MENU_RADIUS_DP * density
+            }
+        )
+        popup.setAdapter(object : ArrayAdapter<MenuItem>(activity, 0, items) {
+            override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val row = (convertView as? TextView) ?: TextView(activity).apply {
+                    val pad = (ROW_PADDING_DP * density).toInt()
+                    setPadding(pad, pad, pad, pad)
+                    textSize = ROW_TEXT_SP
+                }
+                row.text = getItem(position)?.title
+                row.setTextColor(textColor)
+                return row
+            }
+        })
+        popup.setOnItemClickListener { _, _, position, _ ->
+            popup.dismiss()
+            onMenuItem(items[position].itemId)
         }
+        popup.show()
     }
 
     private companion object {
+        const val MENU_WIDTH_DP = 280
+        const val MENU_RADIUS_DP = 12f
+        const val ROW_PADDING_DP = 16
+        const val ROW_TEXT_SP = 16f
         const val RGB_MASK = 0x00FFFFFF
         const val HINT_ALPHA = 0x99000000.toInt()
         const val HIGHLIGHT_ALPHA = 0x55000000
