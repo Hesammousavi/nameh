@@ -67,6 +67,7 @@ import org.fossify.messages.helpers.CategoryTabs
 import org.fossify.messages.helpers.ConversationCategorizer
 import org.fossify.messages.helpers.ConversationSwipe
 import org.fossify.messages.helpers.LauncherBadge
+import org.fossify.messages.helpers.MainTopBar
 import org.fossify.messages.helpers.OPEN_PROMOTIONS_TAB
 import org.fossify.messages.helpers.OtpBanner
 import org.fossify.messages.helpers.SEARCHED_MESSAGE_ID
@@ -88,8 +89,8 @@ private const val MS_PER_SECOND = 1000L
 private const val SEARCH_DEBOUNCE_MS = 250L
 
 class MainActivity : SimpleActivity() {
-    override var isSearchBarEnabled = true
-    
+    override var isSearchBarEnabled = false
+
     private val MAKE_DEFAULT_APP_REQUEST = 1
 
     private var storedTextColor = 0
@@ -101,6 +102,8 @@ class MainActivity : SimpleActivity() {
     private var categorizedConversations: List<Conversation> = emptyList()
 
     private val binding by viewBinding(ActivityMainBinding::inflate)
+
+    private lateinit var topBar: MainTopBar
 
     private val otpBanner by lazy {
         OtpBanner(
@@ -205,8 +208,8 @@ class MainActivity : SimpleActivity() {
     }
 
     override fun onBackPressedCompat(): Boolean {
-        return if (binding.mainMenu.isSearchOpen) {
-            binding.mainMenu.closeSearch()
+        return if (topBar.isSearchOpen) {
+            topBar.closeSearch()
             true
         } else {
             appLockManager.lock()
@@ -215,41 +218,36 @@ class MainActivity : SimpleActivity() {
     }
 
     private fun setupOptionsMenu() {
-        binding.mainMenu.requireToolbar().inflateMenu(R.menu.menu_main)
-        binding.mainMenu.toggleHideOnScroll(true)
-        binding.mainMenu.setupMenu()
-
-        binding.mainMenu.onSearchClosedListener = {
-            fadeOutSearch()
-        }
-
-        binding.mainMenu.onSearchTextChangedListener = { text ->
-            if (text.isNotEmpty()) {
-                if (binding.searchHolder.alpha < 1f) {
-                    binding.searchHolder.fadeIn()
+        topBar = MainTopBar(
+            activity = this,
+            views = binding,
+            menuRes = R.menu.menu_main,
+            onSearchText = { text ->
+                if (text.isNotEmpty()) {
+                    if (binding.searchHolder.alpha < 1f) {
+                        binding.searchHolder.fadeIn()
+                    }
+                } else {
+                    fadeOutSearch()
                 }
-            } else {
-                fadeOutSearch()
-            }
-            searchTextChanged(text)
-        }
-
-        binding.mainMenu.requireToolbar().setOnMenuItemClickListener { menuItem ->
-            when (menuItem.itemId) {
-                R.id.show_archived -> launchArchivedConversations()
-                R.id.settings -> launchSettings()
-                R.id.about -> launchAbout()
-                else -> return@setOnMenuItemClickListener false
-            }
-            return@setOnMenuItemClickListener true
-        }
+                searchTextChanged(text)
+            },
+            onSearchClosed = { fadeOutSearch() },
+            onMenuItem = { id ->
+                when (id) {
+                    R.id.show_archived -> launchArchivedConversations()
+                    R.id.settings -> launchSettings()
+                    R.id.about -> launchAbout()
+                    else -> return@MainTopBar false
+                }
+                true
+            },
+            prepareMenu = { menu -> menu.findItem(R.id.show_archived)?.isVisible = config.isArchiveAvailable },
+        )
+        topBar.setup()
     }
 
-    private fun refreshMenuItems() {
-        binding.mainMenu.requireToolbar().menu.apply {
-            findItem(R.id.show_archived).isVisible = config.isArchiveAvailable
-        }
-    }
+    private fun refreshMenuItems() = Unit
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?) {
         super.onActivityResult(requestCode, resultCode, resultData)
@@ -268,7 +266,7 @@ class MainActivity : SimpleActivity() {
     }
 
     private fun updateMenuColors() {
-        binding.mainMenu.updateColors()
+        topBar.updateColors(getProperPrimaryColor(), getProperTextColor())
     }
 
     private fun loadMessages() {
@@ -618,7 +616,7 @@ class MainActivity : SimpleActivity() {
     }
 
     private fun searchTextChanged(text: String, forceUpdate: Boolean = false) {
-        if (!binding.mainMenu.isSearchOpen && !forceUpdate) {
+        if (!topBar.isSearchOpen && !forceUpdate) {
             return
         }
 

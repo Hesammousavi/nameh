@@ -215,4 +215,8 @@
     <string name="security">امنیت</string>
     <string name="use_english_language">استفاده از زبان انگلیسی</string>
     <string name="medium">متوسط</string>
+    <string name="nameh_search">جستجو</string>
+    <string name="nameh_more">گزینه‌های بیشتر</string>
+    <string name="nameh_back">بازگشت</string>
+    <string name="nameh_clear">پاک کردن</string>
 </resources>
