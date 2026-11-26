@@ -58,8 +58,9 @@ class TabsModelTest {
     }
 
     @Test
-    fun onlyCustomTabsCanBeDeletedAndTheirMembersGoWithThem() {
-        assertEquals(ids(TabsState()), ids(TabsEdit.delete(TabsState(), "1")))
+    fun anyTabButAllCanBeDeletedAndMembersGoWithIt() {
+        assertEquals(ids(TabsState()), ids(TabsEdit.delete(TabsState(), "0")))
+        assertEquals(listOf("0", "1", "3"), ids(TabsEdit.delete(TabsState(), "2")))
 
         val (state, id) = TabsEdit.add(TabsState(), "Family")
         val filled = TabsEdit.toggleStart(TabsEdit.addMembers(state, id, listOf(5L, 6L)), id)
@@ -67,6 +68,25 @@ class TabsModelTest {
         assertFalse(deleted.tabs.any { it.id == id })
         assertNull(deleted.members[id])
         assertEquals("1", deleted.startTabId)
+    }
+
+    @Test
+    fun aDeletedBuiltinTabCanBeBroughtBackOnce() {
+        val gone = TabsEdit.delete(TabsEdit.delete(TabsState(), "2"), "3")
+        assertEquals(listOf("2", "3"), gone.removedBuiltins())
+        val back = TabsEdit.restore(gone, "3")
+        assertEquals(listOf("0", "1", "3"), ids(back))
+        assertEquals(back, TabsEdit.restore(back, "3"))
+        assertEquals(back, TabsEdit.restore(back, "c1"))
+    }
+
+    @Test
+    fun deletingThePinnedTabFallsBackToPersonalOrAll() {
+        val pinned = TabsEdit.toggleStart(TabsState(), "3")
+        assertEquals("1", TabsEdit.delete(pinned, "3").startTabId)
+        val noPersonal = TabsEdit.delete(TabsState(), "1")
+        assertEquals("0", noPersonal.startTabId)
+        assertEquals("0", TabsEdit.toggleStart(TabsEdit.toggleStart(noPersonal, "3"), "3").startTabId)
     }
 
     @Test
@@ -132,10 +152,10 @@ class TabsModelTest {
     }
 
     @Test
-    fun aStoredStateMissingABuiltinTabGetsItBack() {
+    fun aStoredStateAlwaysKeepsAllButNotTabsTheUserRemoved() {
         val stored = TabsModel.encode(TabsState(tabs = listOf(TabDef("1"), TabDef("3")), startTabId = "zz"))
         val state = TabsModel.decode(stored)
-        assertTrue(ids(state).containsAll(listOf("1", "2", "3")))
+        assertEquals(listOf("0", "1", "3"), ids(state))
         assertEquals("1", state.startTabId)
     }
 }

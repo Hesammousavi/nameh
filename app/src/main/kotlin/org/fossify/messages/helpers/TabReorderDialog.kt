@@ -52,7 +52,7 @@ class TabReorderDialog(private val activity: SimpleActivity, private val onClose
 
     private fun askDelete(position: Int) {
         val tab = tabs.getOrNull(position) ?: return
-        val name = tab.title ?: return
+        val name = TabTitles.of(activity, tab)
         ConfirmationDialog(activity, activity.getString(R.string.tab_delete_confirm, name)) {
             TabsStore.update(config) { TabsEdit.delete(it, tab.id) }
             val index = tabs.indexOfFirst { it.id == tab.id }
@@ -98,7 +98,7 @@ class TabReorderDialog(private val activity: SimpleActivity, private val onClose
                 if (event.actionMasked == MotionEvent.ACTION_DOWN) touchHelper.startDrag(holder)
                 false
             }
-            val deletable = !TabsModel.isBuiltin(tab.id)
+            val deletable = TabsModel.canDelete(tab.id)
             holder.views.reorderClose.setColorFilter(color)
             holder.views.reorderClose.alpha = if (deletable) 1f else 0f
             holder.views.reorderClose.isEnabled = deletable

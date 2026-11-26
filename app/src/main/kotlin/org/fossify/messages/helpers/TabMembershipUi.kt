@@ -35,7 +35,7 @@ class TabMembershipUi(
     fun chooseTab(conversations: List<Conversation>) {
         val choices = TabsStore.get(activity.config).tabs
             .filter { it.id != TabsModel.ALL }
-            .map { Choice(TabTitles.of(activity, it), iconOf(it.id), it.id) } +
+            .map { Choice(TabTitles.of(activity, it), TabTitles.iconOf(it.id), it.id) } +
             Choice(activity.getString(R.string.tab_new_option), org.fossify.commons.R.drawable.ic_plus_vector, null)
         var dialog: AlertDialog? = null
         val list = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
@@ -52,14 +52,6 @@ class TabMembershipUi(
         activity.getAlertDialogBuilder()
             .setNegativeButton(org.fossify.commons.R.string.cancel, null)
             .apply { activity.setupDialogStuff(list, this, R.string.add_to_tab) { dialog = it } }
-    }
-
-    @DrawableRes
-    private fun iconOf(id: String): Int = when (id) {
-        TabsModel.PERSONAL -> R.drawable.ic_nameh_person
-        TabsModel.SERVICE -> R.drawable.ic_nameh_bell
-        TabsModel.PROMO -> R.drawable.ic_nameh_tag
-        else -> R.drawable.ic_nameh_folder
     }
 
     private fun row(choice: Choice, onClick: () -> Unit) = TextView(activity).apply {

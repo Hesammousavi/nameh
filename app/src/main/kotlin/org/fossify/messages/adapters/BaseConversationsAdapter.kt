@@ -2,6 +2,9 @@ package org.fossify.messages.adapters
 
 import android.annotation.SuppressLint
 import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.StateListDrawable
+import androidx.core.content.ContextCompat
 import android.os.Parcelable
 import android.util.TypedValue
 import android.view.View
@@ -22,6 +25,7 @@ import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.views.MyRecyclerView
 import org.fossify.messages.helpers.DefaultAvatar
 import org.fossify.messages.activities.SimpleActivity
+import org.fossify.messages.R
 import org.fossify.messages.databinding.ItemConversationBinding
 import org.fossify.messages.extensions.config
 import org.fossify.messages.extensions.getAllDrafts
@@ -156,7 +160,25 @@ abstract class BaseConversationsAdapter(
             )
             pinIndicator.applyColorFilter(textColor)
 
-            conversationFrame.isSelected = selectedKeys.contains(conversation.hashCode())
+            val selected = selectedKeys.contains(conversation.hashCode())
+            conversationFrame.isSelected = selected
+            // like Telegram: a selected conversation shows a tick where its picture is. The tick follows the row's own
+            // selected state, which the list sets after binding, so it never lags behind the highlight.
+            conversationCheck.background = StateListDrawable().apply {
+                val disc = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(properPrimaryColor)
+                }
+                addState(intArrayOf(android.R.attr.state_selected), disc)
+            }
+            conversationCheck.setImageDrawable(
+                StateListDrawable().apply {
+                    addState(
+                        intArrayOf(android.R.attr.state_selected),
+                        ContextCompat.getDrawable(activity, R.drawable.ic_nameh_check)
+                    )
+                }
+            )
 
             conversationAddress.apply {
                 PhoneText.setOn(this, conversation.title)

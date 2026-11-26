@@ -18,23 +18,33 @@ object TabsEdit {
         return state.copy(tabs = state.tabs.map { if (it.id == id) it.copy(title = clean) else it })
     }
 
-    /** Only the tabs the user made can be deleted; the conversations in them stay where they were. */
+    /**
+     * Takes a tab away (every tab but All); the conversations in it stay where they were. A built-in tab can be brought
+     * back with [restore].
+     */
     fun delete(state: TabsState, id: String): TabsState {
-        if (TabsModel.isBuiltin(id)) return state
+        if (!TabsModel.canDelete(id)) return state
+        val tabs = state.tabs.filterNot { it.id == id }
         return state.copy(
-            tabs = state.tabs.filterNot { it.id == id },
-            startTabId = if (state.startTabId == id) TabsModel.PERSONAL else state.startTabId,
+            tabs = tabs,
+            startTabId = if (state.startTabId == id) tabs.fallbackStart() else state.startTabId,
             members = state.members - id
         )
+    }
+
+    /** Brings back a built-in tab the user took away, at the end. */
+    fun restore(state: TabsState, id: String): TabsState {
+        if (id !in state.removedBuiltins()) return state
+        return state.copy(tabs = state.tabs + TabDef(id))
     }
 
     fun toggleMute(state: TabsState, id: String): TabsState {
         return state.copy(tabs = state.tabs.map { if (it.id == id) it.copy(muted = !it.muted) else it })
     }
 
-    /** Pins a tab as the one the app opens on, or lets go of it (back to Personal). */
+    /** Pins a tab as the one the app opens on, or lets go of it (back to Personal, or All without it). */
     fun toggleStart(state: TabsState, id: String): TabsState {
-        return state.copy(startTabId = if (state.startTabId == id) TabsModel.PERSONAL else id)
+        return state.copy(startTabId = if (state.startTabId == id) state.tabs.fallbackStart() else id)
     }
 
     fun addMembers(state: TabsState, id: String, threadIds: Collection<Long>): TabsState {

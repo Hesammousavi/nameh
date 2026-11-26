@@ -17,10 +17,12 @@ import org.fossify.commons.extensions.setupDialogStuff
 import org.fossify.commons.extensions.showKeyboard
 import org.fossify.messages.R
 import org.fossify.messages.activities.SimpleActivity
+import org.fossify.messages.classifier.TabDef
 import org.fossify.messages.classifier.TabsEdit
 import org.fossify.messages.classifier.TabsModel
 import org.fossify.messages.classifier.TabsState
 import org.fossify.messages.classifier.find
+import org.fossify.messages.classifier.removedBuiltins
 import org.fossify.messages.databinding.DialogTabNameBinding
 import org.fossify.messages.extensions.config
 
@@ -33,7 +35,7 @@ class TabMenuActions(
 
 /**
  * The menu behind a long press on a tab: move it, rename it, mute it, mark it read, show only unread, make it the tab
- * the app opens on, delete it (only tabs the user made), and add a new tab.
+ * the app opens on, delete it (any tab but All), and add a tab (a deleted built-in one, or a new one).
  */
 class TabMenu(private val activity: SimpleActivity, private val actions: TabMenuActions) {
 
@@ -68,16 +70,31 @@ class TabMenu(private val activity: SimpleActivity, private val actions: TabMenu
                     if (isStart) R.drawable.ic_unpin_vector else R.drawable.ic_pin_vector
                 ) { change(selected = null) { TabsEdit.toggleStart(it, tabId) } }
             )
-            if (!TabsModel.isBuiltin(tabId)) {
+            if (TabsModel.canDelete(tabId)) {
                 add(entry(R.string.tab_delete, org.fossify.commons.R.drawable.ic_delete_vector) { askDelete(tabId) })
             }
-            add(entry(R.string.tab_add, org.fossify.commons.R.drawable.ic_plus_vector) { askNewTab() })
+            add(entry(R.string.tab_add, org.fossify.commons.R.drawable.ic_plus_vector) { addTab(anchor) })
         }
         popup(anchor, entries)
     }
 
+    /** Offers the built-in tabs taken away, next to a brand new tab; with none taken away, just asks a name. */
+    private fun addTab(anchor: View) {
+        val state = TabsStore.get(activity.config)
+        val removed = state.removedBuiltins()
+        if (removed.isEmpty()) {
+            askNewTab()
+            return
+        }
+        val entries = removed.map { id ->
+            val title = TabTitles.of(activity, TabDef(id))
+            Entry(title, TabTitles.iconOf(id)) { change(selected = id) { TabsEdit.restore(it, id) } }
+        } + entry(R.string.tab_new_option, org.fossify.commons.R.drawable.ic_plus_vector) { askNewTab() }
+        popup(anchor, entries)
+    }
+
     private fun entry(@StringRes label: Int, @DrawableRes icon: Int, run: () -> Unit) =
-        Entry(string(label), icon, run)
+        Entry(activity.getString(label), icon, run)
 
     private fun reorder() {
         TabReorderDialog(activity) { actions.onChanged(null) }.show()
@@ -97,9 +114,9 @@ class TabMenu(private val activity: SimpleActivity, private val actions: TabMenu
 
     private fun askDelete(tabId: String) {
         val state = TabsStore.get(activity.config)
-        val name = state.find(tabId)?.title ?: return
+        val name = TabTitles.of(activity, state.find(tabId) ?: return)
         ConfirmationDialog(activity, activity.getString(R.string.tab_delete_confirm, name)) {
-            change(selected = TabsModel.PERSONAL) { TabsEdit.delete(it, tabId) }
+            change(selected = null) { TabsEdit.delete(it, tabId) }
         }
     }
 
@@ -135,8 +152,6 @@ class TabMenu(private val activity: SimpleActivity, private val actions: TabMenu
                 }
             }
     }
-
-    private fun string(@StringRes id: Int) = activity.getString(id)
 
     /** A small list drawn by hand so its colors follow the app's theme, light or dark. */
     private fun popup(anchor: View, entries: List<Entry>) {

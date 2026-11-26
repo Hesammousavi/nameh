@@ -55,6 +55,7 @@ class CategoryTabs(
         tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {
                 styleLabel(tab, selected = true)
+                TabScroll.keepInView(tabs, tab)
                 (tab.tag as? String)?.let(onSelectionChanged)
             }
 
@@ -73,6 +74,15 @@ class CategoryTabs(
 
     fun select(id: String) {
         allTabs().firstOrNull { it.tag == id }?.select()
+    }
+
+    val selectedIndex: Int get() = tabs.selectedTabPosition
+
+    /** Opens the tab [step] places further along (negative: back); false when there is none. */
+    fun selectNeighbour(step: Int): Boolean {
+        val target = tabs.getTabAt(tabs.selectedTabPosition + step) ?: return false
+        target.select()
+        return true
     }
 
     var isVisible: Boolean

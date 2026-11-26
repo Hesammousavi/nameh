@@ -222,8 +222,6 @@
     <string name="details_block">Block</string>
     <string name="details_is_promotion">Treat this sender as promotional</string>
     <string name="filter_unread_only">Only unread</string>
-    <string name="marked_read">Marked as read</string>
-    <string name="marked_unread">Marked as unread</string>
     <string name="send_message">Send</string>
     <string name="channel_unread_count">Unread count</string>
     <string name="unread_messages_count">%1$s unread messages</string>

@@ -67,12 +67,14 @@ object TabsModel {
         }
     }
 
-    /** Makes a stored state safe to use: the built-in tabs are always there and the start tab exists. */
+    /** Every tab except All can be taken away; All stays so that every conversation can always be reached. */
+    fun canDelete(id: String) = id != ALL
+
+    /** Makes a stored state safe to use: the All tab is always there and the start tab exists. */
     fun normalized(state: TabsState): TabsState {
-        val present = state.tabs.map { it.id }.toSet()
-        val missing = listOf(PERSONAL, SERVICE, PROMO).filter { it !in present }.map { TabDef(it) }
-        val tabs = state.tabs.distinctBy { it.id } + missing
-        val start = if (tabs.any { it.id == state.startTabId }) state.startTabId else PERSONAL
+        val unique = state.tabs.distinctBy { it.id }
+        val tabs = if (unique.any { it.id == ALL }) unique else listOf(TabDef(ALL)) + unique
+        val start = if (tabs.any { it.id == state.startTabId }) state.startTabId else tabs.fallbackStart()
         return state.copy(tabs = tabs, startTabId = start)
     }
 
@@ -85,6 +87,16 @@ object TabsModel {
             .getOrDefault(TabsState())
     }
 }
+
+/** The built-in tabs the user took away and can bring back. */
+fun TabsState.removedBuiltins(): List<String> {
+    val present = tabs.map { it.id }.toSet()
+    return listOf(TabsModel.PERSONAL, TabsModel.SERVICE, TabsModel.PROMO).filter { it !in present }
+}
+
+/** The tab to open when the pinned one is gone: Personal if it is still there, else All. */
+fun List<TabDef>.fallbackStart(): String =
+    if (any { it.id == TabsModel.PERSONAL }) TabsModel.PERSONAL else TabsModel.ALL
 
 fun TabsState.find(id: String): TabDef? = tabs.firstOrNull { it.id == id }
 

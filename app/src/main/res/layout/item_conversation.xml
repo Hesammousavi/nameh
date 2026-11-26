@@ -22,6 +22,18 @@
         app:layout_constraintTop_toTopOf="@id/conversation_address"
         tools:src="@mipmap/ic_launcher" />
 
+    <ImageView
+        android:id="@+id/conversation_check"
+        android:layout_width="@dimen/nameh_avatar_size"
+        android:layout_height="@dimen/nameh_avatar_size"
+        android:importantForAccessibility="no"
+        android:padding="12dp"
+        android:duplicateParentState="true"
+        app:layout_constraintBottom_toBottomOf="@id/conversation_image"
+        app:layout_constraintStart_toStartOf="@id/conversation_image"
+        app:layout_constraintEnd_toEndOf="@id/conversation_image"
+        app:layout_constraintTop_toTopOf="@id/conversation_image" />
+
     <org.fossify.commons.views.MyTextView
         android:id="@+id/conversation_address"
         android:layout_width="0dp"

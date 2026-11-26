@@ -27,7 +27,10 @@ class MainTabs(
     layout: TabLayout,
     private val categorized: () -> List<Conversation>,
     private val render: () -> Unit,
+    private val onSlide: (towardsEnd: Boolean) -> Unit,
 ) {
+    private var shownIndex = -1
+
     private val config get() = activity.config
     private val selectedId get() = view.selected()
 
@@ -40,7 +43,7 @@ class MainTabs(
         )
     )
 
-    val view = CategoryTabs(
+    val view: CategoryTabs = CategoryTabs(
         context = activity,
         tabs = layout,
         onSelectionChanged = { id ->
@@ -48,6 +51,9 @@ class MainTabs(
             // "only unread" belongs to the tab it was turned on in; it never follows the user to another tab
             config.unreadOnlyTabs = emptySet()
             render()
+            val index = view.selectedIndex
+            if (shownIndex >= 0 && index != shownIndex) onSlide(index > shownIndex)
+            shownIndex = index
         },
         // tapping the open tab again shows only its unread conversations; tapping once more shows all
         onReselected = { id -> toggleUnreadOnly(id) },
@@ -73,6 +79,7 @@ class MainTabs(
         val initial = if (state.tabs.any { it.id == wanted }) wanted else state.startTabId
         config.selectedTab = initial
         view.setup(state, initial)
+        shownIndex = view.selectedIndex
     }
 
     /** The conversations the open tab shows (all of them when sorting into tabs is switched off). */
@@ -123,6 +130,7 @@ class MainTabs(
             ?: state.startTabId
         config.selectedTab = target
         view.setup(state, target)
+        shownIndex = view.selectedIndex
         render()
         refreshCounts()
     }

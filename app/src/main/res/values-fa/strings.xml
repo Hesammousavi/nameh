@@ -156,8 +156,6 @@
     <string name="details_block">مسدود کردن</string>
     <string name="details_is_promotion">این فرستنده تبلیغاتی است</string>
     <string name="filter_unread_only">فقط نخوانده‌ها</string>
-    <string name="marked_read">به‌عنوان خوانده‌شده علامت خورد</string>
-    <string name="marked_unread">به‌عنوان نخوانده علامت خورد</string>
     <!-- Clear Persian wording for the selection menu (the library's translations are literal and confusing). -->
     <string name="copy_number_to_clipboard">کپی شماره</string>
     <string name="add_number_to_contact">افزودن شماره به مخاطبین</string>

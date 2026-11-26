@@ -61,7 +61,8 @@ import org.fossify.messages.extensions.messagesDB
 import org.fossify.messages.classifier.TabsModel
 import org.fossify.messages.helpers.MainTabs
 import org.fossify.messages.helpers.ConversationCategorizer
-import org.fossify.messages.helpers.ConversationSwipe
+import org.fossify.messages.helpers.TabSwipe
+import org.fossify.messages.helpers.TabTransition
 import org.fossify.messages.helpers.LauncherBadge
 import org.fossify.messages.helpers.MainTopBar
 import org.fossify.messages.helpers.OPEN_PROMOTIONS_TAB
@@ -116,8 +117,15 @@ class MainActivity : SimpleActivity() {
             activity = this,
             layout = binding.categoryTabs,
             categorized = { categorizedConversations },
-            render = { renderConversations() }
+            render = { renderConversations() },
+            onSlide = { towardsEnd -> TabTransition.slideIn(binding.conversationsList, towardsEnd) }
         )
+    }
+
+    private val tabSwipe by lazy {
+        TabSwipe(this, mainTabs.view) {
+            (binding.conversationsList.adapter as? ConversationsAdapter)?.isSelecting() == true
+        }
     }
 
     @SuppressLint("InlinedApi")
@@ -130,6 +138,7 @@ class MainActivity : SimpleActivity() {
         // a fresh start opens the pinned tab (Personal by default); later the open tab is kept
         val freshStart = savedInstanceState == null && !intent.getBooleanExtra(OPEN_PROMOTIONS_TAB, false)
         mainTabs.setup(freshStart)
+        tabSwipe.attachToEmptyArea(binding.mainHolder)
         selectPromotionsTabIfRequested(intent)
 
         setupEdgeToEdge(padBottomImeAndSystem = listOf(binding.conversationsList))
@@ -431,7 +440,7 @@ class MainActivity : SimpleActivity() {
 
             currAdapter.tabHooks = mainTabs.hooks
             binding.conversationsList.adapter = currAdapter
-            ConversationSwipe.attach(this, binding.conversationsList, currAdapter)
+            tabSwipe.attach(binding.conversationsList)
             if (areSystemAnimationsEnabled) {
                 binding.conversationsList.scheduleLayoutAnimation()
             }
