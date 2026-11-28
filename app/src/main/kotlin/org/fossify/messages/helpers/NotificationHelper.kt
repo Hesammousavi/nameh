@@ -34,7 +34,7 @@ import org.fossify.messages.receivers.DirectReplyReceiver
 import org.fossify.messages.receivers.MarkAsReadReceiver
 
 private const val PROMOTIONS_CHANNEL_ID = "nameh_promotions"
-private const val PROMOTIONS_NOTIFICATION_ID = 7001
+internal const val PROMOTIONS_NOTIFICATION_ID = 7001
 private const val PROMOTIONS_INBOX_LINES = 5
 
 class NotificationHelper(private val context: Context) {

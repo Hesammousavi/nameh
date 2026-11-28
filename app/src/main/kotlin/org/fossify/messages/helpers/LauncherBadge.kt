@@ -13,6 +13,7 @@ import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.messages.R
 import org.fossify.messages.activities.MainActivity
+import org.fossify.messages.classifier.SmsCategory
 import org.fossify.messages.extensions.config
 import java.text.NumberFormat
 
@@ -32,6 +33,11 @@ object LauncherBadge {
         ensureBackgroundThread {
             val counts = ConversationCategorizer.unreadMessagesByCategory(appContext)
             update(appContext, counts.values.sum())
+            // The promotions notification is only replaced when a new promotion arrives. Once they are read it would
+            // stay in the shade, and launchers count it, so the icon kept saying "1" with nothing unread.
+            if ((counts[SmsCategory.PROMO] ?: 0) == 0) {
+                appContext.getSystemService(NotificationManager::class.java)?.cancel(PROMOTIONS_NOTIFICATION_ID)
+            }
         }
     }
 
