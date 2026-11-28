@@ -27,8 +27,13 @@ open class SimpleActivity : BaseSimpleActivity() {
         }
     }
 
+    /**
+     * The caller is the first stack frame outside this class. Counting a fixed number of frames broke in the
+     * shrunk release build, where R8 inlines the helper methods and moves the frames.
+     */
     private fun isCalledFromBaseOnCreate(): Boolean {
-        val caller = Throwable("caller probe").stackTrace.getOrNull(CALLER_FRAME) ?: return false
+        val own = SimpleActivity::class.java.name
+        val caller = Throwable("caller probe").stackTrace.firstOrNull { it.className != own } ?: return false
         return caller.className == BaseSimpleActivity::class.java.name && caller.methodName == "onCreate"
     }
 
@@ -60,8 +65,5 @@ open class SimpleActivity : BaseSimpleActivity() {
 
     private companion object {
         const val UPSTREAM_PACKAGE = "org.fossify.messages"
-
-        /** Frame 0 is isCalledFromBaseOnCreate, 1 is getPackageName, 2 is whoever called getPackageName. */
-        const val CALLER_FRAME = 2
     }
 }
