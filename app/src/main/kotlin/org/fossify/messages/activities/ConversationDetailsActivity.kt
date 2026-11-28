@@ -39,6 +39,7 @@ import org.fossify.messages.extensions.messagesDB
 import org.fossify.messages.extensions.renameConversation
 import org.fossify.messages.extensions.startContactDetailsIntent
 import org.fossify.messages.helpers.ConversationActions
+import org.fossify.messages.helpers.AdvertiserSenders
 import org.fossify.messages.helpers.ConversationCategorizer
 import org.fossify.messages.helpers.PhoneText
 import org.fossify.messages.helpers.THREAD_ID
@@ -185,7 +186,11 @@ class ConversationDetailsActivity : SimpleActivity() {
 
         setupCustomNotifications()
         binding.rowPromotion.root.beVisibleIf(!isGroup && config.categoriesEnabled)
-        val category = ConversationCategorizer.categoryOf(current, config.getSenderOverride(current.phoneNumber))
+        val category = ConversationCategorizer.categoryOf(
+            current,
+            config.getSenderOverride(current.phoneNumber),
+            AdvertiserSenders.isKnown(this, current.phoneNumber)
+        )
         binding.rowPromotion.rowSwitch.isChecked = category == SmsCategory.PROMO
         binding.rowPromotion.root.setOnClickListener { togglePromotion(current) }
         binding.rowRename.root.setOnClickListener { rename() }

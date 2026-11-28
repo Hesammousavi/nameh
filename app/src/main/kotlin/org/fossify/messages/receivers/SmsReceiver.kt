@@ -26,6 +26,7 @@ import org.fossify.messages.extensions.messagesDB
 import org.fossify.messages.extensions.shouldUnarchive
 import org.fossify.messages.extensions.showReceivedMessageNotification
 import org.fossify.messages.extensions.updateConversationArchivedStatus
+import org.fossify.messages.helpers.AdvertiserSenders
 import org.fossify.messages.helpers.LauncherBadge
 import org.fossify.messages.helpers.ReceiverUtils.isMessageFilteredOut
 import org.fossify.messages.helpers.SenderDirectory
@@ -153,8 +154,10 @@ class SmsReceiver : BroadcastReceiver() {
         LauncherBadge.refresh(context)
 
         // Classified before notifying so promotions can be quiet and one-time codes get a "Copy code" action.
+        AdvertiserSenders.learn(context, address, body)
         val classification = if (context.config.categoriesEnabled) {
             SmsClassifier.classify(
+                knownAdvertiser = AdvertiserSenders.isKnown(context, address),
                 address = address,
                 body = body,
                 isKnownContact = senderName != address && senderName.any { it.isLetter() } &&

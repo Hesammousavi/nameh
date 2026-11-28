@@ -25,20 +25,26 @@ object ConversationCategorizer {
     fun categorize(context: Context, conversations: List<Conversation>): List<Conversation> {
         if (!context.config.categoriesEnabled) return conversations
         val config = context.config
+        val advertisers = AdvertiserSenders.knownKeys(context)
         return conversations.map { conversation ->
             conversation.copy().also {
-                it.category = categoryOf(conversation, config.getSenderOverride(conversation.phoneNumber))
+                it.category = categoryOf(
+                    conversation,
+                    config.getSenderOverride(conversation.phoneNumber),
+                    AdvertiserSenders.isKnown(advertisers, conversation.phoneNumber)
+                )
             }
         }
     }
 
-    fun categoryOf(conversation: Conversation, override: SmsCategory?): SmsCategory {
+    fun categoryOf(conversation: Conversation, override: SmsCategory?, knownAdvertiser: Boolean = false): SmsCategory {
         if (conversation.isGroupConversation) return SmsCategory.PERSONAL
         return SmsClassifier.classify(
             address = conversation.phoneNumber,
             body = conversation.snippet,
             isKnownContact = isKnownContact(conversation),
-            senderOverride = override
+            senderOverride = override,
+            knownAdvertiser = knownAdvertiser
         ).category
     }
 

@@ -38,6 +38,11 @@ object ClassifierRules {
         "کمپین", "ثبت نام کنید", "ثبت نام کن", "عضو شوید", "شرکت کن", "بخرید", "بخر", "فعال کن", "سفارش دهید",
         "هدیه بگیر", "نیم بها", "اینستاگرام", "instagram", "نصب اپ", "کد تخفیف", "اعتبار هدیه", "پکیج",
         "off", "sale",
+        // subtle advertising: no discount word, only the pitch
+        "فرصت استثنایی", "موجودی محدود", "تعداد محدود", "فقط تا", "تا پایان امروز", "تا آخر هفته", "ویژه شما",
+        "خرید اول", "اولین خرید", "سبد خرید", "کوپن", "کش بک", "کشبک", "cashback", "بلک فرایدی", "black friday",
+        "باشگاه مشتریان", "مشتریان ویژه", "خرید اقساطی", "وبینار", "کارگاه آموزشی", "دوره آموزشی",
+        "همایش", "نمایشگاه", "شعبه جدید", "بازدید کنید", "مشاوره رایگان", "برنده شوید", "شانس", "قرعه",
     )
     const val MARKETING_WEIGHT = 2
 
@@ -47,8 +52,19 @@ object ClassifierRules {
      */
     val WEAK_WORDS: List<String> = listOf(
         "عضویت", "اپلیکیشن", "اپ", "لینک", "جدید", "سایت", "مشاهده", "کلیک", "دانلود", "ویژه", "درصد",
+        "مشتری", "گرامی", "همراه", "امتیاز", "پیشنهاد", "محصول", "کالا", "فروشگاه", "مشاوره", "اطلاعات بیشتر",
+        "ثبت نام", "نصب",
     )
     const val WEAK_CAP = 3
+
+    /**
+     * Four weak words and a link, from an automated sender, read as an advertisement even with no strong word:
+     * «اپلیکیشن جدید ما را نصب کنید، پیشنهاد ویژه در سایت». Bills and due dates are excluded by the caller.
+     */
+    const val WEAK_ONLY_HITS = 4
+
+    /** Messages from a sender that has sent this many opt-out lines are treated as advertising from then on. */
+    const val ADVERTISER_OPT_OUTS = 2
 
     val LINK = Regex("https?://|\\bwww\\.|\\b[a-z0-9-]+\\.(ir|com|app|me|link|net|org)\\b")
     val SHORT_LINK = Regex("\\b(bit\\.ly|tinyurl\\.com|t\\.co|goo\\.gl)\\b|\\b[a-z0-9-]+\\.ir/[a-z0-9]{3,10}\\b")

@@ -18,13 +18,14 @@ object SmsClassifier {
         body: String,
         isKnownContact: Boolean = false,
         senderOverride: SmsCategory? = null,
+        knownAdvertiser: Boolean = false,
     ): ClassificationResult {
         val text = TextNormalizer.normalize(body)
         return decideBySender(senderOverride, isKnownContact)
             ?: decideByExplicitCode(text)
             ?: decideByOptOut(text)
             ?: decideByLooseCode(text)
-            ?: decideByContent(address, text)
+            ?: decideByContent(address, text, knownAdvertiser)
     }
 
     /** The first plausible 4-8 digit code in a one-time-code message, or null. */
@@ -56,8 +57,7 @@ object SmsClassifier {
     private fun decideByOptOut(text: String): ClassificationResult? {
         if (Rules.OPT_OUT.none { it.containsMatchIn(text) }) return null
         val promo = PromoScorer.score(text)
-        val isBillNotice = promo.strongHits == 0 && Rules.SERVICE_NOTICE_WORDS.any { text.contains(it) }
-        if (isBillNotice) {
+        if (PromoScorer.isBillNotice(text, promo)) {
             return ClassificationResult(SmsCategory.SERVICE, score = promo.score, reasons = listOf("bill_notice"))
         }
         return ClassificationResult(
@@ -70,7 +70,7 @@ object SmsClassifier {
         return if (Rules.OTP_LOOSE.containsMatchIn(text)) otp(reason = "otp_loose") else null
     }
 
-    private fun decideByContent(address: String, text: String): ClassificationResult {
+    private fun decideByContent(address: String, text: String, knownAdvertiser: Boolean): ClassificationResult {
         val promo = PromoScorer.score(text)
         val hasAmount = Rules.AMOUNT.containsMatchIn(text)
         val isDebitOrCredit = hasAmount && DEBIT_OR_CREDIT.any { text.contains(it) }
@@ -84,6 +84,12 @@ object SmsClassifier {
                 ClassificationResult(SmsCategory.PROMO, score = promo.score, reasons = promo.reasons)
 
             isTransaction -> transaction(promo)
+            !PromoScorer.isBillNotice(text, promo) && promo.looksLikeAdvertising(address, knownAdvertiser) ->
+                ClassificationResult(
+                    SmsCategory.PROMO, score = promo.score,
+                    reasons = listOf(if (knownAdvertiser) "advertiser" else "weak_words") + promo.reasons
+                )
+
             else -> ClassificationResult(
                 SenderShape.defaultCategory(address), score = promo.score, reasons = listOf("sender") + promo.reasons
             )

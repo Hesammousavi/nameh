@@ -7,15 +7,34 @@ import org.fossify.messages.classifier.ClassifierRules as Rules
  *
  * @param strongHits marketing words (and heavy emoji use) found; weak words never count here
  */
-data class PromoScore(val score: Int, val strongHits: Int, val reasons: List<String>) {
+data class PromoScore(
+    val score: Int,
+    val strongHits: Int,
+    val reasons: List<String>,
+    val weakHits: Int = 0,
+    val hasLink: Boolean = false,
+) {
     /** Two strong hits, or one strong hit with enough supporting signals. */
     val isPromotion: Boolean
         get() = strongHits >= Rules.STRONG_HITS_ALONE || (strongHits >= 1 && score >= Rules.PROMO_THRESHOLD)
+
+    /**
+     * No strong marketing word, but still advertising: the sender has sent opt-out lines before, or an automated
+     * sender packs a link and several weak words into one message.
+     */
+    fun looksLikeAdvertising(address: String, knownAdvertiser: Boolean): Boolean {
+        if (knownAdvertiser) return true
+        return !SenderShape.isMobileNumber(address) && hasLink && weakHits >= Rules.WEAK_ONLY_HITS
+    }
 }
 
 /** Adds up the marketing signals of [ClassifierRules] for one message. */
 object PromoScorer {
     private const val ASCII_LIMIT = 128
+
+    /** A bill or due date with no marketing word in it, even when it arrives through an advertising line. */
+    fun isBillNotice(text: String, promo: PromoScore) =
+        promo.strongHits == 0 && Rules.SERVICE_NOTICE_WORDS.any { text.contains(it) }
 
     fun score(text: String): PromoScore {
         var score = 0
@@ -27,9 +46,11 @@ object PromoScorer {
         strongHits += marketing.size
         reasons += marketing.map { "word:$it" }
 
-        score += Rules.WEAK_WORDS.count { containsWholeWord(text, it) }.coerceAtMost(Rules.WEAK_CAP)
+        val weakHits = Rules.WEAK_WORDS.count { containsWholeWord(text, it) }
+        score += weakHits.coerceAtMost(Rules.WEAK_CAP)
 
-        if (Rules.LINK.containsMatchIn(text)) {
+        val hasLink = Rules.LINK.containsMatchIn(text)
+        if (hasLink) {
             score += Rules.LINK_WEIGHT
             reasons += "link"
         }
@@ -51,7 +72,7 @@ object PromoScorer {
                 reasons += "emoji"
             }
         }
-        return PromoScore(score, strongHits, reasons)
+        return PromoScore(score, strongHits, reasons, weakHits, hasLink)
     }
 
     /** ASCII words need word boundaries (so "off" does not match "office"); Persian words are substring matches. */

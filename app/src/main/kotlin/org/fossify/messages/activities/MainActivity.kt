@@ -63,6 +63,7 @@ import org.fossify.messages.helpers.MainTabs
 import org.fossify.messages.helpers.ConversationCategorizer
 import org.fossify.messages.helpers.TabSwipe
 import org.fossify.messages.helpers.TabTransition
+import org.fossify.messages.helpers.AdvertiserSenders
 import org.fossify.messages.helpers.LauncherBadge
 import org.fossify.messages.helpers.MainTopBar
 import org.fossify.messages.helpers.OPEN_PROMOTIONS_TAB
@@ -162,6 +163,12 @@ class MainActivity : SimpleActivity() {
         refreshMenuItems()
         updateCategoryTabs()
         LauncherBadge.refresh(this)
+        ensureBackgroundThread {
+            if (!config.advertiserBackfillDone) {
+                AdvertiserSenders.backfill(this)
+                runOnUiThread { updateCategoryTabs() }
+            }
+        }
         // promotions that arrive from now on are "new"; the quiet notification only counts those
         config.promotionsSeenUntil = (System.currentTimeMillis() / MS_PER_SECOND).toInt()
 

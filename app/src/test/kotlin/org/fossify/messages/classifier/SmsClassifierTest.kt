@@ -223,6 +223,54 @@ class SmsClassifierTest {
         assertEquals(SmsCategory.PERSONAL, r.category)
     }
 
+    // ---- subtle advertising
+
+    @Test
+    fun pitchWithoutDiscountWordIsPromotion() {
+        val r = classify("فرصت استثنایی! موجودی محدود است، همین امروز به فروشگاه ما سر بزنید.")
+        assertEquals(SmsCategory.PROMO, r.category)
+    }
+
+    @Test
+    fun weakWordsWithLinkFromAutomatedSenderArePromotion() {
+        val r = classify("مشتری گرامی، اپلیکیشن جدید ما را نصب کنید و محصول پیشنهادی را ببینید https://a.example.ir")
+        assertEquals(SmsCategory.PROMO, r.category)
+        assertTrue(r.reasons.contains("weak_words"))
+    }
+
+    @Test
+    fun weakWordsWithLinkFromAPersonStayPersonal() {
+        val r = classify(
+            "مشتری گرامی، اپلیکیشن جدید ما را نصب کنید و محصول پیشنهادی را ببینید: https://shop.example.ir",
+            address = "09121234567"
+        )
+        assertEquals(SmsCategory.PERSONAL, r.category)
+    }
+
+    @Test
+    fun billWithLinkIsNotAPromotion() {
+        val r = classify("مشتری گرامی، صورتحساب جدید صادر شد. مشاهده در سایت و اپلیکیشن https://b.example.ir")
+        assertEquals(SmsCategory.SERVICE, r.category)
+    }
+
+    @Test
+    fun knownAdvertiserMessageWithoutOptOutIsPromotion() {
+        val plain = classify("سلام، مجموعه ما همچنان در کنار شماست.")
+        assertEquals(SmsCategory.SERVICE, plain.category)
+        val r = SmsClassifier.classify("30001234", "سلام، مجموعه ما همچنان در کنار شماست.", knownAdvertiser = true)
+        assertEquals(SmsCategory.PROMO, r.category)
+    }
+
+    @Test
+    fun knownAdvertiserNeverHidesCodesOrTransactions() {
+        val otp = SmsClassifier.classify("30001234", "کد تایید شما: 482913", knownAdvertiser = true)
+        assertEquals(SmsSubtype.OTP, otp.subtype)
+        val debit = SmsClassifier.classify("30001234", "برداشت 1,200,000 ریال از حساب 1234", knownAdvertiser = true)
+        assertEquals(SmsSubtype.TRANSACTION, debit.subtype)
+        val bill = SmsClassifier.classify("30001234", "سررسید قبض شما فردا است", knownAdvertiser = true)
+        assertEquals(SmsCategory.SERVICE, bill.category)
+    }
+
     // ---- normalizer
 
     @Test

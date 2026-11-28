@@ -158,6 +158,15 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getStringSet("nameh_sender_overrides", emptySet())!!
         set(value) = prefs.edit().putStringSet("nameh_sender_overrides", value).apply()
 
+    /** "senderKey|count": opt-out lines seen per sender, see [AdvertiserSenders]. */
+    var advertiserOptOutEntries: Set<String>
+        get() = prefs.getStringSet("nameh_advertiser_opt_outs", emptySet())!!
+        set(value) = prefs.edit().putStringSet("nameh_advertiser_opt_outs", value).apply()
+
+    var advertiserBackfillDone: Boolean
+        get() = prefs.getBoolean("nameh_advertiser_backfill_done", false)
+        set(value) = prefs.edit().putBoolean("nameh_advertiser_backfill_done", value).apply()
+
     var exportSms: Boolean
         get() = prefs.getBoolean(EXPORT_SMS, true)
         set(exportSms) = prefs.edit().putBoolean(EXPORT_SMS, exportSms).apply()
