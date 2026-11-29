@@ -254,7 +254,7 @@
                     android:id="@+id/conversations_progress_bar"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@id/promo_notice"
+                    android:layout_below="@id/preload_banner"
                     android:indeterminate="true"
                     android:visibility="gone"
                     app:hideAnimationBehavior="outward"
@@ -266,7 +266,7 @@
                     android:id="@+id/no_conversations_placeholder"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@id/promo_notice"
+                    android:layout_below="@id/preload_banner"
                     android:layout_centerHorizontal="true"
                     android:layout_marginTop="@dimen/bigger_margin"
                     android:alpha="0.8"
@@ -295,7 +295,7 @@
                     android:id="@+id/conversations_fastscroller"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@id/promo_notice">
+                    android:layout_below="@id/preload_banner">
 
                     <org.fossify.commons.views.MyRecyclerView
                         android:id="@+id/conversations_list"
@@ -308,6 +308,37 @@
                         app:layoutManager="org.fossify.commons.views.MyLinearLayoutManager" />
 
                 </com.qtalk.recyclerviewfastscroller.RecyclerViewFastScroller>
+
+                <LinearLayout
+                    android:id="@+id/preload_banner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/promo_notice"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="@dimen/activity_margin"
+                    android:paddingVertical="8dp"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <org.fossify.commons.views.MyTextView
+                        android:id="@+id/preload_progress_text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        tools:text="Loading messages… 42%" />
+
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/preload_progress_bar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:max="100"
+                        app:trackCornerRadius="4dp"
+                        app:trackThickness="6dp"
+                        tools:progress="42" />
+                </LinearLayout>
             </RelativeLayout>
         </androidx.coordinatorlayout.widget.CoordinatorLayout>
 

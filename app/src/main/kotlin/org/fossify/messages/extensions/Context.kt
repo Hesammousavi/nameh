@@ -119,6 +119,7 @@ fun Context.getMessages(
     dateFrom: Int = -1,
     includeScheduledMessages: Boolean = true,
     limit: Int = MESSAGES_LIMIT,
+    blockedNumbersOverride: ArrayList<org.fossify.commons.models.BlockedNumber>? = null,
 ): ArrayList<Message> {
     val uri = Sms.CONTENT_URI
     val projection = arrayOf(
@@ -139,7 +140,7 @@ fun Context.getMessages(
     val sortOrder = "${Sms.DATE} DESC LIMIT $limit"
 
     val blockStatus = HashMap<String, Boolean>()
-    val blockedNumbers = getBlockedNumbers()
+    val blockedNumbers = blockedNumbersOverride ?: getBlockedNumbers()
     var messages = ArrayList<Message>()
     queryCursor(uri, projection, selection, selectionArgs, sortOrder, showErrors = true) { cursor ->
         val senderNumber = cursor.getStringValue(Sms.ADDRESS) ?: return@queryCursor
@@ -354,6 +355,7 @@ fun Context.getUnreadCountsByThread(): Map<Long, Int> {
 fun Context.getConversations(
     threadId: Long? = null,
     privateContacts: ArrayList<SimpleContact> = ArrayList(),
+    onProgress: ((done: Int, total: Int) -> Unit)? = null,
 ): ArrayList<Conversation> {
     val archiveAvailable = config.isArchiveAvailable
 
@@ -391,6 +393,7 @@ fun Context.getConversations(
             selectionArgs,
             sortOrder
         ) { cursor ->
+            onProgress?.invoke(cursor.position + 1, cursor.count)
             val id = cursor.getLongValue(Threads._ID)
             var snippet = cursor.getStringValue(Threads.SNIPPET) ?: ""
             if (snippet.isEmpty()) {
@@ -454,7 +457,7 @@ fun Context.getConversations(
             && archiveAvailable
         ) {
             config.isArchiveAvailable = false
-            return getConversations(threadId, privateContacts)
+            return getConversations(threadId, privateContacts, onProgress)
         } else {
             showErrorToast(sqliteException)
         }

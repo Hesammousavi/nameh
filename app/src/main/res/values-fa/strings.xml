@@ -82,6 +82,7 @@
     <string name="start_conversation">گفت‌وگویی را آغاز کنید</string>
     <string name="reply">پاسخ</string>
     <string name="loading_messages">در حال بارگیری پیام‌ها…</string>
+    <string name="loading_messages_percent">در حال بارگیری پیام‌ها… %1$d٪</string>
     <string name="no_reply_support">فرستنده، امکان دریافت پاسخ ندارد</string>
     <string name="draft">پیش‌نویس</string>
     <string name="sending">در حال ارسال…</string>

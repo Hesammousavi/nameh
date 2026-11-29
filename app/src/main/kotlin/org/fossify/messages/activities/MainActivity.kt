@@ -20,6 +20,7 @@ import org.fossify.commons.extensions.areSystemAnimationsEnabled
 import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beGoneIf
 import org.fossify.commons.extensions.beVisible
+import org.fossify.commons.extensions.isVisible
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.checkWhatsNew
 import org.fossify.commons.extensions.copyToClipboard
@@ -80,6 +81,7 @@ import org.fossify.messages.models.Conversation
 import org.fossify.messages.models.Events
 import org.fossify.messages.models.Message
 import org.fossify.messages.models.SearchResult
+import org.fossify.messages.helpers.MessagesPreloader
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
@@ -87,6 +89,7 @@ import org.greenrobot.eventbus.ThreadMode
 
 private const val MS_PER_SECOND = 1000L
 private const val SEARCH_DEBOUNCE_MS = 250L
+private const val LIST_SHARE = 40
 
 class MainActivity : SimpleActivity() {
     override var isSearchBarEnabled = false
@@ -383,7 +386,17 @@ class MainActivity : SimpleActivity() {
         val privateCursor = getMyContactsCursor(favoritesOnly = false, withPhoneNumbersOnly = true)
         ensureBackgroundThread {
             val privateContacts = MyContactsContentProvider.getSimpleContacts(this, privateCursor)
-            val conversations = getConversations(privateContacts = privateContacts)
+            var lastListPercent = -1
+            // the percentage only shows on the first load; later launches are quick and stay silent
+            val showPercent = config.appRunCount == 1 || config.messagesPreloadPending
+            val conversations = getConversations(privateContacts = privateContacts) { done, total ->
+                // listing the threads is the first LIST_SHARE percent of the whole loading
+                val percent = if (total > 0) done * LIST_SHARE / total else 0
+                if (showPercent && percent != lastListPercent) {
+                    lastListPercent = percent
+                    runOnUiThread { showPreloadProgress(percent) }
+                }
+            }
 
             conversations.forEach { clonedConversation ->
                 val threadIds = cachedConversations.map { it.threadId }
@@ -437,14 +450,53 @@ class MainActivity : SimpleActivity() {
             }
 
             if (config.appRunCount == 1) {
-                conversations.map { it.threadId }.forEach { threadId ->
-                    val messages = getMessages(threadId, includeScheduledMessages = false)
-                    messages.chunked(30).forEach { currentMessages ->
-                        messagesDB.insertMessages(*currentMessages.toTypedArray())
-                    }
-                }
+                config.messagesPreloadPending = true
+            }
+            if (config.messagesPreloadPending) {
+                preloadMessages(conversations.map { it.threadId })
             }
         }
+    }
+
+    private fun preloadMessages(threadIds: List<Long>) {
+        if (threadIds.isEmpty()) {
+            config.messagesPreloadPending = false
+            return
+        }
+
+        var lastPercent = -1
+        val failed = MessagesPreloader.run(this, threadIds) { done, total ->
+            val percent = LIST_SHARE + done * (100 - LIST_SHARE) / total
+            val changed = synchronized(this) {
+                (percent != lastPercent).also { lastPercent = percent }
+            }
+            if (changed) {
+                runOnUiThread { showPreloadProgress(percent) }
+            }
+        }
+        // threads that failed are loaded lazily when opened, so one bad thread never blocks the rest
+        if (failed < threadIds.size) {
+            config.messagesPreloadPending = false
+        }
+        runOnUiThread { showPreloadProgress(null) }
+    }
+
+    private fun showPreloadProgress(percent: Int?) {
+        val banner = binding.preloadBanner
+        if (percent == null) {
+            banner.beGone()
+            return
+        }
+        val primary = getProperPrimaryColor()
+        binding.conversationsProgressBar.hide()
+        binding.preloadProgressBar.setIndicatorColor(primary)
+        binding.preloadProgressBar.trackColor = primary.adjustAlpha(LOWER_ALPHA)
+        binding.preloadProgressBar.setProgressCompat(percent, true)
+        binding.preloadProgressText.text = getString(R.string.loading_messages_percent, percent)
+        banner.beVisible()
+        // the list is still being built: hide the empty-state texts so only the progress shows
+        binding.noConversationsPlaceholder.beGone()
+        binding.noConversationsPlaceholder2.beGone()
     }
 
     private fun getOrCreateConversationsAdapter(): ConversationsAdapter {
@@ -537,6 +589,7 @@ class MainActivity : SimpleActivity() {
 
     private fun showOrHideProgress(show: Boolean) {
         if (show) {
+            binding.conversationsProgressBar.isIndeterminate = true
             binding.conversationsProgressBar.show()
             binding.noConversationsPlaceholder.beVisible()
             binding.noConversationsPlaceholder.text = getString(R.string.loading_messages)

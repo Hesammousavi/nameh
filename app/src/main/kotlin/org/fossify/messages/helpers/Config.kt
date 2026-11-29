@@ -13,6 +13,11 @@ class Config(context: Context) : BaseConfig(context) {
     }
 
     /** True once Nameh's brand colours were written as the initial theme (done once, first launch). */
+    /** True from the first launch until every thread's latest messages were cached locally. */
+    var messagesPreloadPending: Boolean
+        get() = prefs.getBoolean("nameh_messages_preload_pending", false)
+        set(value) = prefs.edit().putBoolean("nameh_messages_preload_pending", value).apply()
+
     var namehThemeApplied: Boolean
         get() = prefs.getBoolean("nameh_theme_applied", false)
         set(value) = prefs.edit().putBoolean("nameh_theme_applied", value).apply()
