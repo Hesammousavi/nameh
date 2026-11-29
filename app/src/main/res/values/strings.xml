@@ -257,8 +257,6 @@
     <string name="promo_notice_ask">Keep promotions out of All? They stay in the Promotions tab.</string>
     <string name="promo_notice_hide">Hide them</string>
     <string name="promo_notice_keep">Keep them here</string>
-    <string name="promo_notice_hidden">Promotions are hidden from All.</string>
-    <string name="promo_notice_show">Show in All</string>
     <string name="link_warnings">Warn about suspicious links</string>
     <string name="link_warning_title">Suspicious link</string>
     <string name="link_warning_confirm">This link leads to %1$s. %2$s Open it anyway?</string>

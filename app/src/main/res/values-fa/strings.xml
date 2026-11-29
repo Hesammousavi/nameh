@@ -196,8 +196,6 @@
     <string name="promo_notice_ask">تبلیغات از تب «همه» بیرون بمانند؟ همیشه در تب «تبلیغاتی» هستند.</string>
     <string name="promo_notice_hide">پنهان شوند</string>
     <string name="promo_notice_keep">همین‌جا بمانند</string>
-    <string name="promo_notice_hidden">تبلیغات از تب «همه» پنهان شده‌اند.</string>
-    <string name="promo_notice_show">نمایش در «همه»</string>
     <string name="link_warnings">هشدار درباره‌ی لینک‌های مشکوک</string>
     <string name="link_warning_title">لینک مشکوک</string>
     <string name="link_warning_confirm">این لینک به %1$s می‌رود. %2$s با این حال باز شود؟</string>
