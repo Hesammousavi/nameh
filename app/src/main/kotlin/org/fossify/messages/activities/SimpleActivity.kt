@@ -3,18 +3,27 @@ package org.fossify.messages.activities
 import android.os.Bundle
 import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.messages.R
+import org.fossify.messages.helpers.CommonsPackageSpoof
 
 open class SimpleActivity : BaseSimpleActivity() {
     private var inBaseOnCreate = false
 
     /**
-     * Fossify Commons' BaseSimpleActivity.onCreate shows "you are using a fake version of the app" at random,
-     * and at the first launch, whenever the package name does not start with "org.fossify.". That flags every fork,
-     * Nameh included. Its single read of the package name there is answered with the upstream prefix; every other
-     * caller, including Android itself, still gets the real name.
+     * Fossify Commons' BaseSimpleActivity.onCreate shows "you are using a fake version of the app"
+     * at random whenever the package name does not start with "org.fossify.". That flags every fork,
+     * Nameh included. Its single read of the package name there is answered with the upstream prefix;
+     * every other caller, including Android itself, still gets the real name.
+     *
+     * A flag is used instead of only stack walking: R8 can inline helpers and shift frames in release.
      */
     override fun getPackageName(): String {
-        if (inBaseOnCreate && isCalledFromBaseOnCreate()) return UPSTREAM_PACKAGE
+        if (inBaseOnCreate || CommonsPackageSpoof.shouldSpoof(
+                SimpleActivity::class.java.name,
+                CommonsPackageSpoof::class.java.name
+            )
+        ) {
+            return CommonsPackageSpoof.UPSTREAM_PACKAGE
+        }
         return super.getPackageName()
     }
 
@@ -25,16 +34,6 @@ open class SimpleActivity : BaseSimpleActivity() {
         } finally {
             inBaseOnCreate = false
         }
-    }
-
-    /**
-     * The caller is the first stack frame outside this class. Counting a fixed number of frames broke in the
-     * shrunk release build, where R8 inlines the helper methods and moves the frames.
-     */
-    private fun isCalledFromBaseOnCreate(): Boolean {
-        val own = SimpleActivity::class.java.name
-        val caller = Throwable("caller probe").stackTrace.firstOrNull { it.className != own } ?: return false
-        return caller.className == BaseSimpleActivity::class.java.name && caller.methodName == "onCreate"
     }
 
     override fun getAppIconIDs() = arrayListOf(
@@ -62,8 +61,4 @@ open class SimpleActivity : BaseSimpleActivity() {
     override fun getAppLauncherName() = getString(R.string.app_launcher_name)
 
     override fun getRepositoryName() = "Messages"
-
-    private companion object {
-        const val UPSTREAM_PACKAGE = "org.fossify.messages"
-    }
 }

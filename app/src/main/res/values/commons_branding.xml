@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overrides Fossify Commons strings so shared screens (e.g. Customize colors) never show Fossify branding. -->
+<resources>
+    <string name="apply_to_all_apps">Apply theme across the app</string>
+    <string name="global_theme_success">The current theme has been applied. Future changes will stay in sync.</string>
+    <string name="purchase_simple_thank_you">Unlock more customization</string>
+    <string name="requires_fossify_thank_you">Unlock required</string>
+    <string name="purchase_thank_you">This feature needs an unlock that is not used in Nameh.</string>
+    <string name="more_fossify_apps">More apps</string>
+    <string name="all_fossify_apps">All apps</string>
+    <string name="update_thank_you">Please update to the latest version</string>
+    <string name="donate_to_fossify">Donate</string>
+    <string name="donate_short">If you enjoy Nameh, thank you for using it.</string>
+    <string name="donation_prompt">If you enjoy using this app, thank you for your support.</string>
+    <string name="about_footer">Nameh</string>
+    <string name="sideloaded_app">Something went wrong with this install. Please reinstall Nameh from a trusted source.</string>
+</resources>

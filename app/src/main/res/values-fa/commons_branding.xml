@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- بازنویسی متن‌های برند Fossify در کتابخانه‌ی مشترک تا در صفحه‌هایی مثل سفارشی‌سازی رنگ دیده نشوند. -->
+<resources>
+    <string name="apply_to_all_apps">اعمال پوسته روی برنامه</string>
+    <string name="global_theme_success">پوسته‌ی فعلی اعمال شد و تغییرات بعدی هم هم‌گام می‌مانند.</string>
+    <string name="purchase_simple_thank_you">باز کردن سفارشی‌سازی بیشتر</string>
+    <string name="requires_fossify_thank_you">نیاز به باز کردن قفل</string>
+    <string name="purchase_thank_you">این قابلیت در نامه استفاده نمی‌شود.</string>
+    <string name="more_fossify_apps">برنامه‌های بیشتر</string>
+    <string name="all_fossify_apps">همه‌ی برنامه‌ها</string>
+    <string name="update_thank_you">لطفاً به آخرین نسخه به‌روز کنید</string>
+    <string name="donate_to_fossify">حمایت</string>
+    <string name="donate_short">اگر از نامه خوشتان می‌آید، از استفاده‌تان سپاسگزاریم.</string>
+    <string name="donation_prompt">اگر از این برنامه خوشتان می‌آید، از حمایتتان سپاسگزاریم.</string>
+    <string name="about_footer">نامه</string>
+    <string name="sideloaded_app">نصب این برنامه مشکل دارد. لطفاً نامه را از منبع معتبر دوباره نصب کنید.</string>
+</resources>
