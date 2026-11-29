@@ -64,6 +64,20 @@ class TabMenu(private val activity: SimpleActivity, private val actions: TabMenu
                     if (unreadOnly) R.drawable.ic_nameh_list else R.drawable.ic_nameh_unread
                 ) { actions.onToggleUnreadOnly(tabId) }
             )
+            if (tabId == TabsModel.PROMO) {
+                val hidden = activity.config.hidePromoInAll
+                add(
+                    entry(
+                        if (hidden) R.string.tab_promo_show_in_all else R.string.tab_promo_hide_from_all,
+                        if (hidden) R.drawable.ic_nameh_list else R.drawable.ic_nameh_tag_off
+                    ) {
+                        activity.config.hidePromoInAll = !hidden
+                        // choosing it here counts as answering the card in the All tab
+                        activity.config.promoPromptAnswered = true
+                        actions.onChanged(null)
+                    }
+                )
+            }
             add(
                 entry(
                     if (isStart) R.string.tab_unpin_start else R.string.tab_pin_start,

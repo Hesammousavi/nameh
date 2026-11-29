@@ -9,6 +9,8 @@
     <string name="tab_show_all_messages">Show all conversations</string>
     <string name="tab_pin_start">Pin as start tab</string>
     <string name="tab_unpin_start">Unpin start tab</string>
+    <string name="tab_promo_show_in_all">Show promotions in All</string>
+    <string name="tab_promo_hide_from_all">Hide promotions from All</string>
     <string name="tab_delete">Delete tab</string>
     <string name="tab_add">Add new tab</string>
     <string name="tab_name_hint">Tab name</string>
