@@ -16,7 +16,12 @@ const val THREAD_ATTACHMENT_URI = "thread_attachment_uri"
 const val THREAD_ATTACHMENT_URIS = "thread_attachment_uris"
 const val SEARCHED_MESSAGE_ID = "searched_message_id"
 const val USE_SIM_ID_PREFIX = "use_sim_id_"
-const val NOTIFICATION_CHANNEL_ID = "fossify_messages"
+/**
+ * The channel of message notifications. Its badge is off, so the icon number comes only from the one count
+ * notification (see LauncherBadge). A channel's badge setting cannot be changed once it exists, hence a new id.
+ */
+const val NOTIFICATION_CHANNEL_ID = "nameh_messages"
+const val LEGACY_NOTIFICATION_CHANNEL_ID = "fossify_messages"
 const val SHOW_CHARACTER_COUNTER = "show_character_counter"
 const val USE_SIMPLE_CHARACTERS = "use_simple_characters"
 const val SEND_ON_ENTER = "send_on_enter"

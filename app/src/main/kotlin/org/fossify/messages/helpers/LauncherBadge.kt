@@ -21,7 +21,7 @@ import java.text.NumberFormat
  * The number on the app icon. Launchers count notifications, and promotions are one grouped notification, so the
  * icon would say "1" next to hundreds of unread messages. Samsung's own badge provider is closed to other apps
  * (its WRITE permission is signature-only), so the count is carried by one silent notification whose number is the
- * unread messages in all tabs, the same number the "All" tab shows.
+ * unread messages of the "All" tab, the same number that tab shows (see [ConversationCategorizer.allTabTotal]).
  */
 object LauncherBadge {
     private const val CHANNEL_ID = "nameh_unread_count"
@@ -32,7 +32,8 @@ object LauncherBadge {
         val appContext = context.applicationContext
         ensureBackgroundThread {
             val counts = ConversationCategorizer.unreadMessagesByCategory(appContext)
-            update(appContext, counts.values.sum())
+            // exactly what the All tab shows, so promotions left out of All are left out of the icon too
+            update(appContext, ConversationCategorizer.allTabTotal(counts, appContext.config.hidePromoInAll))
             // The promotions notification is only replaced when a new promotion arrives. Once they are read it would
             // stay in the shade, and launchers count it, so the icon kept saying "1" with nothing unread.
             if ((counts[SmsCategory.PROMO] ?: 0) == 0) {

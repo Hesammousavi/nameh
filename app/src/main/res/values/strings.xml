@@ -225,7 +225,7 @@
     <string name="send_message">Send</string>
     <string name="channel_unread_count">Unread count</string>
     <string name="unread_messages_count">%1$s unread messages</string>
-    <string name="unread_messages_scope">Personal and services</string>
+    <string name="unread_messages_scope">Same count as the All tab</string>
     <string name="show_icon_badge">Show unread count on the app icon</string>
     <string name="onboarding_title_0">Language and calendar</string>
     <string name="onboarding_body_0">Pick the language and the calendar for dates. You can change both later.</string>

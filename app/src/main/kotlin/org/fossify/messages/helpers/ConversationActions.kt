@@ -52,6 +52,7 @@ object ConversationActions {
 
         NotificationChannel(threadId.toString(), title, NotificationManager.IMPORTANCE_HIGH).apply {
             setBypassDnd(false)
+            setShowBadge(false)
             enableLights(true)
             setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION), audioAttributes)
             enableVibration(true)

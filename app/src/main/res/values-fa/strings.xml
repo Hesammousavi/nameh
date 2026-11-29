@@ -164,7 +164,7 @@
     <string name="send_message">ارسال</string>
     <string name="channel_unread_count">تعداد نخوانده</string>
     <string name="unread_messages_count">%1$s پیام نخوانده</string>
-    <string name="unread_messages_scope">شخصی و خدماتی</string>
+    <string name="unread_messages_scope">همان تعداد تب «همه»</string>
     <string name="show_icon_badge">نمایش تعداد نخوانده روی آیکون برنامه</string>
     <string name="onboarding_title_0">زبان و تقویم</string>
     <string name="onboarding_body_0">زبان و تقویم تاریخ‌ها را انتخاب کن. بعداً هر دو قابل تغییرند.</string>

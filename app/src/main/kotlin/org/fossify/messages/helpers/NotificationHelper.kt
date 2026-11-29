@@ -33,7 +33,8 @@ import org.fossify.messages.receivers.DeleteSmsReceiver
 import org.fossify.messages.receivers.DirectReplyReceiver
 import org.fossify.messages.receivers.MarkAsReadReceiver
 
-private const val PROMOTIONS_CHANNEL_ID = "nameh_promotions"
+private const val PROMOTIONS_CHANNEL_ID = "nameh_promotions_quiet"
+private const val LEGACY_PROMOTIONS_CHANNEL_ID = "nameh_promotions"
 internal const val PROMOTIONS_NOTIFICATION_ID = 7001
 private const val PROMOTIONS_INBOX_LINES = 5
 
@@ -288,7 +289,9 @@ class NotificationHelper(private val context: Context) {
             setSound(null, null)
             enableVibration(false)
             enableLights(false)
-            setShowBadge(true)
+            // promotions are counted by the All tab number (or left out of it), never by their own notification
+            setShowBadge(false)
+            notificationManager.deleteNotificationChannel(LEGACY_PROMOTIONS_CHANNEL_ID)
             notificationManager.createNotificationChannel(this)
         }
     }
@@ -342,8 +345,11 @@ class NotificationHelper(private val context: Context) {
             .build()
 
         val importance = IMPORTANCE_HIGH
+        // the old channel still showed a badge; drop it so its notifications stop adding to the icon number
+        notificationManager.deleteNotificationChannel(LEGACY_NOTIFICATION_CHANNEL_ID)
         NotificationChannel(id, name, importance).apply {
             setBypassDnd(false)
+            setShowBadge(false)
             enableLights(true)
             setSound(soundUri, audioAttributes)
             enableVibration(true)

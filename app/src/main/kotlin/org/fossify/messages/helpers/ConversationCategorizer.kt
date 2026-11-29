@@ -97,6 +97,14 @@ object ConversationCategorizer {
         }
     }
 
+    /**
+     * The one number the All tab and the icon badge both show: unread messages from [perCategory], without the
+     * promotions when [hidePromo] keeps them out of All.
+     */
+    fun allTabTotal(perCategory: Map<SmsCategory, Int>, hidePromo: Boolean): Int {
+        return perCategory.filterKeys { !(hidePromo && it == SmsCategory.PROMO) }.values.sum()
+    }
+
     /** The list the All tab shows: everything, or everything but promotions when [hide] is on. */
     fun withoutPromo(categorized: List<Conversation>, hide: Boolean): List<Conversation> {
         return if (hide) categorized.filter { it.category != SmsCategory.PROMO } else categorized
