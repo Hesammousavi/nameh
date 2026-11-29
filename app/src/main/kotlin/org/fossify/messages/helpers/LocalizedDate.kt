@@ -37,6 +37,29 @@ fun Long.formatDayLabel(context: Context): String {
     }
 }
 
+/** Which calendar dates are written in. [AUTO] follows the language: Jalali for Persian, Gregorian otherwise. */
+object CalendarType {
+    const val AUTO = 0
+    const val JALALI = 1
+    const val GREGORIAN = 2
+
+    fun isJalali(type: Int, languageIsPersian: Boolean): Boolean = when (type) {
+        JALALI -> true
+        GREGORIAN -> false
+        else -> languageIsPersian
+    }
+
+    fun isJalali(context: Context): Boolean =
+        isJalali(context.config.calendarType, Locale.getDefault().language == "fa")
+
+    /** The locale that writes Jalali dates in the app language (Persian names and digits for Persian). */
+    fun jalaliLocale(): ULocale = if (Locale.getDefault().language == "fa") {
+        PERSIAN_LOCALE
+    } else {
+        ULocale.getDefault().setKeywordValue("calendar", "persian")
+    }
+}
+
 /** How the time of day is shown, chosen in Settings > Appearance independently of the app language. */
 object TimeDisplay {
     const val AUTO = 0
@@ -70,7 +93,8 @@ fun Long.formatDateOrTimeLocalized(
     showCurrentYear: Boolean
 ): String {
     val isPersian = Locale.getDefault().language == "fa"
-    if (!isPersian && context.config.timeDisplay == TimeDisplay.AUTO) {
+    val jalali = CalendarType.isJalali(context)
+    if (!isPersian && !jalali && context.config.timeDisplay == TimeDisplay.AUTO) {
         return formatDateOrTime(context, hideTimeOnOtherDays, showCurrentYear)
     }
 
@@ -81,12 +105,13 @@ fun Long.formatDateOrTimeLocalized(
     val time = TimeDisplay.format(context, this)
     if (sameDay) return time
 
-    val day = if (isPersian) {
+    val day = if (jalali) {
         // The Jalali year differs from the Gregorian one, so compare it with the Persian calendar.
+        val locale = CalendarType.jalaliLocale()
         val date = Date(this)
-        val year = SimpleDateFormat("y", PERSIAN_LOCALE)
+        val year = SimpleDateFormat("y", locale)
         val sameYear = year.format(date) == year.format(now.time)
-        SimpleDateFormat(if (sameYear && !showCurrentYear) "d MMMM" else "d MMMM y", PERSIAN_LOCALE).format(date)
+        SimpleDateFormat(if (sameYear && !showCurrentYear) "d MMMM" else "d MMMM y", locale).format(date)
     } else {
         formatDateOrTime(context, hideTimeOnOtherDays = true, showCurrentYear = showCurrentYear)
     }

@@ -68,6 +68,8 @@ import org.fossify.messages.helpers.LauncherBadge
 import org.fossify.messages.helpers.MainTopBar
 import org.fossify.messages.helpers.OPEN_PROMOTIONS_TAB
 import org.fossify.messages.helpers.OtpBanner
+import org.fossify.messages.helpers.PromoNotice
+import org.fossify.messages.classifier.SmsCategory
 import org.fossify.messages.helpers.SEARCHED_MESSAGE_ID
 import org.fossify.messages.helpers.SearchMatcher
 import org.fossify.messages.helpers.TabSortFilter
@@ -110,6 +112,17 @@ class MainActivity : SimpleActivity() {
                 categorizedConversations.firstOrNull { it.threadId == threadId }?.let { handleConversationClick(it) }
             },
             onCopy = { code -> copyToClipboard(code) }
+        )
+    }
+
+    private val promoNotice by lazy {
+        PromoNotice(
+            root = binding.promoNotice,
+            config = { config },
+            onChanged = {
+                mainTabs.refreshCounts()
+                renderConversations()
+            }
         )
     }
 
@@ -468,6 +481,13 @@ class MainActivity : SimpleActivity() {
     /** Shows the conversations of the selected tab. Called after loading and when the tab changes. */
     private fun renderConversations(cached: Boolean = false) {
         mainTabs.syncFilterIcons()
+        promoNotice.update(
+            selectedTab = mainTabs.view.selected(),
+            hasPromo = categorizedConversations.any { it.category == SmsCategory.PROMO },
+            categoriesOn = config.categoriesEnabled,
+            primary = getProperPrimaryColor(),
+            text = getProperTextColor()
+        )
         val sortedConversations = TabSortFilter.apply(this, mainTabs.listKey(), mainTabs.visibleConversations())
 
         if (cached && config.appRunCount == 1) {

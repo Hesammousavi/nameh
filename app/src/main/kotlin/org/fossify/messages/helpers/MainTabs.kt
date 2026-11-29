@@ -112,7 +112,7 @@ class MainTabs(
     private fun conversationsOf(id: String, all: List<Conversation>): List<Conversation> {
         val state = TabsStore.get(config)
         return when {
-            id == TabsModel.ALL -> all
+            id == TabsModel.ALL -> ConversationCategorizer.withoutPromo(all, config.hidePromoInAll)
             TabsModel.isBuiltin(id) -> ConversationCategorizer.inCategory(all, TabsModel.categoryOf(id))
             else -> all.filter { state.isMember(id, it.threadId) }
         }

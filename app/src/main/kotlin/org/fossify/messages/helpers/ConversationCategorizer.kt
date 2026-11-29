@@ -83,17 +83,23 @@ object ConversationCategorizer {
      * Reads the database, so call it off the main thread.
      */
     fun unreadMessagesByTab(context: Context, state: TabsState): Map<String, Int> {
+        val hidePromoInAll = context.config.hidePromoInAll
         val unreadConversations = context.conversationsDB.getNonArchived().filter { !it.read }
         val unreadByThread = context.messagesDB.getUnreadCountsByThread().associate { it.threadId to it.unread }
         val categorized = categorize(context, unreadConversations)
         fun total(list: List<Conversation>) = list.sumOf { maxOf(unreadByThread[it.threadId] ?: 0, 1) }
         return state.tabs.associate { tab ->
             tab.id to when {
-                tab.id == TabsModel.ALL -> total(categorized)
+                tab.id == TabsModel.ALL -> total(withoutPromo(categorized, hidePromoInAll))
                 TabsModel.isBuiltin(tab.id) -> total(categorized.filter { TabsModel.tabFor(it.category) == tab.id })
                 else -> total(categorized.filter { state.isMember(tab.id, it.threadId) })
             }
         }
+    }
+
+    /** The list the All tab shows: everything, or everything but promotions when [hide] is on. */
+    fun withoutPromo(categorized: List<Conversation>, hide: Boolean): List<Conversation> {
+        return if (hide) categorized.filter { it.category != SmsCategory.PROMO } else categorized
     }
 
     /** The conversations of one tab. [category] null (tabs switched off) means all of them. */

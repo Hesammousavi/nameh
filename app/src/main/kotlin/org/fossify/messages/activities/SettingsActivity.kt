@@ -47,6 +47,7 @@ import org.fossify.messages.helpers.LauncherBadge
 import org.fossify.messages.helpers.MessagesImporter
 import org.fossify.messages.helpers.SenderRulesUi
 import org.fossify.messages.helpers.SettingsSections
+import org.fossify.messages.helpers.CalendarType
 import org.fossify.messages.helpers.TimeDisplay
 import org.fossify.messages.helpers.refreshConversations
 import java.util.Locale
@@ -103,6 +104,7 @@ class SettingsActivity : SimpleActivity() {
         setupUseEnglish()
         setupLanguage()
         setupTimeDisplay()
+        setupCalendar()
         setupManageBlockedNumbers()
         setupManageBlockedKeywords()
         setupChangeDateTimeFormat()
@@ -110,6 +112,7 @@ class SettingsActivity : SimpleActivity() {
         setupSortIntoTabs()
         setupQuietPromotions()
         setupIconBadge()
+        setupHidePromoInAll()
         setupLinkWarnings()
         setupSenderChoices()
         setupShowCharacterCounter()
@@ -224,6 +227,23 @@ class SettingsActivity : SimpleActivity() {
         }
     }
 
+    private fun setupCalendar() = binding.apply {
+        val options = listOf(
+            CalendarType.AUTO to R.string.calendar_auto,
+            CalendarType.JALALI to R.string.calendar_jalali,
+            CalendarType.GREGORIAN to R.string.calendar_gregorian,
+        )
+        settingsCalendar.text = getString(options.first { it.first == config.calendarType }.second)
+        settingsCalendarHolder.setOnClickListener {
+            val items = ArrayList(options.map { RadioItem(it.first, getString(it.second)) })
+            RadioGroupDialog(this@SettingsActivity, items, config.calendarType) {
+                config.calendarType = it as Int
+                settingsCalendar.text = getString(options.first { option -> option.first == it }.second)
+                refreshConversations()
+            }
+        }
+    }
+
     private fun setupManageBlockedNumbers() = binding.apply {
         settingsManageBlockedNumbers.text =
             getString(org.fossify.commons.R.string.manage_blocked_numbers)
@@ -303,6 +323,16 @@ class SettingsActivity : SimpleActivity() {
 
     private fun setupSenderChoices() = binding.apply {
         settingsSenderChoicesHolder.setOnClickListener { SenderRulesUi.showChoices(this@SettingsActivity) }
+    }
+
+    private fun setupHidePromoInAll() = binding.apply {
+        settingsHidePromoInAll.isChecked = config.hidePromoInAll
+        settingsHidePromoInAllHolder.setOnClickListener {
+            settingsHidePromoInAll.toggle()
+            config.hidePromoInAll = settingsHidePromoInAll.isChecked
+            // choosing it here counts as answering the card in the All tab
+            config.promoPromptAnswered = true
+        }
     }
 
     private fun setupLinkWarnings() = binding.apply {

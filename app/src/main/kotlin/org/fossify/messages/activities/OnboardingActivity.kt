@@ -17,20 +17,26 @@ import org.fossify.commons.extensions.viewBinding
 import org.fossify.messages.R
 import org.fossify.messages.databinding.ActivityOnboardingBinding
 import org.fossify.messages.extensions.config
+import org.fossify.messages.helpers.OnboardingChoices
 
 /**
- * Three short screens shown once, on a fresh install, before Android asks to make Nameh the default messages app.
+ * Four short screens shown once, on a fresh install, before Android asks to make Nameh the default messages app.
  * People who already used the app never see it (see [SplashActivity]).
  */
 class OnboardingActivity : SimpleActivity() {
     private val binding by viewBinding(ActivityOnboardingBinding::inflate)
     private var step = 0
+    private val choices by lazy {
+        OnboardingChoices(this, binding.onboardingLanguageOptions, binding.onboardingCalendarOptions)
+    }
 
     private val titles = intArrayOf(
-        R.string.onboarding_title_1, R.string.onboarding_title_2, R.string.onboarding_title_3
+        R.string.onboarding_title_0, R.string.onboarding_title_1, R.string.onboarding_title_2,
+        R.string.onboarding_title_3
     )
     private val bodies = intArrayOf(
-        R.string.onboarding_body_1, R.string.onboarding_body_2, R.string.onboarding_body_3
+        R.string.onboarding_body_0, R.string.onboarding_body_1, R.string.onboarding_body_2,
+        R.string.onboarding_body_3
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -78,6 +84,20 @@ class OnboardingActivity : SimpleActivity() {
             }
         }
         drawDots(primary)
+        showChoices(primary, text)
+    }
+
+    /** The language and calendar choices belong to the first screen only. */
+    private fun showChoices(primary: Int, text: Int) {
+        val first = step == 0
+        binding.onboardingChoices.visibility = if (first) View.VISIBLE else View.GONE
+        // the logo would crowd the choices, so the first screen goes without it
+        binding.onboardingLogo.visibility = if (first) View.GONE else View.VISIBLE
+        // and the lists explain themselves, so the first screen keeps only its title
+        binding.onboardingBody.visibility = if (first) View.GONE else View.VISIBLE
+        binding.onboardingLanguageLabel.setTextColor(text.adjustAlpha(BODY_ALPHA))
+        binding.onboardingCalendarLabel.setTextColor(text.adjustAlpha(BODY_ALPHA))
+        if (first) choices.render(primary, text)
     }
 
     private fun drawDots(primary: Int) {

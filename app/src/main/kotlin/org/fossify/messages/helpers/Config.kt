@@ -22,6 +22,21 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getStringSet("nameh_unread_only", emptySet())!!
         set(value) = prefs.edit().putStringSet("nameh_unread_only", value).apply()
 
+    /** Keep promotions out of the All tab (they stay in the Promotions tab). Off until the user chooses. */
+    var hidePromoInAll: Boolean
+        get() = prefs.getBoolean("nameh_hide_promo_in_all", false)
+        set(value) = prefs.edit().putBoolean("nameh_hide_promo_in_all", value).apply()
+
+    /** True once the user answered the one-time card that offers [hidePromoInAll]. */
+    var promoPromptAnswered: Boolean
+        get() = prefs.getBoolean("nameh_promo_prompt_answered", false)
+        set(value) = prefs.edit().putBoolean("nameh_promo_prompt_answered", value).apply()
+
+    /** Which calendar dates use; one of the [CalendarType] constants. */
+    var calendarType: Int
+        get() = prefs.getInt("nameh_calendar_type", CalendarType.AUTO)
+        set(value) = prefs.edit().putInt("nameh_calendar_type", value).apply()
+
     /** How times are shown; one of the [TimeDisplay] constants. */
     var timeDisplay: Int
         get() = prefs.getInt("nameh_time_display", TimeDisplay.AUTO)
