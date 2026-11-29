@@ -9,6 +9,8 @@
     <string name="tab_show_all_messages">نمایش همه‌ی گفتگوها</string>
     <string name="tab_pin_start">سنجاق به‌عنوان تب شروع</string>
     <string name="tab_unpin_start">برداشتن سنجاق تب شروع</string>
+    <string name="tab_promo_show_in_all">نمایش تبلیغات در «همه»</string>
+    <string name="tab_promo_hide_from_all">پنهان کردن تبلیغات از «همه»</string>
     <string name="tab_delete">حذف تب</string>
     <string name="tab_add">افزودن تب جدید</string>
     <string name="tab_name_hint">نام تب</string>

@@ -22,8 +22,8 @@ class PromoNoticeTest {
     }
 
     @Test
-    fun remindsInPromotionsOnlyWhileHidden() {
-        assertEquals(Mode.REMIND, mode(TabsModel.PROMO, hidden = true, answered = true))
+    fun showsNothingInPromotions() {
+        assertEquals(Mode.NONE, mode(TabsModel.PROMO, hidden = true, answered = true))
         assertEquals(Mode.NONE, mode(TabsModel.PROMO))
     }
 
